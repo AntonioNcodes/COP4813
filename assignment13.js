@@ -453,8 +453,6 @@ function movePlayer() {
     );
 }
 
-
-
 // BACKGROUND
 
 function drawBackground() {
@@ -713,8 +711,6 @@ function drawTomb() {
     }
 }
 
-// DRAW PLAYER
-
 
 // DRAW PLAYER
 
@@ -728,6 +724,19 @@ function drawPlayer() {
 
     ctx.fillStyle = "#29211c";
     ctx.fillRect(x + 8, y, 19, 5);
+
+    // EYES
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.arc(x + 15, y + 10, 2.5, 0, Math.PI * 2);
+    ctx.arc(x + 23, y + 10, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#241a14";
+    ctx.beginPath();
+    ctx.arc(x + 16, y + 10, 1.3, 0, Math.PI * 2);
+    ctx.arc(x + 24, y + 10, 1.3, 0, Math.PI * 2);
+    ctx.fill();
 
     ctx.fillStyle = "#f5e6bd";
     ctx.fillRect(x + 7, y + 18, 22, 20);
@@ -900,7 +909,6 @@ function checkAnswer(selectedAnswer, selectedButton) {
         answerFeedback.className = "incorrect";
     }
 }
-
 
 // CONTINUE BUTTON
 
@@ -1149,7 +1157,9 @@ function showEndPanel(title, message, isVictory = false) {
         explorer.className = "ceremony-explorer";
 
         explorer.innerHTML = `
-            <div class="explorer-head"></div>
+            <div class="explorer-head">
+                <div class="explorer-eyes"></div>
+            </div>
             <div class="explorer-body"></div>
             <div class="explorer-legs"></div>
         `;

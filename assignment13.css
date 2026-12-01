@@ -535,8 +535,22 @@ button:active {
     width: 23px;
     height: 4px;
 
-    background: #292019;
+    background:
+        radial-gradient(circle at 25% 50%, #ffffff 0 2px, transparent 2.5px),
+        radial-gradient(circle at 75% 50%, #ffffff 0 2px, transparent 2.5px);
     border-radius: 50%;
+}
+
+.pharaoh-eyes::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: 5px;
+    width: 3px;
+    height: 3px;
+    background: #241a14;
+    border-radius: 50%;
+    box-shadow: 9px 0 #241a14;
 }
 
 .pharaoh-beard {
@@ -654,16 +668,13 @@ button:active {
     border-radius: 50%;
 }
 
-/* EXPLORER EYES */
-
 .explorer-eyes {
     position: absolute;
     top: 17px;
-    left: 8px;
+    left: 7px;
     width: 22px;
-    height: 5px;
-    z-index: 4;
-
+    height: 6px;
+    z-index: 2;
     background:
         radial-gradient(circle at 25% 50%, #ffffff 0 2px, transparent 2.5px),
         radial-gradient(circle at 75% 50%, #ffffff 0 2px, transparent 2.5px);
@@ -676,7 +687,6 @@ button:active {
     left: 5px;
     width: 3px;
     height: 3px;
-
     background: #241a14;
     border-radius: 50%;
     box-shadow: 9px 0 #241a14;
@@ -765,11 +775,12 @@ button:active {
 
     90%, 100% {
         left: 74.5%;
-        top: 8%;
+        top: 15%;
         transform: scale(1.15) rotate(0deg);
         opacity: 1;
     }
 }
+
 
 /* SPARKLES */
 

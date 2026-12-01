@@ -454,40 +454,70 @@ function movePlayer() {
 }
 
 
+
 // BACKGROUND
 
 function drawBackground() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+    if (currentLevel === 0) {
+        drawDesert();
+    } else if (currentLevel === 1) {
+        drawTemple();
+    } else if (currentLevel === 2) {
+        drawTomb();
+    }
+}
+
+
+// LEVEL 1: DESERT OF SECRETS
+
+function drawDesert() {
     const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
-
-    sky.addColorStop(0, "#80b9d6");
-    sky.addColorStop(1, "#f4d49b");
+    sky.addColorStop(0, "#65a9d1");
+    sky.addColorStop(1, "#f5d69b");
 
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+    // Sun
     ctx.fillStyle = "#ffe6a1";
     ctx.beginPath();
-    ctx.arc(760, 75, 38, 0, Math.PI * 2);
+    ctx.arc(760, 75, 42, 0, Math.PI * 2);
     ctx.fill();
 
-    drawPyramid(170 - cameraX * 0.4, 285, 180, 170);
-    drawPyramid(650 - cameraX * 0.4, 300, 140, 155);
-    drawPyramid(1100 - cameraX * 0.4, 280, 200, 180);
-    drawPyramid(1750 - cameraX * 0.4, 295, 160, 165);
+    // Distant mountains
+    ctx.fillStyle = "#c49a6c";
+    ctx.beginPath();
+    ctx.moveTo(0, 300);
+    ctx.lineTo(180, 190);
+    ctx.lineTo(360, 300);
+    ctx.lineTo(550, 205);
+    ctx.lineTo(760, 300);
+    ctx.lineTo(900, 220);
+    ctx.lineTo(900, 385);
+    ctx.lineTo(0, 385);
+    ctx.closePath();
+    ctx.fill();
 
-    ctx.fillStyle = levels[currentLevel].background;
-    ctx.fillRect(0, groundY, canvas.width, 65);
+    // Pyramids
+    drawPyramid(170 - cameraX * 0.4, 300, 180, 170);
+    drawPyramid(650 - cameraX * 0.4, 300, 140, 155);
+    drawPyramid(1100 - cameraX * 0.4, 300, 200, 180);
+    drawPyramid(1750 - cameraX * 0.4, 300, 160, 165);
+
+    // Desert ground
+    ctx.fillStyle = "#d9ad68";
+    ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
 
     ctx.fillStyle = "#a7773f";
     ctx.fillRect(0, groundY + 8, canvas.width, 8);
 
-    if (currentLevel === 1) {
-        drawTemple();
-    }
-
-    if (currentLevel === 2) {
-        drawTomb();
+    // Sand details
+    ctx.fillStyle = "#edc987";
+    for (let i = 0; i < 12; i++) {
+        const x = (i * 95 - cameraX * 0.7) % canvas.width;
+        ctx.fillRect((x + canvas.width) % canvas.width, 420, 35, 3);
     }
 }
 
@@ -495,7 +525,6 @@ function drawBackground() {
 // DRAW PYRAMIDS
 
 function drawPyramid(x, y, width, height) {
-
     ctx.fillStyle = "#d7a34f";
 
     ctx.beginPath();
@@ -516,40 +545,175 @@ function drawPyramid(x, y, width, height) {
 }
 
 
-// TEMPLE SCENERY
+// LEVEL 2: TEMPLE OF KNOWLEDGE
 
 function drawTemple() {
+    const wall = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    wall.addColorStop(0, "#8d775b");
+    wall.addColorStop(1, "#c1a477");
 
-    ctx.fillStyle = "#a88b61";
-    ctx.fillRect(650 - cameraX * 0.35, 190, 260, 195);
+    ctx.fillStyle = wall;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    ctx.fillStyle = "#e0c18b";
+    // Ceiling
+    ctx.fillStyle = "#57452f";
+    ctx.fillRect(0, 0, canvas.width, 65);
 
-    for (let i = 0; i < 5; i++) {
-        ctx.fillRect(675 - cameraX * 0.35 + i * 48, 210, 25, 175);
+    // Wall panels
+    for (let i = 0; i < 7; i++) {
+        const x = i * 180 - (cameraX * 0.25 % 180);
+
+        ctx.fillStyle = "#a88b61";
+        ctx.fillRect(x, 85, 135, 230);
+
+        ctx.strokeStyle = "#6d5538";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(x, 85, 135, 230);
+
+        // Decorative hieroglyph-style symbols
+        ctx.fillStyle = "#59452f";
+        ctx.font = "30px serif";
+        ctx.fillText("☥", x + 15, 145);
+        ctx.fillText("◎", x + 70, 200);
+        ctx.fillText("△", x + 35, 265);
     }
 
-    ctx.fillStyle = "#755637";
-    ctx.fillRect(640 - cameraX * 0.35, 190, 280, 20);
+    // Temple columns
+    for (let i = 0; i < 5; i++) {
+        const x = i * 230 - (cameraX * 0.35 % 230);
+
+        ctx.fillStyle = "#e0c18b";
+        ctx.fillRect(x + 15, 75, 42, 310);
+
+        ctx.fillStyle = "#80613e";
+        ctx.fillRect(x + 5, 75, 62, 20);
+        ctx.fillRect(x + 5, 365, 62, 20);
+
+        ctx.fillStyle = "#b18e5d";
+        ctx.fillRect(x + 25, 95, 8, 265);
+    }
+
+    // Torches
+    for (let i = 0; i < 4; i++) {
+        const x = 120 + i * 260 - (cameraX * 0.35 % 260);
+
+        ctx.fillStyle = "#593d25";
+        ctx.fillRect(x, 205, 12, 45);
+
+        ctx.fillStyle = "#ffb52e";
+        ctx.beginPath();
+        ctx.arc(x + 6, 195, 13, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#fff0a6";
+        ctx.beginPath();
+        ctx.arc(x + 6, 195, 6, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    // Stone floor
+    ctx.fillStyle = "#756044";
+    ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
+
+    ctx.strokeStyle = "#b49a70";
+    ctx.lineWidth = 2;
+
+    for (let i = 0; i < 10; i++) {
+        const x = i * 110 - (cameraX % 110);
+        ctx.strokeRect(x, groundY + 10, 110, 55);
+    }
 }
 
 
-// TOMB SCENERY
+// LEVEL 3: PHARAOH'S TOMB
 
 function drawTomb() {
+    const darkness = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    darkness.addColorStop(0, "#171521");
+    darkness.addColorStop(1, "#55402f");
 
-    ctx.fillStyle = "#554637";
-    ctx.fillRect(650 - cameraX * 0.35, 200, 260, 185);
+    ctx.fillStyle = darkness;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    ctx.fillStyle = "#8b704d";
-    ctx.fillRect(675 - cameraX * 0.35, 225, 210, 160);
+    // Dark ceiling
+    ctx.fillStyle = "#100f18";
+    ctx.fillRect(0, 0, canvas.width, 75);
 
-    ctx.fillStyle = "#d4a642";
+    // Tomb wall panels
+    for (let i = 0; i < 7; i++) {
+        const x = i * 180 - (cameraX * 0.25 % 180);
 
+        ctx.fillStyle = "#42332c";
+        ctx.fillRect(x, 90, 140, 225);
+
+        ctx.strokeStyle = "#b18a43";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(x, 90, 140, 225);
+
+        // Golden decorations
+        ctx.fillStyle = "#e0b94f";
+        ctx.font = "30px serif";
+        ctx.fillText("☥", x + 15, 150);
+        ctx.fillText("◇", x + 75, 210);
+        ctx.fillText("◎", x + 40, 275);
+
+        ctx.strokeStyle = "#c69b45";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(x + 15, 165);
+        ctx.lineTo(x + 120, 165);
+        ctx.moveTo(x + 15, 235);
+        ctx.lineTo(x + 120, 235);
+        ctx.stroke();
+    }
+
+    // Tomb pillars
     for (let i = 0; i < 5; i++) {
-        ctx.fillRect(700 - cameraX * 0.35 + i * 35, 260, 12, 35);
+        const x = i * 240 - (cameraX * 0.35 % 240);
+
+        ctx.fillStyle = "#5b4937";
+        ctx.fillRect(x + 15, 70, 45, 315);
+
+        ctx.fillStyle = "#b18a43";
+        ctx.fillRect(x + 5, 70, 65, 18);
+        ctx.fillRect(x + 5, 365, 65, 20);
+
+        ctx.fillStyle = "#806342";
+        ctx.fillRect(x + 30, 90, 8, 270);
+    }
+
+    // Glowing torches
+    for (let i = 0; i < 4; i++) {
+        const x = 130 + i * 260 - (cameraX * 0.35 % 260);
+
+        ctx.fillStyle = "#35251d";
+        ctx.fillRect(x, 210, 14, 45);
+
+        ctx.fillStyle = "#e87920";
+        ctx.beginPath();
+        ctx.arc(x + 7, 200, 17, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#ffd45c";
+        ctx.beginPath();
+        ctx.arc(x + 7, 200, 8, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    // Tomb floor
+    ctx.fillStyle = "#382d29";
+    ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
+
+    ctx.strokeStyle = "#8b704d";
+    ctx.lineWidth = 2;
+
+    for (let i = 0; i < 10; i++) {
+        const x = i * 110 - (cameraX % 110);
+        ctx.strokeRect(x, groundY + 10, 110, 55);
     }
 }
+
+// DRAW PLAYER
 
 
 // DRAW PLAYER

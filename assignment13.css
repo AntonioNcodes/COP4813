@@ -654,6 +654,34 @@ button:active {
     border-radius: 50%;
 }
 
+/* EXPLORER EYES */
+
+.explorer-eyes {
+    position: absolute;
+    top: 17px;
+    left: 8px;
+    width: 22px;
+    height: 5px;
+    z-index: 4;
+
+    background:
+        radial-gradient(circle at 25% 50%, #ffffff 0 2px, transparent 2.5px),
+        radial-gradient(circle at 75% 50%, #ffffff 0 2px, transparent 2.5px);
+}
+
+.explorer-eyes::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: 5px;
+    width: 3px;
+    height: 3px;
+
+    background: #241a14;
+    border-radius: 50%;
+    box-shadow: 9px 0 #241a14;
+}
+
 .explorer-body {
     position: absolute;
     top: 45px;
@@ -737,7 +765,7 @@ button:active {
 
     90%, 100% {
         left: 76%;
-        top: 32%;
+        top: 23%;
         transform: scale(1.15) rotate(0deg);
         opacity: 1;
     }

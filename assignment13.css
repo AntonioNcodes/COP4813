@@ -758,19 +758,18 @@ button:active {
     }
 
     75% {
-        left: 76%;
+        left: 74.5%;
         top: 18%;
         transform: scale(1) rotate(10deg);
     }
 
     90%, 100% {
-        left: 76%;
-        top: 23%;
+        left: 74.5%;
+        top: 8%;
         transform: scale(1.15) rotate(0deg);
         opacity: 1;
     }
 }
-
 
 /* SPARKLES */
 

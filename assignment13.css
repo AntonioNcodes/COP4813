@@ -1,3 +1,4 @@
+
 /* ==========================================
    SECRETS OF ANCIENT EGYPT
    COP4813 - ASSIGNMENT 13
@@ -476,7 +477,7 @@ button:active {
 
 
 /* ==========================================
-   PHARAOH CHARACTER
+   PHARAOH - FACIAL FEATURES AND ROYAL CLOTHING
 ========================================== */
 
 .ceremony-pharaoh {
@@ -485,66 +486,152 @@ button:active {
     bottom: 32px;
     width: 95px;
     height: 165px;
-
+    z-index: 2;
     animation: pharaoh-breathe 2s ease-in-out infinite;
 }
 
-
-/* PHARAOH HEAD */
-
 .pharaoh-head {
     position: absolute;
-    top: 30px;
-    left: 27px;
-    width: 42px;
-    height: 48px;
-
-    background: linear-gradient(
-        110deg,
-        #d99a61,
-        #a95f37
-    );
-
-    border: 2px solid #57351e;
-    border-radius: 45% 45% 42% 42%;
-
-    z-index: 2;
+    top: 29px;
+    left: 25px;
+    width: 46px;
+    height: 51px;
+    z-index: 3;
+    overflow: visible;
+    background: linear-gradient(100deg, #945b39 0%, #c98b5c 48%, #a96b43 100%);
+    border: 1px solid #704126;
+    border-radius: 48% 48% 43% 43%;
 }
 
+.pharaoh-headdress {
+    position: absolute;
+    top: -8px;
+    left: -11px;
+    width: 66px;
+    height: 65px;
+    z-index: 0;
+    background: repeating-linear-gradient(
+        90deg,
+        #174c78 0px,
+        #174c78 8px,
+        #e6bd45 8px,
+        #e6bd45 12px
+    );
+    border: 2px solid #d7aa3d;
+    border-radius: 48% 48% 28% 28%;
+    clip-path: polygon(15% 0, 85% 0, 100% 78%, 76% 100%, 50% 82%, 24% 100%, 0 78%);
+}
 
-/* PHARAOH ROYAL CROWN */
+.pharaoh-eyebrows {
+    position: absolute;
+    top: 15px;
+    left: 7px;
+    width: 12px;
+    height: 2px;
+    z-index: 2;
+    background: #241a14;
+    transform: rotate(-7deg);
+    box-shadow: 17px 2px #241a14;
+}
+
+.pharaoh-eyes {
+    position: absolute;
+    top: 20px;
+    left: 6px;
+    width: 32px;
+    height: 7px;
+    z-index: 2;
+    background:
+        radial-gradient(ellipse at 25% 55%, #fff 0 2px, transparent 2.6px),
+        radial-gradient(ellipse at 75% 55%, #fff 0 2px, transparent 2.6px);
+    border-bottom: 2px solid #21170f;
+}
+
+.pharaoh-eyes::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 12px;
+    height: 3px;
+    background: #21170f;
+    transform: rotate(-5deg);
+    box-shadow: 18px 2px #21170f;
+}
+
+.pharaoh-eyes::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 5px;
+    width: 3px;
+    height: 3px;
+    background: #21170f;
+    border-radius: 50%;
+    box-shadow: 18px 0 #21170f;
+}
+
+.pharaoh-nose {
+    position: absolute;
+    top: 24px;
+    left: 20px;
+    width: 6px;
+    height: 10px;
+    z-index: 2;
+    border-right: 1px solid #75442d;
+    border-bottom: 1px solid #75442d;
+    border-radius: 0 0 5px 0;
+}
+
+.pharaoh-mouth {
+    position: absolute;
+    top: 38px;
+    left: 16px;
+    width: 13px;
+    height: 4px;
+    z-index: 2;
+    border-bottom: 2px solid #713b2c;
+    border-radius: 50%;
+}
+
+.pharaoh-beard {
+    position: absolute;
+    bottom: -24px;
+    left: 16px;
+    width: 13px;
+    height: 27px;
+    z-index: 2;
+    background: repeating-linear-gradient(
+        180deg,
+        #252019 0px,
+        #252019 4px,
+        #51402c 5px,
+        #252019 7px
+    );
+    border: 1px solid #17120e;
+    clip-path: polygon(10% 0, 90% 0, 100% 85%, 50% 100%, 0 85%);
+}
+
+.pharaoh-neck {
+    position: absolute;
+    top: 73px;
+    left: 39px;
+    width: 20px;
+    height: 15px;
+    z-index: 1;
+    background: #a96740;
+}
 
 .pharaoh-crown {
     position: absolute;
-    top: 5px;
+    top: 4px;
     left: 15px;
     width: 65px;
     height: 35px;
-
-    background: linear-gradient(
-        90deg,
-        #b77c20,
-        #f5d45e,
-        #b77c20
-    );
-
+    z-index: 4;
+    background: linear-gradient(135deg, #f9d45b, #b77b20);
     border: 3px solid #fff0a0;
     border-radius: 50% 50% 5px 5px;
-
-    z-index: 3;
-}
-
-.pharaoh-crown::before {
-    content: "";
-    position: absolute;
-    top: 5px;
-    left: 25px;
-    width: 8px;
-    height: 23px;
-
-    background: #d33e2f;
-    border: 1px solid #7f271f;
-    border-radius: 50%;
 }
 
 .pharaoh-crown::after {
@@ -554,227 +641,19 @@ button:active {
     left: 25px;
     width: 10px;
     height: 18px;
-
     background: #d33e2f;
     border-radius: 50%;
 }
 
-
-/* PHARAOH HEAD CLOTH */
-
-.pharaoh-headdress {
-    position: absolute;
-    top: -5px;
-    left: -8px;
-    width: 54px;
-    height: 52px;
-
-    background: linear-gradient(
-        90deg,
-        #174d78,
-        #e5bf45,
-        #174d78
-    );
-
-    border: 2px solid #d6a43b;
-    border-radius: 48% 48% 18% 18%;
-
-    z-index: -1;
-}
-
-.pharaoh-headdress::before {
-    content: "";
-    position: absolute;
-    top: 12px;
-    left: -5px;
-    width: 9px;
-    height: 35px;
-
-    background: #174d78;
-    border: 1px solid #d6a43b;
-    border-radius: 3px 3px 8px 8px;
-}
-
-.pharaoh-headdress::after {
-    content: "";
-    position: absolute;
-    top: 12px;
-    right: -5px;
-    width: 9px;
-    height: 35px;
-
-    background: #174d78;
-    border: 1px solid #d6a43b;
-    border-radius: 3px 3px 8px 8px;
-}
-
-
-/* PHARAOH EYEBROWS */
-
-.pharaoh-eyebrows {
-    position: absolute;
-    top: 13px;
-    left: 7px;
-    width: 26px;
-    height: 5px;
-
-    border-top: 2px solid #302018;
-    border-radius: 50%;
-
-    z-index: 4;
-}
-
-.pharaoh-eyebrows::after {
-    content: "";
-    position: absolute;
-    top: -2px;
-    left: 14px;
-    width: 12px;
-    height: 5px;
-
-    border-top: 2px solid #302018;
-    border-radius: 50%;
-}
-
-
-/* PHARAOH EYES */
-
-.pharaoh-eyes {
-    position: absolute;
-    top: 19px;
-    left: 7px;
-    width: 26px;
-    height: 6px;
-
-    background:
-        radial-gradient(
-            ellipse at 25% 50%,
-            #fff4df 0 2px,
-            transparent 2.5px
-        ),
-        radial-gradient(
-            ellipse at 75% 50%,
-            #fff4df 0 2px,
-            transparent 2.5px
-        );
-
-    border-bottom: 1px solid #302018;
-    border-radius: 50%;
-
-    z-index: 4;
-}
-
-.pharaoh-eyes::after {
-    content: "";
-    position: absolute;
-    top: 1px;
-    left: 5px;
-    width: 3px;
-    height: 3px;
-
-    background: #241a14;
-    border-radius: 50%;
-    box-shadow: 10px 0 #241a14;
-}
-
-
-/* PHARAOH NOSE */
-
-.pharaoh-nose {
-    position: absolute;
-    top: 23px;
-    left: 19px;
-    width: 5px;
-    height: 8px;
-
-    border-right: 1px solid #80472d;
-    border-bottom: 1px solid #80472d;
-
-    z-index: 4;
-}
-
-
-/* PHARAOH MOUTH */
-
-.pharaoh-mouth {
-    position: absolute;
-    top: 34px;
-    left: 14px;
-    width: 13px;
-    height: 5px;
-
-    border-bottom: 2px solid #713b2c;
-    border-radius: 50%;
-
-    z-index: 4;
-}
-
-
-/* PHARAOH BEARD */
-
-.pharaoh-beard {
-    position: absolute;
-    bottom: -19px;
-    left: 15px;
-    width: 12px;
-    height: 22px;
-
-    background: linear-gradient(
-        90deg,
-        #292019,
-        #59402a,
-        #292019
-    );
-
-    border: 1px solid #17100c;
-    border-radius: 2px 2px 7px 7px;
-
-    z-index: 5;
-}
-
-.pharaoh-beard::after {
-    content: "";
-    position: absolute;
-    top: 5px;
-    left: 3px;
-    width: 4px;
-    height: 12px;
-
-    border-left: 1px solid #9c7542;
-}
-
-
-/* PHARAOH BODY */
-
 .pharaoh-body {
     position: absolute;
-    top: 78px;
+    top: 84px;
     left: 10px;
     width: 75px;
-    height: 85px;
-
-    background: linear-gradient(
-        90deg,
-        #c18a31,
-        #f5d36b,
-        #b47a25
-    );
-
-    border: 3px solid #70451e;
-    border-radius: 18px 18px 5px 5px;
-}
-
-.pharaoh-body::before {
-    content: "";
-    position: absolute;
-    top: 5px;
-    left: 9px;
-    width: 48px;
-    height: 7px;
-
-    background: #174d78;
-    border: 1px solid #e6c65d;
-    border-radius: 5px;
+    height: 79px;
+    background: linear-gradient(90deg, #98641e, #e9c45d 45%, #b47a25);
+    border: 2px solid #70451e;
+    border-radius: 20px 20px 5px 5px;
 }
 
 .pharaoh-body::after {
@@ -782,56 +661,38 @@ button:active {
     position: absolute;
     top: 17px;
     left: 22px;
-
     color: #70451e;
     font-size: 28px;
 }
 
-
-/* PHARAOH ARM */
-
 .pharaoh-arm {
     position: absolute;
-    top: 85px;
+    top: 88px;
     right: -10px;
     width: 45px;
     height: 13px;
-
+    z-index: 4;
     background: #b97843;
     border: 2px solid #57351e;
     border-radius: 12px;
-
     transform-origin: left center;
     transform: rotate(15deg);
-
-    z-index: 4;
-
     animation: raise-arm 2s ease-in-out infinite alternate;
 }
 
 @keyframes raise-arm {
-    from {
-        transform: rotate(15deg);
-    }
-
-    to {
-        transform: rotate(-55deg);
-    }
+    from { transform: rotate(15deg); }
+    to { transform: rotate(-55deg); }
 }
 
 @keyframes pharaoh-breathe {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-4px);
-    }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
 }
 
 
 /* ==========================================
-   EXPLORER CHARACTER
+   EXPLORER - FACE AND ADVENTURER CLOTHING
 ========================================== */
 
 .ceremony-explorer {
@@ -840,362 +701,171 @@ button:active {
     bottom: 32px;
     width: 65px;
     height: 130px;
-
+    z-index: 3;
     animation: explorer-arrive 1.5s ease-out;
 }
-
-
-/* EXPLORER HEAD */
 
 .explorer-head {
     position: absolute;
     top: 5px;
     left: 15px;
     width: 38px;
-    height: 40px;
-
-    background: linear-gradient(
-        110deg,
-        #dda16f,
-        #b9754d
-    );
-
-    border: 2px solid #57351e;
-    border-radius: 46% 46% 43% 43%;
-
-    z-index: 2;
+    height: 42px;
+    z-index: 3;
+    background: linear-gradient(90deg, #a96e45, #d59a67 55%, #b8794e);
+    border: 1px solid #75452d;
+    border-radius: 48% 48% 45% 45%;
 }
-
-
-/* EXPLORER HAIR */
 
 .explorer-hair {
     position: absolute;
     top: -3px;
     left: -2px;
-    width: 38px;
+    width: 40px;
     height: 13px;
-
-    background: linear-gradient(
-        90deg,
-        #211914,
-        #493023,
-        #211914
-    );
-
-    border-radius: 50% 50% 25% 25%;
-
-    z-index: 3;
-}
-
-.explorer-hair::before {
-    content: "";
-    position: absolute;
-    top: 5px;
-    left: -2px;
-    width: 7px;
-    height: 19px;
-
-    background: #302014;
-    border-radius: 5px;
+    background: #302018;
+    border-radius: 60% 60% 25% 25%;
 }
 
 .explorer-hair::after {
     content: "";
     position: absolute;
-    top: 5px;
-    right: -2px;
+    top: 7px;
+    left: -2px;
     width: 7px;
     height: 19px;
-
-    background: #302014;
+    background: #302018;
     border-radius: 5px;
 }
 
-
-/* EXPLORER EYEBROWS */
-
 .explorer-eyebrows {
     position: absolute;
-    top: 13px;
-    left: 7px;
-    width: 23px;
-    height: 5px;
-
-    border-top: 2px solid #34221a;
-    border-radius: 50%;
-
-    z-index: 4;
+    top: 15px;
+    left: 6px;
+    width: 10px;
+    height: 2px;
+    background: #302018;
+    box-shadow: 16px 0 #302018;
 }
-
-.explorer-eyebrows::after {
-    content: "";
-    position: absolute;
-    top: -2px;
-    left: 13px;
-    width: 11px;
-    height: 5px;
-
-    border-top: 2px solid #34221a;
-    border-radius: 50%;
-}
-
-
-/* EXPLORER EYES */
 
 .explorer-eyes {
     position: absolute;
-    top: 18px;
-    left: 7px;
-    width: 23px;
+    top: 19px;
+    left: 6px;
+    width: 25px;
     height: 6px;
-
     background:
-        radial-gradient(
-            ellipse at 25% 50%,
-            #fff4df 0 2px,
-            transparent 2.5px
-        ),
-        radial-gradient(
-            ellipse at 75% 50%,
-            #fff4df 0 2px,
-            transparent 2.5px
-        );
-
-    border-bottom: 1px solid #302014;
-    border-radius: 50%;
-
-    z-index: 4;
+        radial-gradient(ellipse at 25% 50%, #fff 0 2px, transparent 2.5px),
+        radial-gradient(ellipse at 75% 50%, #fff 0 2px, transparent 2.5px);
+    border-bottom: 1px solid #302018;
 }
 
 .explorer-eyes::after {
     content: "";
     position: absolute;
-    top: 1px;
+    top: 2px;
     left: 5px;
     width: 3px;
     height: 3px;
-
     background: #241a14;
     border-radius: 50%;
-    box-shadow: 9px 0 #241a14;
+    box-shadow: 15px 0 #241a14;
 }
-
-
-/* EXPLORER NOSE */
 
 .explorer-nose {
     position: absolute;
-    top: 23px;
+    top: 22px;
     left: 17px;
     width: 5px;
-    height: 7px;
-
-    border-right: 1px solid #895235;
-    border-bottom: 1px solid #895235;
-
-    z-index: 4;
+    height: 8px;
+    border-right: 1px solid #8d5538;
+    border-bottom: 1px solid #8d5538;
+    border-radius: 0 0 4px 0;
 }
-
-
-/* EXPLORER MOUTH */
 
 .explorer-mouth {
     position: absolute;
-    top: 32px;
+    top: 34px;
     left: 13px;
     width: 12px;
-    height: 5px;
-
-    border-bottom: 2px solid #75402f;
+    height: 3px;
+    border-bottom: 1px solid #75402f;
     border-radius: 50%;
-
-    z-index: 4;
 }
-
-
-/* EXPLORER NECK */
 
 .explorer-neck {
     position: absolute;
-    top: 39px;
-    left: 28px;
-    width: 11px;
+    top: 43px;
+    left: 27px;
+    width: 13px;
     height: 12px;
-
-    background: #b9754d;
-    border: 1px solid #80502f;
-
     z-index: 1;
+    background: #b8794e;
 }
-
-
-/* EXPLORER BODY */
 
 .explorer-body {
     position: absolute;
-    top: 45px;
+    top: 49px;
     left: 8px;
     width: 53px;
-    height: 55px;
-
-    background: linear-gradient(
-        90deg,
-        #c6ad7c,
-        #f1dfb5,
-        #c6ad7c
-    );
-
-    border: 3px solid #806039;
+    height: 52px;
+    background: linear-gradient(90deg, #b6a078, #f0dfb7 50%, #c4ae83);
+    border: 2px solid #806039;
     border-radius: 12px 12px 5px 5px;
-
-    z-index: 2;
 }
-
-.explorer-body::before {
-    content: "";
-    position: absolute;
-    top: 5px;
-    left: 8px;
-    width: 29px;
-    height: 38px;
-
-    border-left: 2px solid rgba(128, 96, 57, 0.45);
-    border-right: 2px solid rgba(128, 96, 57, 0.45);
-}
-
-
-/* EXPLORER BELT */
 
 .explorer-belt {
     position: absolute;
-    top: 91px;
-    left: 8px;
-    width: 53px;
+    top: 89px;
+    left: 9px;
+    width: 51px;
     height: 7px;
-
-    background: #95632e;
-    border: 1px solid #e4bd64;
-
-    z-index: 3;
+    z-index: 2;
+    background: #75502e;
+    border: 1px solid #3d291a;
 }
-
-.explorer-belt::after {
-    content: "";
-    position: absolute;
-    top: -1px;
-    left: 22px;
-    width: 7px;
-    height: 7px;
-
-    background: #e5c15d;
-    border: 1px solid #785020;
-}
-
-
-/* EXPLORER LEGS */
 
 .explorer-legs {
     position: absolute;
-    top: 96px;
+    top: 98px;
     left: 15px;
     width: 14px;
-    height: 28px;
-
-    background: linear-gradient(
-        90deg,
-        #503824,
-        #8b6540
-    );
-
+    height: 27px;
+    background: #63452b;
     box-shadow: 20px 0 #63452b;
-
-    z-index: 1;
 }
-
-.explorer-legs::before {
-    content: "";
-    position: absolute;
-    bottom: -2px;
-    left: -3px;
-    width: 19px;
-    height: 6px;
-
-    background: #30251f;
-    border-radius: 4px 2px 2px 2px;
-
-    box-shadow: 20px 0 #30251f;
-}
-
-
-/* EXPLORER ARRIVAL ANIMATION */
 
 @keyframes explorer-arrive {
-    from {
-        opacity: 0;
-        transform: translateX(55px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
+    from { opacity: 0; transform: translateX(55px); }
+    to { opacity: 1; transform: translateX(0); }
 }
 
 
 /* ==========================================
-   MOVING ROYAL CROWN
+   CROWN MOVES TO THE EXPLORER'S HEAD
 ========================================== */
 
 .ceremony-crown {
     position: absolute;
-    left: 38%;
-    top: 38%;
-
+    left: 7px;
+    top: -29px;
     z-index: 10;
-
     color: #ffe05c;
     font-family: Georgia, serif;
-    font-size: 48px;
-
-    text-shadow:
-        0 0 8px #fff0a0,
-        0 0 18px #f6b82e;
-
-    animation: crown-presentation 4.5s ease-in-out forwards;
+    font-size: 38px;
+    line-height: 1;
+    white-space: nowrap;
+    text-shadow: 0 0 5px #fff0a0, 0 0 12px #f6b82e;
+    opacity: 0;
+    transform: scale(0.3) rotate(-20deg);
+    transform-origin: center bottom;
+    animation: crown-presentation 1.2s ease-out 4s forwards;
 }
 
 @keyframes crown-presentation {
-    0% {
-        left: 38%;
-        top: 38%;
-        transform: scale(0.7) rotate(-20deg);
-        opacity: 0;
-    }
-
-    15% {
-        opacity: 1;
-        transform: scale(1) rotate(0deg);
-    }
-
-    40% {
-        left: 38%;
-        top: 18%;
-        transform: scale(1.15) rotate(0deg);
-    }
-
-    75% {
-        left: 73%;
-        top: 34%;
-        transform: scale(1) rotate(10deg);
-    }
-
-    90%, 100% {
-        left: 73%;
-        top: 31%;
-        transform: scale(1.15) rotate(0deg);
-        opacity: 1;
-    }
+    0% { opacity: 0; transform: scale(0.3) rotate(-20deg); }
+    65% { opacity: 1; transform: scale(1.2) rotate(8deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
 }
 
 
@@ -1343,7 +1013,9 @@ button:active {
     }
 
     .ceremony-crown {
-        font-size: 38px;
+        left: 7px;
+        top: -27px;
+        font-size: 34px;
     }
 
     .coronation-text {

@@ -1,3 +1,4 @@
+
 /* ==========================================
    SECRETS OF ANCIENT EGYPT
    COP4813 - ASSIGNMENT 13
@@ -453,6 +454,7 @@ function movePlayer() {
     );
 }
 
+
 // BACKGROUND
 
 function drawBackground() {
@@ -719,25 +721,29 @@ function drawPlayer() {
     const x = player.x - cameraX;
     const y = player.y;
 
+    // Head
     ctx.fillStyle = "#b87943";
     ctx.fillRect(x + 9, y, 18, 18);
 
+    // Hair
     ctx.fillStyle = "#29211c";
     ctx.fillRect(x + 8, y, 19, 5);
 
-    // EYES
+    // White eyes
     ctx.fillStyle = "#ffffff";
     ctx.beginPath();
     ctx.arc(x + 15, y + 10, 2.5, 0, Math.PI * 2);
     ctx.arc(x + 23, y + 10, 2.5, 0, Math.PI * 2);
     ctx.fill();
 
+    // Pupils
     ctx.fillStyle = "#241a14";
     ctx.beginPath();
     ctx.arc(x + 16, y + 10, 1.3, 0, Math.PI * 2);
     ctx.arc(x + 24, y + 10, 1.3, 0, Math.PI * 2);
     ctx.fill();
 
+    // Body
     ctx.fillStyle = "#f5e6bd";
     ctx.fillRect(x + 7, y + 18, 22, 20);
 
@@ -909,6 +915,7 @@ function checkAnswer(selectedAnswer, selectedButton) {
         answerFeedback.className = "incorrect";
     }
 }
+
 
 // CONTINUE BUTTON
 

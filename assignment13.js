@@ -1,4 +1,3 @@
-
 /* ==========================================
    SECRETS OF ANCIENT EGYPT
    COP4813 - ASSIGNMENT 13
@@ -713,7 +712,6 @@ function drawTomb() {
     }
 }
 
-
 // DRAW PLAYER
 
 function drawPlayer() {
@@ -721,38 +719,195 @@ function drawPlayer() {
     const x = player.x - cameraX;
     const y = player.y;
 
+    ctx.save();
+
+    // Character shadow
+    ctx.fillStyle = "rgba(55, 35, 20, 0.22)";
+    ctx.beginPath();
+    ctx.ellipse(x + 17, y + 47, 13, 3, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Legs
+    ctx.fillStyle = "#493327";
+
+    ctx.beginPath();
+    ctx.moveTo(x + 9, y + 36);
+    ctx.lineTo(x + 16, y + 36);
+    ctx.lineTo(x + 15, y + 46);
+    ctx.lineTo(x + 8, y + 46);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(x + 19, y + 36);
+    ctx.lineTo(x + 26, y + 36);
+    ctx.lineTo(x + 27, y + 46);
+    ctx.lineTo(x + 20, y + 46);
+    ctx.closePath();
+    ctx.fill();
+
+    // Boots
+    ctx.fillStyle = "#30251f";
+
+    ctx.beginPath();
+    ctx.ellipse(x + 11, y + 46, 5, 2.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.ellipse(x + 24, y + 46, 5, 2.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Body / explorer tunic
+    const tunic = ctx.createLinearGradient(
+        x + 5, y + 18,
+        x + 29, y + 38
+    );
+
+    tunic.addColorStop(0, "#fff1cf");
+    tunic.addColorStop(1, "#d9bd8b");
+
+    ctx.fillStyle = tunic;
+
+    ctx.beginPath();
+    ctx.moveTo(x + 10, y + 17);
+    ctx.quadraticCurveTo(x + 17, y + 15, x + 24, y + 17);
+    ctx.lineTo(x + 30, y + 38);
+    ctx.lineTo(x + 5, y + 38);
+    ctx.closePath();
+    ctx.fill();
+
+    // Tunic outline
+    ctx.strokeStyle = "#9c8056";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Shoulder straps
+    ctx.strokeStyle = "#a47737";
+    ctx.lineWidth = 2;
+
+    ctx.beginPath();
+    ctx.moveTo(x + 10, y + 19);
+    ctx.lineTo(x + 14, y + 27);
+    ctx.moveTo(x + 24, y + 19);
+    ctx.lineTo(x + 20, y + 27);
+    ctx.stroke();
+
+    // Belt
+    ctx.fillStyle = "#9d692d";
+    ctx.fillRect(x + 6, y + 31, 23, 4);
+
+    ctx.fillStyle = "#e6bd5e";
+    ctx.fillRect(x + 15, y + 31, 5, 4);
+
+    // Neck
+    ctx.fillStyle = "#a96e45";
+    ctx.fillRect(x + 14, y + 14, 7, 6);
+
     // Head
-    ctx.fillStyle = "#b87943";
-    ctx.fillRect(x + 9, y, 18, 18);
+    const skin = ctx.createLinearGradient(
+        x + 9, y + 2,
+        x + 27, y + 18
+    );
+
+    skin.addColorStop(0, "#d99a69");
+    skin.addColorStop(1, "#a96540");
+
+    ctx.fillStyle = skin;
+
+    ctx.beginPath();
+    ctx.moveTo(x + 10, y + 5);
+    ctx.quadraticCurveTo(x + 10, y - 1, x + 18, y);
+    ctx.quadraticCurveTo(x + 27, y, x + 27, y + 7);
+    ctx.lineTo(x + 26, y + 14);
+    ctx.quadraticCurveTo(x + 18, y + 21, x + 10, y + 14);
+    ctx.closePath();
+    ctx.fill();
+
+    // Ear
+    ctx.fillStyle = "#b8754d";
+    ctx.beginPath();
+    ctx.arc(x + 9, y + 10, 2.5, 0, Math.PI * 2);
+    ctx.fill();
 
     // Hair
-    ctx.fillStyle = "#29211c";
-    ctx.fillRect(x + 8, y, 19, 5);
+    ctx.fillStyle = "#29201b";
 
-    // White eyes
-    ctx.fillStyle = "#ffffff";
     ctx.beginPath();
-    ctx.arc(x + 15, y + 10, 2.5, 0, Math.PI * 2);
-    ctx.arc(x + 23, y + 10, 2.5, 0, Math.PI * 2);
+    ctx.moveTo(x + 9, y + 7);
+    ctx.quadraticCurveTo(x + 8, y - 2, x + 18, y - 1);
+    ctx.quadraticCurveTo(x + 27, y - 1, x + 28, y + 6);
+    ctx.lineTo(x + 25, y + 5);
+    ctx.quadraticCurveTo(x + 18, y + 2, x + 11, y + 6);
+    ctx.closePath();
     ctx.fill();
 
-    // Pupils
-    ctx.fillStyle = "#241a14";
+    // Eyebrows
+    ctx.strokeStyle = "#34221a";
+    ctx.lineWidth = 1.4;
+    ctx.lineCap = "round";
+
     ctx.beginPath();
-    ctx.arc(x + 16, y + 10, 1.3, 0, Math.PI * 2);
-    ctx.arc(x + 24, y + 10, 1.3, 0, Math.PI * 2);
+    ctx.moveTo(x + 12, y + 7);
+    ctx.quadraticCurveTo(x + 15, y + 5, x + 17, y + 7);
+
+    ctx.moveTo(x + 20, y + 7);
+    ctx.quadraticCurveTo(x + 23, y + 5, x + 25, y + 7);
+    ctx.stroke();
+
+    // Eyes
+    ctx.fillStyle = "#f9e9d1";
+
+    ctx.beginPath();
+    ctx.ellipse(x + 14.5, y + 10, 2.5, 1.8, 0, 0, Math.PI * 2);
+    ctx.ellipse(x + 22.5, y + 10, 2.5, 1.8, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Body
-    ctx.fillStyle = "#f5e6bd";
-    ctx.fillRect(x + 7, y + 18, 22, 20);
+    // Dark pupils
+    ctx.fillStyle = "#302018";
 
-    ctx.fillStyle = "#c28b32";
-    ctx.fillRect(x + 7, y + 30, 22, 5);
+    ctx.beginPath();
+    ctx.arc(x + 15, y + 10, 1.1, 0, Math.PI * 2);
+    ctx.arc(x + 23, y + 10, 1.1, 0, Math.PI * 2);
+    ctx.fill();
 
-    ctx.fillStyle = "#523a29";
-    ctx.fillRect(x + 8, y + 38, 7, 10);
-    ctx.fillRect(x + 21, y + 38, 7, 10);
+    // Subtle kohl eyeliner
+    ctx.strokeStyle = "#38251c";
+    ctx.lineWidth = 0.8;
+
+    ctx.beginPath();
+    ctx.moveTo(x + 11.5, y + 10);
+    ctx.lineTo(x + 17.5, y + 10);
+
+    ctx.moveTo(x + 19.5, y + 10);
+    ctx.lineTo(x + 25.5, y + 10);
+    ctx.stroke();
+
+    // Nose
+    ctx.strokeStyle = "#895235";
+    ctx.lineWidth = 1;
+
+    ctx.beginPath();
+    ctx.moveTo(x + 18, y + 10);
+    ctx.lineTo(x + 17, y + 13);
+    ctx.lineTo(x + 19, y + 13);
+    ctx.stroke();
+
+    // Mouth
+    ctx.strokeStyle = "#75402f";
+    ctx.lineWidth = 1;
+
+    ctx.beginPath();
+    ctx.moveTo(x + 16, y + 16);
+    ctx.quadraticCurveTo(x + 18, y + 17, x + 20, y + 16);
+    ctx.stroke();
+
+    // Small cheek highlight
+    ctx.fillStyle = "rgba(255, 205, 160, 0.35)";
+    ctx.beginPath();
+    ctx.arc(x + 12, y + 13, 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
 }
 
 
@@ -1151,7 +1306,11 @@ function showEndPanel(title, message, isVictory = false) {
         king.innerHTML = `
             <div class="pharaoh-crown"></div>
             <div class="pharaoh-head">
+                <div class="pharaoh-headdress"></div>
+                <div class="pharaoh-eyebrows"></div>
                 <div class="pharaoh-eyes"></div>
+                <div class="pharaoh-nose"></div>
+                <div class="pharaoh-mouth"></div>
                 <div class="pharaoh-beard"></div>
             </div>
             <div class="pharaoh-body"></div>
@@ -1165,9 +1324,15 @@ function showEndPanel(title, message, isVictory = false) {
 
         explorer.innerHTML = `
             <div class="explorer-head">
+                <div class="explorer-hair"></div>
+                <div class="explorer-eyebrows"></div>
                 <div class="explorer-eyes"></div>
+                <div class="explorer-nose"></div>
+                <div class="explorer-mouth"></div>
             </div>
+            <div class="explorer-neck"></div>
             <div class="explorer-body"></div>
+            <div class="explorer-belt"></div>
             <div class="explorer-legs"></div>
         `;
 

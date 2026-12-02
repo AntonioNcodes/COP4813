@@ -1,4 +1,3 @@
-
 /* ==========================================
    SECRETS OF ANCIENT EGYPT
    THREE-LEVEL EDUCATIONAL ADVENTURE
@@ -214,6 +213,7 @@ const levels = [
                 question: "Who was the ancient Egyptian sun god?",
                 options: ["Ra", "Osiris", "Anubis", "Horus"],
                 answer: 0,
+                lesson: "Ra was a major deity associated with the sun. Ancient Egyptian religious beliefs included many gods and goddesses connected with nature and daily life.",
                 fact: "Ra was an important ancient Egyptian sun god.",
                 image: images.hieroglyphics
             },
@@ -331,6 +331,7 @@ const obstacles = [
             height: 38,
             name: "Desert Sandstorm",
             symbol: "🌪️",
+            lesson: "Ancient Egypt developed along the Nile River. Its yearly flooding left fertile soil, while the river also supplied water and served as a major route for travel and trade.",
             question: "Why was the Nile River important to people living in ancient Egypt?",
             options: [
                 "It provided water and fertile soil",
@@ -347,6 +348,7 @@ const obstacles = [
             height: 42,
             name: "Desert Passage",
             symbol: "🏜️",
+            lesson: "Much of ancient Egypt was surrounded by desert. Communities and farms were concentrated near the Nile, where water was available.",
             question: "What type of climate did most of ancient Egypt have?",
             options: [
                 "Tropical rainforest",
@@ -363,6 +365,7 @@ const obstacles = [
             height: 40,
             name: "Ancient Stone Barrier",
             symbol: "🪨",
+            lesson: "Egyptian pyramids were monumental royal tombs. They were built as part of larger burial complexes for kings and were connected to beliefs about the afterlife.",
             question: "What was the purpose of many ancient Egyptian pyramids?",
             options: [
                 "They were royal tombs",
@@ -379,6 +382,7 @@ const obstacles = [
             height: 38,
             name: "Desert Guardian",
             symbol: "🐪",
+            lesson: "Camels can travel through dry environments and carry people or goods. They became useful for transportation and trade across desert routes.",
             question: "What animal was commonly used to travel across desert regions?",
             options: [
                 "Penguin",
@@ -400,6 +404,7 @@ const obstacles = [
             height: 38,
             name: "Temple Guardian",
             symbol: "🏛️",
+            lesson: "Hieroglyphics combined signs representing sounds, objects, and ideas. They appeared on temple walls, monuments, tombs, and other surfaces.",
             question: "What were hieroglyphics?",
             options: [
                 "A writing system",
@@ -416,6 +421,7 @@ const obstacles = [
             height: 42,
             name: "Sacred Temple Gate",
             symbol: "☥",
+            lesson: "Ra was an important deity in ancient Egyptian religion and was associated with the sun. Egyptian religious beliefs included many gods and goddesses.",
             question: "Who was Ra in ancient Egyptian religion?",
             options: [
                 "A famous architect",
@@ -432,6 +438,7 @@ const obstacles = [
             height: 40,
             name: "Stone Puzzle",
             symbol: "📜",
+            lesson: "The Rosetta Stone carries a decree written in three scripts: hieroglyphic, Demotic, and ancient Greek. Comparing the texts helped scholars decipher hieroglyphics.",
             question: "Why was the Rosetta Stone important?",
             options: [
                 "It helped researchers understand hieroglyphics",
@@ -448,6 +455,7 @@ const obstacles = [
             height: 38,
             name: "Temple Passage",
             symbol: "📖",
+            lesson: "Scribes were educated specialists who could read and write. They kept records, prepared documents, and helped administer the Egyptian state.",
             question: "What was the main responsibility of an ancient Egyptian scribe?",
             options: [
                 "Build pyramids",
@@ -469,6 +477,7 @@ const obstacles = [
             height: 38,
             name: "Tomb Guardian",
             symbol: "⚱️",
+            lesson: "Many ancient Egyptians believed that preserving the body was important for existence after death. Mummification was a process used to prepare a body for burial.",
             question: "Why did ancient Egyptians practice mummification?",
             options: [
                 "To prepare bodies for the afterlife",
@@ -485,6 +494,7 @@ const obstacles = [
             height: 42,
             name: "Royal Tomb Door",
             symbol: "👑",
+            lesson: "The pharaoh was ancient Egypt's king and held central political and religious roles. Pharaohs commissioned monuments and oversaw the kingdom.",
             question: "What was the title of an ancient Egyptian ruler?",
             options: [
                 "Senator",
@@ -501,6 +511,7 @@ const obstacles = [
             height: 40,
             name: "Ancient Tomb Trap",
             symbol: "🏺",
+            lesson: "Burial goods found in Egyptian tombs could include food, jewelry, furniture, tools, and personal items. These objects reflected beliefs about what might be needed in the afterlife.",
             question: "What kinds of objects were sometimes placed inside Egyptian tombs?",
             options: [
                 "Modern electronics",
@@ -517,6 +528,7 @@ const obstacles = [
             height: 38,
             name: "Final Royal Guardian",
             symbol: "🏺",
+            lesson: "During the New Kingdom, many Egyptian rulers were buried in rock-cut tombs in the Valley of the Kings near ancient Thebes, now Luxor.",
             question: "What was the Valley of the Kings used for?",
             options: [
                 "Growing crops",
@@ -1260,7 +1272,6 @@ function drawObstacles() {
     });
 }
 
-
 // OPEN ARTIFACT DISCOVERY
 
 function collectArtifact(item) {
@@ -1280,8 +1291,22 @@ function collectArtifact(item) {
     questionTitle.textContent =
         "ANCIENT DISCOVERY: " + item.name.toUpperCase();
 
-    questionText.textContent =
+    questionText.innerHTML = "";
+
+    const artifactIntroduction = document.createElement("p");
+    artifactIntroduction.textContent =
         "You discovered an ancient Egyptian treasure! Examine the artifact and answer the historical question to add it to your collection.";
+
+    const artifactQuestionHeading = document.createElement("h3");
+    artifactQuestionHeading.textContent = "HISTORICAL QUESTION";
+
+    const artifactQuestion = document.createElement("p");
+    artifactQuestion.textContent = item.question;
+    artifactQuestion.style.fontWeight = "bold";
+
+    questionText.appendChild(artifactIntroduction);
+    questionText.appendChild(artifactQuestionHeading);
+    questionText.appendChild(artifactQuestion);
 
     // ARTIFACT IMAGE
 
@@ -1343,9 +1368,31 @@ function openObstacleChallenge(obstacle) {
     questionTitle.textContent =
         "ANCIENT HISTORY CHALLENGE";
 
-    questionText.textContent =
+    questionText.innerHTML = "";
+
+    const obstacleIntroduction = document.createElement("p");
+    obstacleIntroduction.textContent =
         "You encountered " + obstacle.name +
-        "! Answer the historical question to continue your adventure.";
+        "! Read the lesson, then answer the historical question to continue.";
+
+    const lessonHeading = document.createElement("h3");
+    lessonHeading.textContent = "WHAT YOU SHOULD KNOW";
+
+    const lessonParagraph = document.createElement("p");
+    lessonParagraph.textContent = obstacle.lesson;
+
+    const obstacleQuestionHeading = document.createElement("h3");
+    obstacleQuestionHeading.textContent = "HISTORY QUESTION";
+
+    const obstacleQuestion = document.createElement("p");
+    obstacleQuestion.textContent = obstacle.question;
+    obstacleQuestion.style.fontWeight = "bold";
+
+    questionText.appendChild(obstacleIntroduction);
+    questionText.appendChild(lessonHeading);
+    questionText.appendChild(lessonParagraph);
+    questionText.appendChild(obstacleQuestionHeading);
+    questionText.appendChild(obstacleQuestion);
 
     // OBSTACLE CHALLENGES DO NOT NEED AN ARTIFACT PHOTO
 
@@ -1783,7 +1830,6 @@ function updateDisplay() {
 
     treasuresDisplay.textContent = collectedCount;
 }
-
 
 // END SCREEN WITH ROYAL CORONATION ANIMATION
 

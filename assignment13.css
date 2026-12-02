@@ -1067,7 +1067,7 @@ button:active {
 
 @keyframes crown-handover {
     0% {
-        left: 38%;
+        left: 75%;
         top: 127px;
         opacity: 1;
         transform: rotate(-8deg) scale(0.9);
@@ -1095,7 +1095,7 @@ button:active {
     }
 
     100% {
-        left: 73%;
+        left: 76%;
         top: 82px;
         opacity: 1;
         transform: rotate(0deg) scale(1);

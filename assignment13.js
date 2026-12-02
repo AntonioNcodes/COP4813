@@ -476,7 +476,10 @@ function drawBackground() {
 
 // LEVEL 1: DESERT OF SECRETS
 
+
 function drawDesert() {
+
+    // SKY
     const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
     sky.addColorStop(0, "#65a9d1");
     sky.addColorStop(1, "#f5d69b");
@@ -484,13 +487,13 @@ function drawDesert() {
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Sun
+    // SUN
     ctx.fillStyle = "#ffe6a1";
     ctx.beginPath();
     ctx.arc(760, 75, 42, 0, Math.PI * 2);
     ctx.fill();
 
-    // Distant mountains
+    // DISTANT MOUNTAINS
     ctx.fillStyle = "#c49a6c";
     ctx.beginPath();
     ctx.moveTo(0, 300);
@@ -499,31 +502,34 @@ function drawDesert() {
     ctx.lineTo(550, 205);
     ctx.lineTo(760, 300);
     ctx.lineTo(900, 220);
-    ctx.lineTo(900, 385);
-    ctx.lineTo(0, 385);
+    ctx.lineTo(900, groundY);
+    ctx.lineTo(0, groundY);
     ctx.closePath();
     ctx.fill();
 
-   // Pyramids - bases touch the desert ground
-      drawPyramid(170 - cameraX * 0.4, groundY, 180, 170);
-      drawPyramid(650 - cameraX * 0.4, groundY, 140, 155);
-      drawPyramid(1100 - cameraX * 0.4, groundY, 200, 180);
-      drawPyramid(1750 - cameraX * 0.4, groundY, 160, 165);
-
-    // Desert ground
+    // DESERT GROUND - DRAW BEFORE PYRAMIDS
     ctx.fillStyle = "#d9ad68";
     ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
 
+    // GROUND SHADOW
     ctx.fillStyle = "#a7773f";
     ctx.fillRect(0, groundY + 8, canvas.width, 8);
 
-    // Sand details
+    // PYRAMIDS - BASES REST ON TOP OF GROUND
+    drawPyramid(170 - cameraX * 0.4, groundY, 180, 170);
+    drawPyramid(650 - cameraX * 0.4, groundY, 140, 155);
+    drawPyramid(1100 - cameraX * 0.4, groundY, 200, 180);
+    drawPyramid(1750 - cameraX * 0.4, groundY, 160, 165);
+
+    // SAND DETAILS
     ctx.fillStyle = "#edc987";
+
     for (let i = 0; i < 12; i++) {
         const x = (i * 95 - cameraX * 0.7) % canvas.width;
         ctx.fillRect((x + canvas.width) % canvas.width, 420, 35, 3);
     }
 }
+
 
 
 // DRAW PYRAMIDS

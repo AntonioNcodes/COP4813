@@ -1,8 +1,8 @@
 
 /* ==========================================
    SECRETS OF ANCIENT EGYPT
-   COP4813 - ASSIGNMENT 13
-   Three-Level Educational Adventure
+   THREE-LEVEL EDUCATIONAL ADVENTURE
+   IMPROVED EDUCATIONAL OBSTACLES
 ========================================== */
 
 // HTML ELEMENTS
@@ -40,7 +40,6 @@ const answerFeedback = document.getElementById("answer-feedback");
 const continueButton = document.getElementById("continue-button");
 
 
-
 // QUESTION IMAGE SETTINGS
 
 questionImage.style.width = "160px";
@@ -53,13 +52,12 @@ questionImage.style.borderRadius = "10px";
 questionImage.style.backgroundColor = "#f4e5c4";
 questionImage.style.padding = "8px";
 
-
-questionImage.onerror = function () {
+questionImage.onerror = function() {
     questionImage.style.display = "none";
     questionImage.alt = "Historical photo could not be loaded.";
 };
 
-questionImage.onload = function () {
+questionImage.onload = function() {
     questionImage.style.display = "block";
 };
 
@@ -87,7 +85,6 @@ let keys = {};
 let activeArtifact = null;
 let currentEndPanel = null;
 
-// NEW: Tracks incorrect answers
 let answerAttempts = 0;
 
 let journalEntries = [];
@@ -118,7 +115,7 @@ const player = {
 // IMAGE LINKS
 
 const images = {
-    ankh: "https://commons.wikimedia.org/wiki/Special:FilePath/Ankh.svg",
+    ankh: "https://upload.wikimedia.org/wikipedia/commons/6/6b/Ankh.svg",
     papyrus: "https://commons.wikimedia.org/wiki/Special:FilePath/Papyrus_plant.jpg",
     scarab: "https://commons.wikimedia.org/wiki/Special:FilePath/Scarab_beetle.jpg",
     nile: "https://commons.wikimedia.org/wiki/Special:FilePath/Nile_River.jpg",
@@ -320,14 +317,224 @@ function getArtifacts() {
 }
 
 
-// OBSTACLES
+// EDUCATIONAL OBSTACLES
 
 const obstacles = [
-    { x: 575, width: 45, height: 38 },
-    { x: 1025, width: 50, height: 42 },
-    { x: 1475, width: 55, height: 40 },
-    { x: 1925, width: 45, height: 38 }
+
+    // LEVEL 1: DESERT OF SECRETS
+
+    [
+        {
+            x: 575,
+            width: 45,
+            height: 38,
+            name: "Desert Sandstorm",
+            symbol: "🌪️",
+            question: "Why was the Nile River important to people living in ancient Egypt?",
+            options: [
+                "It provided water and fertile soil",
+                "It created mountains",
+                "It produced gold",
+                "It stopped all desert storms"
+            ],
+            answer: 0,
+            fact: "The Nile provided water, transportation, and fertile soil that helped ancient Egyptian civilization grow."
+        },
+        {
+            x: 1025,
+            width: 50,
+            height: 42,
+            name: "Desert Passage",
+            symbol: "🏜️",
+            question: "What type of climate did most of ancient Egypt have?",
+            options: [
+                "Tropical rainforest",
+                "Desert climate",
+                "Arctic climate",
+                "Cold mountain climate"
+            ],
+            answer: 1,
+            fact: "Most of ancient Egypt had a hot, dry desert climate with very little rainfall."
+        },
+        {
+            x: 1475,
+            width: 55,
+            height: 40,
+            name: "Ancient Stone Barrier",
+            symbol: "🪨",
+            question: "What was the purpose of many ancient Egyptian pyramids?",
+            options: [
+                "They were royal tombs",
+                "They were shopping centers",
+                "They were schools",
+                "They were military ships"
+            ],
+            answer: 0,
+            fact: "Many pyramids were constructed as royal tombs for ancient Egyptian rulers."
+        },
+        {
+            x: 1925,
+            width: 45,
+            height: 38,
+            name: "Desert Guardian",
+            symbol: "🐪",
+            question: "What animal was commonly used to travel across desert regions?",
+            options: [
+                "Penguin",
+                "Camel",
+                "Polar bear",
+                "Dolphin"
+            ],
+            answer: 1,
+            fact: "Camels are well adapted to desert environments and were used for transportation and trade in the region."
+        }
+    ],
+
+    // LEVEL 2: TEMPLE OF KNOWLEDGE
+
+    [
+        {
+            x: 575,
+            width: 45,
+            height: 38,
+            name: "Temple Guardian",
+            symbol: "🏛️",
+            question: "What were hieroglyphics?",
+            options: [
+                "A writing system",
+                "A type of clothing",
+                "A farming tool",
+                "A musical instrument"
+            ],
+            answer: 0,
+            fact: "Hieroglyphics were an ancient Egyptian writing system that used pictures and symbols."
+        },
+        {
+            x: 1025,
+            width: 50,
+            height: 42,
+            name: "Sacred Temple Gate",
+            symbol: "☥",
+            question: "Who was Ra in ancient Egyptian religion?",
+            options: [
+                "A famous architect",
+                "The sun god",
+                "A military commander",
+                "A royal scribe"
+            ],
+            answer: 1,
+            fact: "Ra was an important ancient Egyptian sun god."
+        },
+        {
+            x: 1475,
+            width: 55,
+            height: 40,
+            name: "Stone Puzzle",
+            symbol: "📜",
+            question: "Why was the Rosetta Stone important?",
+            options: [
+                "It helped researchers understand hieroglyphics",
+                "It was used to build pyramids",
+                "It stored drinking water",
+                "It was a royal crown"
+            ],
+            answer: 0,
+            fact: "The Rosetta Stone contained the same decree in three scripts, helping scholars decipher Egyptian hieroglyphics."
+        },
+        {
+            x: 1925,
+            width: 45,
+            height: 38,
+            name: "Temple Passage",
+            symbol: "📖",
+            question: "What was the main responsibility of an ancient Egyptian scribe?",
+            options: [
+                "Build pyramids",
+                "Write and record information",
+                "Train horses",
+                "Make weapons"
+            ],
+            answer: 1,
+            fact: "Scribes were trained writers who recorded important information, documents, and government records."
+        }
+    ],
+
+    // LEVEL 3: PHARAOH'S TOMB
+
+    [
+        {
+            x: 575,
+            width: 45,
+            height: 38,
+            name: "Tomb Guardian",
+            symbol: "⚱️",
+            question: "Why did ancient Egyptians practice mummification?",
+            options: [
+                "To prepare bodies for the afterlife",
+                "To prepare people for battle",
+                "To celebrate harvests",
+                "To preserve food"
+            ],
+            answer: 0,
+            fact: "Mummification preserved bodies because ancient Egyptians believed in life after death."
+        },
+        {
+            x: 1025,
+            width: 50,
+            height: 42,
+            name: "Royal Tomb Door",
+            symbol: "👑",
+            question: "What was the title of an ancient Egyptian ruler?",
+            options: [
+                "Senator",
+                "Knight",
+                "Pharaoh",
+                "President"
+            ],
+            answer: 2,
+            fact: "A pharaoh was the ruler of ancient Egypt and held both political and religious authority."
+        },
+        {
+            x: 1475,
+            width: 55,
+            height: 40,
+            name: "Ancient Tomb Trap",
+            symbol: "🏺",
+            question: "What kinds of objects were sometimes placed inside Egyptian tombs?",
+            options: [
+                "Modern electronics",
+                "Food, jewelry, and furniture",
+                "Cars and engines",
+                "Plastic toys"
+            ],
+            answer: 1,
+            fact: "Some tombs contained food, jewelry, furniture, and other objects intended for use in the afterlife."
+        },
+        {
+            x: 1925,
+            width: 45,
+            height: 38,
+            name: "Final Royal Guardian",
+            symbol: "🏺",
+            question: "What was the Valley of the Kings used for?",
+            options: [
+                "Growing crops",
+                "Royal burials",
+                "Building schools",
+                "Trading ships"
+            ],
+            answer: 1,
+            fact: "The Valley of the Kings was a burial site for many pharaohs and other royal individuals during the New Kingdom."
+        }
+    ]
 ];
+
+
+// GET OBSTACLES FOR CURRENT LEVEL
+
+function getCurrentObstacles() {
+    return obstacles[currentLevel];
+}
 
 
 // START GAME
@@ -366,6 +573,14 @@ function startGame() {
     levels.forEach(level => {
         level.artifacts.forEach(item => {
             item.collected = false;
+        });
+    });
+
+    // RESET EDUCATIONAL OBSTACLES
+
+    obstacles.forEach(levelObstacles => {
+        levelObstacles.forEach(obstacle => {
+            obstacle.completed = false;
         });
     });
 
@@ -466,6 +681,7 @@ function movePlayer() {
 // BACKGROUND
 
 function drawBackground() {
+
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     if (currentLevel === 0) {
@@ -480,10 +696,8 @@ function drawBackground() {
 
 // LEVEL 1: DESERT OF SECRETS
 
-
 function drawDesert() {
 
-    // SKY
     const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
     sky.addColorStop(0, "#65a9d1");
     sky.addColorStop(1, "#f5d69b");
@@ -492,12 +706,14 @@ function drawDesert() {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     // SUN
+
     ctx.fillStyle = "#ffe6a1";
     ctx.beginPath();
     ctx.arc(760, 75, 42, 0, Math.PI * 2);
     ctx.fill();
 
     // DISTANT MOUNTAINS
+
     ctx.fillStyle = "#c49a6c";
     ctx.beginPath();
     ctx.moveTo(0, 300);
@@ -511,21 +727,23 @@ function drawDesert() {
     ctx.closePath();
     ctx.fill();
 
-    // DESERT GROUND - DRAW BEFORE PYRAMIDS
+    // DESERT GROUND
+
     ctx.fillStyle = "#d9ad68";
     ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
 
-    // GROUND SHADOW
     ctx.fillStyle = "#a7773f";
     ctx.fillRect(0, groundY + 8, canvas.width, 8);
 
-    // PYRAMIDS - BASES REST ON TOP OF GROUND
+    // PYRAMIDS
+
     drawPyramid(170 - cameraX * 0.4, groundY, 180, 170);
     drawPyramid(650 - cameraX * 0.4, groundY, 140, 155);
     drawPyramid(1100 - cameraX * 0.4, groundY, 200, 180);
     drawPyramid(1750 - cameraX * 0.4, groundY, 160, 165);
 
     // SAND DETAILS
+
     ctx.fillStyle = "#edc987";
 
     for (let i = 0; i < 12; i++) {
@@ -535,10 +753,10 @@ function drawDesert() {
 }
 
 
-
 // DRAW PYRAMIDS
 
 function drawPyramid(x, y, width, height) {
+
     ctx.fillStyle = "#d7a34f";
 
     ctx.beginPath();
@@ -562,6 +780,7 @@ function drawPyramid(x, y, width, height) {
 // LEVEL 2: TEMPLE OF KNOWLEDGE
 
 function drawTemple() {
+
     const wall = ctx.createLinearGradient(0, 0, 0, canvas.height);
     wall.addColorStop(0, "#8d775b");
     wall.addColorStop(1, "#c1a477");
@@ -569,12 +788,15 @@ function drawTemple() {
     ctx.fillStyle = wall;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Ceiling
+    // CEILING
+
     ctx.fillStyle = "#57452f";
     ctx.fillRect(0, 0, canvas.width, 65);
 
-    // Wall panels
+    // WALL PANELS
+
     for (let i = 0; i < 7; i++) {
+
         const x = i * 180 - (cameraX * 0.25 % 180);
 
         ctx.fillStyle = "#a88b61";
@@ -584,7 +806,6 @@ function drawTemple() {
         ctx.lineWidth = 4;
         ctx.strokeRect(x, 85, 135, 230);
 
-        // Decorative hieroglyph-style symbols
         ctx.fillStyle = "#59452f";
         ctx.font = "30px serif";
         ctx.fillText("☥", x + 15, 145);
@@ -592,8 +813,10 @@ function drawTemple() {
         ctx.fillText("△", x + 35, 265);
     }
 
-    // Temple columns
+    // TEMPLE COLUMNS
+
     for (let i = 0; i < 5; i++) {
+
         const x = i * 230 - (cameraX * 0.35 % 230);
 
         ctx.fillStyle = "#e0c18b";
@@ -607,8 +830,10 @@ function drawTemple() {
         ctx.fillRect(x + 25, 95, 8, 265);
     }
 
-    // Torches
+    // TORCHES
+
     for (let i = 0; i < 4; i++) {
+
         const x = 120 + i * 260 - (cameraX * 0.35 % 260);
 
         ctx.fillStyle = "#593d25";
@@ -625,7 +850,8 @@ function drawTemple() {
         ctx.fill();
     }
 
-    // Stone floor
+    // STONE FLOOR
+
     ctx.fillStyle = "#756044";
     ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
 
@@ -642,6 +868,7 @@ function drawTemple() {
 // LEVEL 3: PHARAOH'S TOMB
 
 function drawTomb() {
+
     const darkness = ctx.createLinearGradient(0, 0, 0, canvas.height);
     darkness.addColorStop(0, "#171521");
     darkness.addColorStop(1, "#55402f");
@@ -649,12 +876,15 @@ function drawTomb() {
     ctx.fillStyle = darkness;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Dark ceiling
+    // DARK CEILING
+
     ctx.fillStyle = "#100f18";
     ctx.fillRect(0, 0, canvas.width, 75);
 
-    // Tomb wall panels
+    // TOMB WALL PANELS
+
     for (let i = 0; i < 7; i++) {
+
         const x = i * 180 - (cameraX * 0.25 % 180);
 
         ctx.fillStyle = "#42332c";
@@ -664,7 +894,6 @@ function drawTomb() {
         ctx.lineWidth = 3;
         ctx.strokeRect(x, 90, 140, 225);
 
-        // Golden decorations
         ctx.fillStyle = "#e0b94f";
         ctx.font = "30px serif";
         ctx.fillText("☥", x + 15, 150);
@@ -673,6 +902,7 @@ function drawTomb() {
 
         ctx.strokeStyle = "#c69b45";
         ctx.lineWidth = 2;
+
         ctx.beginPath();
         ctx.moveTo(x + 15, 165);
         ctx.lineTo(x + 120, 165);
@@ -681,8 +911,10 @@ function drawTomb() {
         ctx.stroke();
     }
 
-    // Tomb pillars
+    // TOMB PILLARS
+
     for (let i = 0; i < 5; i++) {
+
         const x = i * 240 - (cameraX * 0.35 % 240);
 
         ctx.fillStyle = "#5b4937";
@@ -696,8 +928,10 @@ function drawTomb() {
         ctx.fillRect(x + 30, 90, 8, 270);
     }
 
-    // Glowing torches
+    // GLOWING TORCHES
+
     for (let i = 0; i < 4; i++) {
+
         const x = 130 + i * 260 - (cameraX * 0.35 % 260);
 
         ctx.fillStyle = "#35251d";
@@ -714,7 +948,8 @@ function drawTomb() {
         ctx.fill();
     }
 
-    // Tomb floor
+    // TOMB FLOOR
+
     ctx.fillStyle = "#382d29";
     ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
 
@@ -729,7 +964,6 @@ function drawTomb() {
 
 
 // DRAW PLAYER
-// Warm tan skin, dark hair, expressive eyes, cream tunic, and brown belt.
 
 function drawPlayer() {
 
@@ -738,7 +972,8 @@ function drawPlayer() {
 
     ctx.save();
 
-    // Legs
+    // LEGS
+
     ctx.fillStyle = "#63452f";
 
     ctx.beginPath();
@@ -746,7 +981,8 @@ function drawPlayer() {
     ctx.roundRect(x + 19, y + 36, 8, 12, 3);
     ctx.fill();
 
-    // Sandals
+    // SANDALS
+
     ctx.fillStyle = "#3d291d";
 
     ctx.beginPath();
@@ -754,7 +990,8 @@ function drawPlayer() {
     ctx.roundRect(x + 18, y + 44, 11, 4, 2);
     ctx.fill();
 
-    // Body / cream linen tunic
+    // BODY
+
     ctx.fillStyle = "#ead9b2";
 
     ctx.beginPath();
@@ -765,7 +1002,8 @@ function drawPlayer() {
     ctx.closePath();
     ctx.fill();
 
-    // Tunic shading
+    // TUNIC SHADING
+
     ctx.strokeStyle = "#bca47b";
     ctx.lineWidth = 1.5;
 
@@ -774,7 +1012,8 @@ function drawPlayer() {
     ctx.lineTo(x + 17, y + 36);
     ctx.stroke();
 
-    // Arms
+    // ARMS
+
     ctx.fillStyle = "#bd8055";
 
     ctx.beginPath();
@@ -782,7 +1021,8 @@ function drawPlayer() {
     ctx.roundRect(x + 25, y + 20, 6, 17, 3);
     ctx.fill();
 
-    // Hands
+    // HANDS
+
     ctx.fillStyle = "#c98b60";
 
     ctx.beginPath();
@@ -790,32 +1030,37 @@ function drawPlayer() {
     ctx.arc(x + 28, y + 37, 3, 0, Math.PI * 2);
     ctx.fill();
 
-    // Brown belt
+    // BELT
+
     ctx.fillStyle = "#75502e";
     ctx.fillRect(x + 6, y + 31, 23, 5);
 
-    // Belt buckle
     ctx.fillStyle = "#d4a33e";
     ctx.fillRect(x + 16, y + 31, 4, 5);
 
-    // Neck
+    // NECK
+
     ctx.fillStyle = "#bd8055";
     ctx.fillRect(x + 13, y + 14, 8, 6);
 
-    // Face
+    // FACE
+
     ctx.fillStyle = "#c98b60";
 
     ctx.beginPath();
     ctx.ellipse(x + 17, y + 9, 8, 10, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Face shading
+    // FACE SHADING
+
     ctx.fillStyle = "rgba(113, 60, 38, 0.12)";
+
     ctx.beginPath();
     ctx.ellipse(x + 22, y + 10, 3, 7, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Ears
+    // EARS
+
     ctx.fillStyle = "#b87950";
 
     ctx.beginPath();
@@ -823,7 +1068,8 @@ function drawPlayer() {
     ctx.arc(x + 25, y + 10, 2.2, 0, Math.PI * 2);
     ctx.fill();
 
-    // Hair
+    // HAIR
+
     ctx.fillStyle = "#302018";
 
     ctx.beginPath();
@@ -835,7 +1081,8 @@ function drawPlayer() {
     ctx.closePath();
     ctx.fill();
 
-    // Eyebrows
+    // EYEBROWS
+
     ctx.strokeStyle = "#302018";
     ctx.lineWidth = 1.4;
     ctx.lineCap = "round";
@@ -847,7 +1094,8 @@ function drawPlayer() {
     ctx.lineTo(x + 22, y + 7);
     ctx.stroke();
 
-    // Eyes
+    // EYES
+
     ctx.fillStyle = "#fff8e9";
 
     ctx.beginPath();
@@ -855,7 +1103,8 @@ function drawPlayer() {
     ctx.ellipse(x + 21, y + 10, 2, 1.7, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Pupils
+    // PUPILS
+
     ctx.fillStyle = "#241a14";
 
     ctx.beginPath();
@@ -863,7 +1112,8 @@ function drawPlayer() {
     ctx.arc(x + 21.5, y + 10, 1, 0, Math.PI * 2);
     ctx.fill();
 
-    // Nose
+    // NOSE
+
     ctx.strokeStyle = "#965e40";
     ctx.lineWidth = 1;
 
@@ -873,7 +1123,8 @@ function drawPlayer() {
     ctx.lineTo(x + 18, y + 14);
     ctx.stroke();
 
-    // Mouth
+    // MOUTH
+
     ctx.strokeStyle = "#75402f";
     ctx.lineWidth = 1;
 
@@ -884,7 +1135,6 @@ function drawPlayer() {
 
     ctx.restore();
 }
-
 
 
 // DRAW ARTIFACTS
@@ -898,8 +1148,9 @@ function drawArtifacts() {
         const x = item.x - cameraX;
         const y = 340;
 
-        // GOLDEN GLOW
         ctx.save();
+
+        // GOLDEN GLOW
 
         ctx.shadowColor = "#ffd700";
         ctx.shadowBlur = 18;
@@ -912,18 +1163,19 @@ function drawArtifacts() {
         ctx.shadowBlur = 0;
 
         // GOLDEN BORDER
+
         ctx.strokeStyle = "#b8860b";
         ctx.lineWidth = 3;
         ctx.stroke();
 
-        // ANKH SYMBOL
+        // ARTIFACT SYMBOL
+
         if (item.name === "Ankh") {
 
             ctx.fillStyle = "#d4a017";
             ctx.font = "bold 43px Georgia";
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
-
             ctx.fillText("☥", x, y + 1);
 
         } else {
@@ -932,9 +1184,7 @@ function drawArtifacts() {
             ctx.font = "bold 25px Georgia";
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
-
             ctx.fillText(item.symbol, x, y);
-
         }
 
         ctx.restore();
@@ -942,30 +1192,70 @@ function drawArtifacts() {
 }
 
 
-
-// DRAW OBSTACLES
+// DRAW EDUCATIONAL OBSTACLES
 
 function drawObstacles() {
 
-    obstacles.forEach(obstacle => {
+    getCurrentObstacles().forEach(obstacle => {
+
+        if (obstacle.completed) return;
 
         const x = obstacle.x - cameraX;
+        const y = groundY - obstacle.height;
 
-        ctx.fillStyle = "#79543a";
+        ctx.save();
+
+        // STONE SHADOW
+
+        ctx.fillStyle = "rgba(0, 0, 0, 0.2)";
+
         ctx.fillRect(
-            x,
-            groundY - obstacle.height,
+            x + 4,
+            y + 5,
             obstacle.width,
             obstacle.height
         );
 
-        ctx.fillStyle = "#b58a5c";
+        // STONE BODY
+
+        ctx.fillStyle = currentLevel === 0
+            ? "#9b7048"
+            : currentLevel === 1
+                ? "#b49a70"
+                : "#66513d";
+
+        ctx.fillRect(
+            x,
+            y,
+            obstacle.width,
+            obstacle.height
+        );
+
+        // STONE HIGHLIGHT
+
+        ctx.fillStyle = "#d4b17a";
+
         ctx.fillRect(
             x + 5,
-            groundY - obstacle.height + 5,
+            y + 5,
             obstacle.width - 10,
-            7
+            6
         );
+
+        // CHALLENGE SYMBOL
+
+        ctx.font = "22px serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#fff1c9";
+
+        ctx.fillText(
+            obstacle.symbol,
+            x + obstacle.width / 2,
+            y + obstacle.height / 2 + 5
+        );
+
+        ctx.restore();
     });
 }
 
@@ -984,8 +1274,6 @@ function collectArtifact(item) {
 
     player.velocityY = 0;
 
-    // ARTIFACT DISCOVERY TITLE
-
     questionArtifact.textContent = item.symbol;
 
     questionTitle.textContent =
@@ -998,12 +1286,7 @@ function collectArtifact(item) {
 
     questionImage.style.display = "block";
     questionImage.alt = "Historical image related to " + item.name;
-    questionImage.onerror = function () {
-    console.error("Ankh image failed to load:", item.image);
-    questionImage.alt = "Ankh image unavailable";
-};
-
-questionImage.src = item.image;
+    questionImage.src = item.image;
 
     // RESET FEEDBACK
 
@@ -1040,13 +1323,75 @@ questionImage.src = item.image;
 }
 
 
+// OPEN EDUCATIONAL OBSTACLE CHALLENGE
+
+function openObstacleChallenge(obstacle) {
+
+    if (questionActive || obstacle.completed) return;
+
+    keys = {};
+
+    activeArtifact = obstacle;
+    questionActive = true;
+    answerAttempts = 0;
+
+    player.velocityY = 0;
+
+    questionArtifact.textContent = obstacle.symbol;
+
+    questionTitle.textContent =
+        "ANCIENT HISTORY CHALLENGE";
+
+    questionText.textContent =
+        "You encountered " + obstacle.name +
+        "! Answer the historical question to continue your adventure.";
+
+    // OBSTACLE CHALLENGES DO NOT NEED AN ARTIFACT PHOTO
+
+    questionImage.style.display = "none";
+
+    answerFeedback.textContent =
+        "Answer correctly to overcome this challenge and earn 100 points.";
+
+    answerFeedback.className = "";
+
+    answerOptions.innerHTML = "";
+    continueButton.hidden = true;
+
+    // CREATE ANSWER BUTTONS
+
+    obstacle.options.forEach((option, index) => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+
+        button.textContent =
+            String.fromCharCode(65 + index) + ". " + option;
+
+        button.addEventListener("click", function() {
+            checkAnswer(index, button);
+        });
+
+        answerOptions.appendChild(button);
+    });
+
+    questionPanel.hidden = false;
+
+    gameMessage.textContent =
+        "An educational challenge is blocking your path!";
+}
+
+
 // CHECK ANSWER AND REWARD PLAYER
 
 function checkAnswer(selectedAnswer, selectedButton) {
 
-    if (!activeArtifact || activeArtifact.collected) return;
+    if (!activeArtifact) return;
 
     const item = activeArtifact;
+
+    if (item.collected || item.completed) return;
 
     const answerButtons =
         answerOptions.querySelectorAll("button");
@@ -1061,74 +1406,111 @@ function checkAnswer(selectedAnswer, selectedButton) {
 
         selectedButton.classList.add("correct-answer");
 
-        item.collected = true;
+        const isObstacle =
+            obstacles[currentLevel].includes(item);
 
-        // ADD ARTIFACT TO INVENTORY
+        // OBSTACLE COMPLETED
 
-        inventory[item.name]++;
+        if (isObstacle) {
 
-        collectedCount++;
-        score += 100;
+            item.completed = true;
 
-        // DISPLAY EDUCATIONAL FEEDBACK
+            score += 100;
 
-        answerFeedback.innerHTML = "";
+            answerFeedback.innerHTML = "";
 
-        const rewardTitle = document.createElement("h3");
+            const rewardTitle = document.createElement("h3");
+            rewardTitle.textContent = "✦ CHALLENGE COMPLETED! ✦";
 
-        rewardTitle.textContent =
-            "✦ TREASURE UNLOCKED! ✦";
+            const explanation = document.createElement("p");
+            explanation.textContent = item.fact;
 
-        const explanation = document.createElement("p");
+            const pointsMessage = document.createElement("p");
+            pointsMessage.textContent = "+100 POINTS";
 
-        explanation.textContent = item.fact;
+            const rewardMessage = document.createElement("p");
+            rewardMessage.textContent =
+                "You successfully overcame " + item.name + "!";
 
-        const rewardMessage = document.createElement("p");
+            answerFeedback.appendChild(rewardTitle);
+            answerFeedback.appendChild(explanation);
+            answerFeedback.appendChild(pointsMessage);
+            answerFeedback.appendChild(rewardMessage);
 
-        rewardMessage.textContent =
-            "You earned an " + item.name + " for your collection!";
+            answerFeedback.className = "correct";
 
-        const pointsMessage = document.createElement("p");
+            // JOURNAL ENTRY
 
-        pointsMessage.textContent =
-            "+100 POINTS";
+            journalEntries.push({
+                name: item.name + " Challenge",
+                level: levels[currentLevel].name,
+                fact: item.fact
+            });
 
-        answerFeedback.appendChild(rewardTitle);
-        answerFeedback.appendChild(explanation);
-        answerFeedback.appendChild(rewardMessage);
-        answerFeedback.appendChild(pointsMessage);
+            gameMessage.textContent =
+                "Challenge completed! You can continue exploring.";
 
-        answerFeedback.className = "correct";
+        }
 
-        // JOURNAL ENTRY
+        // ARTIFACT COLLECTED
 
-        journalEntries.push({
-            name: item.name,
-            level: levels[currentLevel].name,
-            fact: item.fact
-        });
+        else {
 
-        // UPDATE GAME INFORMATION
+            item.collected = true;
+
+            inventory[item.name]++;
+
+            collectedCount++;
+
+            score += 100;
+
+            answerFeedback.innerHTML = "";
+
+            const rewardTitle = document.createElement("h3");
+            rewardTitle.textContent = "✦ TREASURE UNLOCKED! ✦";
+
+            const explanation = document.createElement("p");
+            explanation.textContent = item.fact;
+
+            const rewardMessage = document.createElement("p");
+            rewardMessage.textContent =
+                "You earned an " + item.name + " for your collection!";
+
+            const pointsMessage = document.createElement("p");
+            pointsMessage.textContent = "+100 POINTS";
+
+            answerFeedback.appendChild(rewardTitle);
+            answerFeedback.appendChild(explanation);
+            answerFeedback.appendChild(rewardMessage);
+            answerFeedback.appendChild(pointsMessage);
+
+            answerFeedback.className = "correct";
+
+            // JOURNAL ENTRY
+
+            journalEntries.push({
+                name: item.name,
+                level: levels[currentLevel].name,
+                fact: item.fact
+            });
+
+            // LEVEL COMPLETION MESSAGE
+
+            if (getArtifacts().every(artifact => artifact.collected)) {
+
+                const levelMessage = document.createElement("p");
+
+                levelMessage.textContent =
+                    "Congratulations! You discovered all five treasures in this level!";
+
+                answerFeedback.appendChild(levelMessage);
+            }
+        }
 
         updateDisplay();
 
-        // LEVEL COMPLETION MESSAGE
-
-        if (getArtifacts().every(artifact => artifact.collected)) {
-
-            const levelMessage = document.createElement("p");
-
-            levelMessage.textContent =
-                "Congratulations! You discovered all five treasures in this level!";
-
-            answerFeedback.appendChild(levelMessage);
-        }
-
-        // CONTINUE BUTTON
-
         continueButton.textContent = "Continue Adventure";
         continueButton.hidden = false;
-
     }
 
     // INCORRECT ANSWER
@@ -1138,11 +1520,9 @@ function checkAnswer(selectedAnswer, selectedButton) {
         answerAttempts++;
 
         selectedButton.classList.add("incorrect-answer");
-
         selectedButton.disabled = true;
 
         answerFeedback.className = "incorrect";
-
         answerFeedback.textContent = "";
 
         const message = document.createElement("p");
@@ -1150,14 +1530,14 @@ function checkAnswer(selectedAnswer, selectedButton) {
         if (answerAttempts === 1) {
 
             message.textContent =
-                "Not quite! Take another look at the artifact and think about its importance in Ancient Egyptian history.";
+                "Not quite! Think carefully about what you learned about Ancient Egypt. Try again!";
 
         } else if (answerAttempts === 2) {
 
             const correctOption = item.options[item.answer];
 
             message.textContent =
-                "Here's another hint: The correct answer begins with the letter " +
+                "Here's a hint: The correct answer begins with the letter " +
                 correctOption.charAt(0).toUpperCase() + ".";
 
         } else {
@@ -1165,14 +1545,12 @@ function checkAnswer(selectedAnswer, selectedButton) {
             const correctOption = item.options[item.answer];
 
             message.textContent =
-                "Remember this for your next discovery: the correct answer is " +
-                correctOption + ". " + item.fact;
-
+                "The correct answer is " + correctOption + ". " + item.fact;
         }
 
         answerFeedback.appendChild(message);
 
-        // ALLOW PLAYER TO TRY AGAIN
+        // ALLOW ANOTHER ATTEMPT
 
         if (answerAttempts >= 3) {
 
@@ -1190,7 +1568,7 @@ function checkAnswer(selectedAnswer, selectedButton) {
                 answerAttempts = 0;
 
                 answerFeedback.textContent =
-                    "Give it another try! Remember what you learned.";
+                    "Remember what you learned. Give it another try!";
 
                 answerFeedback.className = "";
 
@@ -1198,7 +1576,6 @@ function checkAnswer(selectedAnswer, selectedButton) {
                     button.disabled = false;
                     button.classList.remove("incorrect-answer");
                 });
-
             });
 
             answerFeedback.appendChild(retryButton);
@@ -1223,7 +1600,8 @@ continueButton.addEventListener("click", function() {
 
     keys = {};
 
-    const levelComplete = getArtifacts().every(item => item.collected);
+    const levelComplete =
+        getArtifacts().every(item => item.collected);
 
     if (levelComplete) {
 
@@ -1268,9 +1646,11 @@ function checkCollisions() {
     const playerCenterX = player.x + player.width / 2;
     const playerCenterY = player.y + player.height / 2;
 
+    // ARTIFACT COLLISIONS
+
     getArtifacts().forEach(item => {
 
-        if (item.collected) return;
+        if (item.collected || questionActive) return;
 
         const distance = Math.hypot(
             playerCenterX - item.x,
@@ -1284,36 +1664,37 @@ function checkCollisions() {
 
     if (questionActive) return;
 
-    obstacles.forEach(obstacle => {
+    // EDUCATIONAL OBSTACLE COLLISIONS
+
+    getCurrentObstacles().forEach(obstacle => {
+
+        if (obstacle.completed || questionActive) return;
 
         const touching =
+
             player.x + player.width > obstacle.x &&
+
             player.x < obstacle.x + obstacle.width &&
-            player.y + player.height > groundY - obstacle.height;
+
+            player.y + player.height >
+                groundY - obstacle.height;
 
         if (touching) {
 
             keys = {};
 
-            lives--;
+            // STOP PLAYER AT THE OBSTACLE
 
-            player.x = Math.max(
-                0,
-                obstacle.x - player.width - 10
-            );
+            player.x = obstacle.x - player.width;
 
             player.y = groundY - player.height;
+
             player.velocityY = 0;
             player.jumping = false;
 
-            gameMessage.textContent =
-                "You hit a stone barrier! Jump over obstacles next time.";
+            // OPEN EDUCATIONAL QUESTION
 
-            updateDisplay();
-
-            if (lives <= 0) {
-                endGame();
-            }
+            openObstacleChallenge(obstacle);
         }
     });
 }

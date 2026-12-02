@@ -504,11 +504,11 @@ function drawDesert() {
     ctx.closePath();
     ctx.fill();
 
-    // Pyramids
-    drawPyramid(170 - cameraX * 0.4, 300, 180, 170);
-    drawPyramid(650 - cameraX * 0.4, 300, 140, 155);
-    drawPyramid(1100 - cameraX * 0.4, 300, 200, 180);
-    drawPyramid(1750 - cameraX * 0.4, 300, 160, 165);
+   // Pyramids - bases touch the desert ground
+      drawPyramid(170 - cameraX * 0.4, groundY, 180, 170);
+      drawPyramid(650 - cameraX * 0.4, groundY, 140, 155);
+      drawPyramid(1100 - cameraX * 0.4, groundY, 200, 180);
+      drawPyramid(1750 - cameraX * 0.4, groundY, 160, 165);
 
     // Desert ground
     ctx.fillStyle = "#d9ad68";

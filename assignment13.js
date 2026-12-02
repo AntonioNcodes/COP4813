@@ -118,7 +118,7 @@ const player = {
 // IMAGE LINKS
 
 const images = {
-    ankh: "https://upload.wikimedia.org/wikipedia/commons/6/6b/Ankh.svg",
+    ankh: "https://commons.wikimedia.org/wiki/Special:FilePath/Ankh.svg",
     papyrus: "https://commons.wikimedia.org/wiki/Special:FilePath/Papyrus_plant.jpg",
     scarab: "https://commons.wikimedia.org/wiki/Special:FilePath/Scarab_beetle.jpg",
     nile: "https://commons.wikimedia.org/wiki/Special:FilePath/Nile_River.jpg",
@@ -998,7 +998,12 @@ function collectArtifact(item) {
 
     questionImage.style.display = "block";
     questionImage.alt = "Historical image related to " + item.name;
-    questionImage.src = item.image;
+    questionImage.onerror = function () {
+    console.error("Ankh image failed to load:", item.image);
+    questionImage.alt = "Ankh image unavailable";
+};
+
+questionImage.src = item.image;
 
     // RESET FEEDBACK
 

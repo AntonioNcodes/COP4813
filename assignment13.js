@@ -3,6 +3,7 @@
    SECRETS OF ANCIENT EGYPT
    THREE-LEVEL EDUCATIONAL ADVENTURE
    IMPROVED EDUCATIONAL OBSTACLES
+   UPDATED LIVES SYSTEM
 ========================================== */
 
 // HTML ELEMENTS
@@ -601,7 +602,7 @@ function startGame() {
     updateDisplay();
 
     gameMessage.textContent =
-        "Your adventure begins! Find the five treasures in the desert.";
+        "Your adventure begins! You have 3 lives. Find the five treasures in the desert.";
 
     cancelAnimationFrame(animationId);
     gameLoop();
@@ -1387,7 +1388,7 @@ function openObstacleChallenge(obstacle) {
 
 function checkAnswer(selectedAnswer, selectedButton) {
 
-    if (!activeArtifact) return;
+    if (!activeArtifact || !gameRunning) return;
 
     const item = activeArtifact;
 
@@ -1513,73 +1514,71 @@ function checkAnswer(selectedAnswer, selectedButton) {
         continueButton.hidden = false;
     }
 
-    // INCORRECT ANSWER
+    // INCORRECT ANSWER: LOSE ONE LIFE
 
     else {
 
         answerAttempts++;
 
+        lives--;
+
+        updateDisplay();
+
         selectedButton.classList.add("incorrect-answer");
         selectedButton.disabled = true;
 
+        // GAME OVER IF NO LIVES REMAIN
+
+        if (lives <= 0) {
+
+            endGame();
+            return;
+        }
+
+        answerFeedback.innerHTML = "";
         answerFeedback.className = "incorrect";
-        answerFeedback.textContent = "";
 
         const message = document.createElement("p");
 
-        if (answerAttempts === 1) {
-
-            message.textContent =
-                "Not quite! Think carefully about what you learned about Ancient Egypt. Try again!";
-
-        } else if (answerAttempts === 2) {
-
-            const correctOption = item.options[item.answer];
-
-            message.textContent =
-                "Here's a hint: The correct answer begins with the letter " +
-                correctOption.charAt(0).toUpperCase() + ".";
-
-        } else {
-
-            const correctOption = item.options[item.answer];
-
-            message.textContent =
-                "The correct answer is " + correctOption + ". " + item.fact;
-        }
+        message.textContent =
+            "Incorrect answer! You lost one life. You have " +
+            lives + " lives remaining.";
 
         answerFeedback.appendChild(message);
 
-        // ALLOW ANOTHER ATTEMPT
+        // FIRST WRONG ANSWER
 
-        if (answerAttempts >= 3) {
+        if (answerAttempts === 1) {
 
-            answerButtons.forEach(button => {
-                button.disabled = true;
-            });
+            const hint = document.createElement("p");
 
-            const retryButton = document.createElement("button");
+            hint.textContent =
+                "Think carefully about what you learned about Ancient Egypt. Try again!";
 
-            retryButton.type = "button";
-            retryButton.textContent = "Try Question Again";
-
-            retryButton.addEventListener("click", function() {
-
-                answerAttempts = 0;
-
-                answerFeedback.textContent =
-                    "Remember what you learned. Give it another try!";
-
-                answerFeedback.className = "";
-
-                answerButtons.forEach(button => {
-                    button.disabled = false;
-                    button.classList.remove("incorrect-answer");
-                });
-            });
-
-            answerFeedback.appendChild(retryButton);
+            answerFeedback.appendChild(hint);
         }
+
+        // SECOND WRONG ANSWER
+
+        else if (answerAttempts === 2) {
+
+            const correctOption = item.options[item.answer];
+
+            const hint = document.createElement("p");
+
+            hint.textContent =
+                "Here's a hint: The correct answer begins with the letter " +
+                correctOption.charAt(0).toUpperCase() + ".";
+
+            answerFeedback.appendChild(hint);
+        }
+
+        const livesMessage = document.createElement("p");
+
+        livesMessage.textContent =
+            "Be careful! If you lose all your lives, your adventure will end.";
+
+        answerFeedback.appendChild(livesMessage);
     }
 }
 
@@ -1946,11 +1945,20 @@ function endGame() {
     cancelAnimationFrame(animationId);
 
     keys = {};
+
+    questionActive = false;
+    activeArtifact = null;
+
     questionPanel.hidden = true;
 
+    answerOptions.innerHTML = "";
+    answerFeedback.textContent = "";
+
+    questionImage.style.display = "none";
+
     showEndPanel(
-        "Adventure Over!",
-        "Your journey through Ancient Egypt has ended. Try again to discover all the treasures!"
+        "Game Over!",
+        "You ran out of lives during your journey through Ancient Egypt. Your adventure has ended. Return to the main menu and try again!"
     );
 }
 

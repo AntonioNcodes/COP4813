@@ -714,44 +714,161 @@ function drawTomb() {
 
 
 // DRAW PLAYER
+// This character now uses the same appearance as the ceremony explorer:
+// warm tan skin, dark hair, expressive eyes, cream tunic, and brown belt.
 
 function drawPlayer() {
 
     const x = player.x - cameraX;
     const y = player.y;
 
-    // Head
-    ctx.fillStyle = "#b87943";
-    ctx.fillRect(x + 9, y, 18, 18);
+    ctx.save();
+
+    // Legs
+    ctx.fillStyle = "#63452f";
+
+    ctx.beginPath();
+    ctx.roundRect(x + 8, y + 36, 8, 12, 3);
+    ctx.roundRect(x + 19, y + 36, 8, 12, 3);
+    ctx.fill();
+
+    // Sandals
+    ctx.fillStyle = "#3d291d";
+
+    ctx.beginPath();
+    ctx.roundRect(x + 6, y + 44, 11, 4, 2);
+    ctx.roundRect(x + 18, y + 44, 11, 4, 2);
+    ctx.fill();
+
+    // Body / cream linen tunic
+    ctx.fillStyle = "#ead9b2";
+
+    ctx.beginPath();
+    ctx.moveTo(x + 10, y + 17);
+    ctx.quadraticCurveTo(x + 17, y + 14, x + 24, y + 17);
+    ctx.lineTo(x + 29, y + 38);
+    ctx.quadraticCurveTo(x + 17, y + 41, x + 5, y + 38);
+    ctx.closePath();
+    ctx.fill();
+
+    // Tunic shading
+    ctx.strokeStyle = "#bca47b";
+    ctx.lineWidth = 1.5;
+
+    ctx.beginPath();
+    ctx.moveTo(x + 17, y + 19);
+    ctx.lineTo(x + 17, y + 36);
+    ctx.stroke();
+
+    // Arms
+    ctx.fillStyle = "#bd8055";
+
+    ctx.beginPath();
+    ctx.roundRect(x + 3, y + 20, 6, 17, 3);
+    ctx.roundRect(x + 25, y + 20, 6, 17, 3);
+    ctx.fill();
+
+    // Hands
+    ctx.fillStyle = "#c98b60";
+
+    ctx.beginPath();
+    ctx.arc(x + 6, y + 37, 3, 0, Math.PI * 2);
+    ctx.arc(x + 28, y + 37, 3, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Brown belt
+    ctx.fillStyle = "#75502e";
+    ctx.fillRect(x + 6, y + 31, 23, 5);
+
+    // Belt buckle
+    ctx.fillStyle = "#d4a33e";
+    ctx.fillRect(x + 16, y + 31, 4, 5);
+
+    // Neck
+    ctx.fillStyle = "#bd8055";
+    ctx.fillRect(x + 13, y + 14, 8, 6);
+
+    // Face
+    ctx.fillStyle = "#c98b60";
+
+    ctx.beginPath();
+    ctx.ellipse(x + 17, y + 9, 8, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Face shading
+    ctx.fillStyle = "rgba(113, 60, 38, 0.12)";
+    ctx.beginPath();
+    ctx.ellipse(x + 22, y + 10, 3, 7, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Ears
+    ctx.fillStyle = "#b87950";
+
+    ctx.beginPath();
+    ctx.arc(x + 9, y + 10, 2.2, 0, Math.PI * 2);
+    ctx.arc(x + 25, y + 10, 2.2, 0, Math.PI * 2);
+    ctx.fill();
 
     // Hair
-    ctx.fillStyle = "#29211c";
-    ctx.fillRect(x + 8, y, 19, 5);
+    ctx.fillStyle = "#302018";
 
-    // White eyes
-    ctx.fillStyle = "#ffffff";
     ctx.beginPath();
-    ctx.arc(x + 15, y + 10, 2.5, 0, Math.PI * 2);
-    ctx.arc(x + 23, y + 10, 2.5, 0, Math.PI * 2);
+    ctx.moveTo(x + 9, y + 8);
+    ctx.quadraticCurveTo(x + 7, y - 2, x + 17, y - 1);
+    ctx.quadraticCurveTo(x + 27, y - 2, x + 26, y + 8);
+    ctx.lineTo(x + 23, y + 5);
+    ctx.quadraticCurveTo(x + 17, y + 2, x + 11, y + 7);
+    ctx.closePath();
+    ctx.fill();
+
+    // Eyebrows
+    ctx.strokeStyle = "#302018";
+    ctx.lineWidth = 1.4;
+    ctx.lineCap = "round";
+
+    ctx.beginPath();
+    ctx.moveTo(x + 12, y + 7);
+    ctx.lineTo(x + 15, y + 6);
+    ctx.moveTo(x + 19, y + 6);
+    ctx.lineTo(x + 22, y + 7);
+    ctx.stroke();
+
+    // Eyes
+    ctx.fillStyle = "#fff8e9";
+
+    ctx.beginPath();
+    ctx.ellipse(x + 14, y + 10, 2, 1.7, 0, 0, Math.PI * 2);
+    ctx.ellipse(x + 21, y + 10, 2, 1.7, 0, 0, Math.PI * 2);
     ctx.fill();
 
     // Pupils
     ctx.fillStyle = "#241a14";
+
     ctx.beginPath();
-    ctx.arc(x + 16, y + 10, 1.3, 0, Math.PI * 2);
-    ctx.arc(x + 24, y + 10, 1.3, 0, Math.PI * 2);
+    ctx.arc(x + 14.5, y + 10, 1, 0, Math.PI * 2);
+    ctx.arc(x + 21.5, y + 10, 1, 0, Math.PI * 2);
     ctx.fill();
 
-    // Body
-    ctx.fillStyle = "#f5e6bd";
-    ctx.fillRect(x + 7, y + 18, 22, 20);
+    // Nose
+    ctx.strokeStyle = "#965e40";
+    ctx.lineWidth = 1;
 
-    ctx.fillStyle = "#c28b32";
-    ctx.fillRect(x + 7, y + 30, 22, 5);
+    ctx.beginPath();
+    ctx.moveTo(x + 17, y + 10);
+    ctx.lineTo(x + 16, y + 14);
+    ctx.lineTo(x + 18, y + 14);
+    ctx.stroke();
 
-    ctx.fillStyle = "#523a29";
-    ctx.fillRect(x + 8, y + 38, 7, 10);
-    ctx.fillRect(x + 21, y + 38, 7, 10);
+    // Mouth
+    ctx.strokeStyle = "#75402f";
+    ctx.lineWidth = 1;
+
+    ctx.beginPath();
+    ctx.moveTo(x + 15, y + 16);
+    ctx.quadraticCurveTo(x + 17, y + 17, x + 19, y + 16);
+    ctx.stroke();
+
+    ctx.restore();
 }
 
 
@@ -1114,7 +1231,7 @@ function updateDisplay() {
 }
 
 
-// END SCREEN WITH ORIGINAL ROYAL CORONATION ANIMATION
+// END SCREEN WITH ROYAL CORONATION ANIMATION
 
 function showEndPanel(title, message, isVictory = false) {
 
@@ -1129,7 +1246,7 @@ function showEndPanel(title, message, isVictory = false) {
     panel.setAttribute("role", "dialog");
     panel.setAttribute("aria-modal", "true");
 
-    // ORIGINAL ANIMATED CORONATION
+    // ANIMATED CORONATION
 
     if (isVictory) {
 
@@ -1163,6 +1280,8 @@ function showEndPanel(title, message, isVictory = false) {
         `;
 
         // EXPLORER
+        // The explorer uses the same skin, hair, and clothing colors
+        // as the character drawn during gameplay.
 
         const explorer = document.createElement("div");
         explorer.className = "ceremony-explorer";
@@ -1181,11 +1300,16 @@ function showEndPanel(title, message, isVictory = false) {
             <div class="explorer-legs"></div>
         `;
 
-        // MOVING CROWN
+        // CROWN
+        // The crown is a separate stage element.
+        // It starts at the Pharaoh's hand and travels to the explorer.
 
         const crown = document.createElement("div");
         crown.className = "ceremony-crown";
-        crown.textContent = "♛";
+
+        crown.innerHTML = `
+            <span class="crown-jewel"></span>
+        `;
 
         // CELEBRATION
 
@@ -1197,9 +1321,13 @@ function showEndPanel(title, message, isVictory = false) {
         celebration.className = "coronation-text";
         celebration.textContent = "THE PHARAOH HONORS YOU!";
 
+        // IMPORTANT:
+        // Crown is added directly to the stage, not inside the explorer.
+        // This allows it to visibly travel from the king's hand.
+
         stage.appendChild(king);
         stage.appendChild(explorer);
-        explorer.appendChild(crown);
+        stage.appendChild(crown);
         stage.appendChild(sparkles);
         stage.appendChild(celebration);
 

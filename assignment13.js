@@ -1,3 +1,4 @@
+
 /* ==========================================
    SECRETS OF ANCIENT EGYPT
    COP4813 - ASSIGNMENT 13
@@ -81,6 +82,9 @@ let keys = {};
 
 let activeArtifact = null;
 let currentEndPanel = null;
+
+// NEW: Tracks incorrect answers
+let answerAttempts = 0;
 
 let journalEntries = [];
 
@@ -353,6 +357,7 @@ function startGame() {
     journalOpen = false;
     endPanelOpen = false;
     activeArtifact = null;
+    answerAttempts = 0;
 
     levels.forEach(level => {
         level.artifacts.forEach(item => {
@@ -714,8 +719,7 @@ function drawTomb() {
 
 
 // DRAW PLAYER
-// This character now uses the same appearance as the ceremony explorer:
-// warm tan skin, dark hair, expressive eyes, cream tunic, and brown belt.
+// Warm tan skin, dark hair, expressive eyes, cream tunic, and brown belt.
 
 function drawPlayer() {
 
@@ -926,7 +930,7 @@ function drawObstacles() {
 }
 
 
-// OPEN QUESTION
+// OPEN ARTIFACT DISCOVERY
 
 function collectArtifact(item) {
 
@@ -936,28 +940,44 @@ function collectArtifact(item) {
 
     activeArtifact = item;
     questionActive = true;
+    answerAttempts = 0;
 
     player.velocityY = 0;
 
+    // ARTIFACT DISCOVERY TITLE
+
     questionArtifact.textContent = item.symbol;
-    questionTitle.textContent = "Ancient " + item.name + " Challenge";
-    questionText.textContent = item.question;
+
+    questionTitle.textContent =
+        "ANCIENT DISCOVERY: " + item.name.toUpperCase();
+
+    questionText.textContent =
+        "You discovered an ancient Egyptian treasure! Examine the artifact and answer the historical question to add it to your collection.";
+
+    // ARTIFACT IMAGE
 
     questionImage.style.display = "block";
     questionImage.alt = "Historical image related to " + item.name;
     questionImage.src = item.image;
 
-    answerFeedback.textContent = "";
+    // RESET FEEDBACK
+
+    answerFeedback.textContent =
+        "Choose the correct answer to unlock this treasure.";
+
     answerFeedback.className = "";
 
     answerOptions.innerHTML = "";
     continueButton.hidden = true;
+
+    // CREATE ANSWER BUTTONS
 
     item.options.forEach((option, index) => {
 
         const button = document.createElement("button");
 
         button.type = "button";
+
         button.textContent =
             String.fromCharCode(65 + index) + ". " + option;
 
@@ -970,18 +990,23 @@ function collectArtifact(item) {
 
     questionPanel.hidden = false;
 
-    gameMessage.textContent = "Answer the question to collect your treasure!";
+    gameMessage.textContent =
+        "You discovered an ancient " + item.name + "! Test your knowledge!";
 }
 
 
-// CHECK ANSWER
+// CHECK ANSWER AND REWARD PLAYER
 
 function checkAnswer(selectedAnswer, selectedButton) {
 
     if (!activeArtifact || activeArtifact.collected) return;
 
     const item = activeArtifact;
-    const answerButtons = answerOptions.querySelectorAll("button");
+
+    const answerButtons =
+        answerOptions.querySelectorAll("button");
+
+    // CORRECT ANSWER
 
     if (selectedAnswer === item.answer) {
 
@@ -993,17 +1018,44 @@ function checkAnswer(selectedAnswer, selectedButton) {
 
         item.collected = true;
 
+        // ADD ARTIFACT TO INVENTORY
+
         inventory[item.name]++;
+
         collectedCount++;
         score += 100;
 
-        answerFeedback.textContent =
-            "Correct! " + item.fact + " You earned 100 points!";
+        // DISPLAY EDUCATIONAL FEEDBACK
+
+        answerFeedback.innerHTML = "";
+
+        const rewardTitle = document.createElement("h3");
+
+        rewardTitle.textContent =
+            "✦ TREASURE UNLOCKED! ✦";
+
+        const explanation = document.createElement("p");
+
+        explanation.textContent = item.fact;
+
+        const rewardMessage = document.createElement("p");
+
+        rewardMessage.textContent =
+            "You earned an " + item.name + " for your collection!";
+
+        const pointsMessage = document.createElement("p");
+
+        pointsMessage.textContent =
+            "+100 POINTS";
+
+        answerFeedback.appendChild(rewardTitle);
+        answerFeedback.appendChild(explanation);
+        answerFeedback.appendChild(rewardMessage);
+        answerFeedback.appendChild(pointsMessage);
 
         answerFeedback.className = "correct";
 
-        gameMessage.textContent =
-            item.name + " collected! Great work!";
+        // JOURNAL ENTRY
 
         journalEntries.push({
             name: item.name,
@@ -1011,24 +1063,101 @@ function checkAnswer(selectedAnswer, selectedButton) {
             fact: item.fact
         });
 
+        // UPDATE GAME INFORMATION
+
         updateDisplay();
 
+        // LEVEL COMPLETION MESSAGE
+
         if (getArtifacts().every(artifact => artifact.collected)) {
-            answerFeedback.textContent +=
-                " You found all five treasures in this level!";
+
+            const levelMessage = document.createElement("p");
+
+            levelMessage.textContent =
+                "Congratulations! You discovered all five treasures in this level!";
+
+            answerFeedback.appendChild(levelMessage);
         }
+
+        // CONTINUE BUTTON
 
         continueButton.textContent = "Continue Adventure";
         continueButton.hidden = false;
 
-    } else {
+    }
+
+    // INCORRECT ANSWER
+
+    else {
+
+        answerAttempts++;
 
         selectedButton.classList.add("incorrect-answer");
 
-        answerFeedback.textContent =
-            "Not quite! Try again. Hint: " + item.fact;
+        selectedButton.disabled = true;
 
         answerFeedback.className = "incorrect";
+
+        answerFeedback.textContent = "";
+
+        const message = document.createElement("p");
+
+        if (answerAttempts === 1) {
+
+            message.textContent =
+                "Not quite! Take another look at the artifact and think about its importance in Ancient Egyptian history.";
+
+        } else if (answerAttempts === 2) {
+
+            const correctOption = item.options[item.answer];
+
+            message.textContent =
+                "Here's another hint: The correct answer begins with the letter " +
+                correctOption.charAt(0).toUpperCase() + ".";
+
+        } else {
+
+            const correctOption = item.options[item.answer];
+
+            message.textContent =
+                "Remember this for your next discovery: the correct answer is " +
+                correctOption + ". " + item.fact;
+
+        }
+
+        answerFeedback.appendChild(message);
+
+        // ALLOW PLAYER TO TRY AGAIN
+
+        if (answerAttempts >= 3) {
+
+            answerButtons.forEach(button => {
+                button.disabled = true;
+            });
+
+            const retryButton = document.createElement("button");
+
+            retryButton.type = "button";
+            retryButton.textContent = "Try Question Again";
+
+            retryButton.addEventListener("click", function() {
+
+                answerAttempts = 0;
+
+                answerFeedback.textContent =
+                    "Give it another try! Remember what you learned.";
+
+                answerFeedback.className = "";
+
+                answerButtons.forEach(button => {
+                    button.disabled = false;
+                    button.classList.remove("incorrect-answer");
+                });
+
+            });
+
+            answerFeedback.appendChild(retryButton);
+        }
     }
 }
 
@@ -1280,8 +1409,6 @@ function showEndPanel(title, message, isVictory = false) {
         `;
 
         // EXPLORER
-        // The explorer uses the same skin, hair, and clothing colors
-        // as the character drawn during gameplay.
 
         const explorer = document.createElement("div");
         explorer.className = "ceremony-explorer";
@@ -1301,8 +1428,6 @@ function showEndPanel(title, message, isVictory = false) {
         `;
 
         // CROWN
-        // The crown is a separate stage element.
-        // It starts at the Pharaoh's hand and travels to the explorer.
 
         const crown = document.createElement("div");
         crown.className = "ceremony-crown";
@@ -1320,10 +1445,6 @@ function showEndPanel(title, message, isVictory = false) {
         const celebration = document.createElement("p");
         celebration.className = "coronation-text";
         celebration.textContent = "THE PHARAOH HONORS YOU!";
-
-        // IMPORTANT:
-        // Crown is added directly to the stage, not inside the explorer.
-        // This allows it to visibly travel from the king's hand.
 
         stage.appendChild(king);
         stage.appendChild(explorer);

@@ -40,15 +40,19 @@ const answerFeedback = document.getElementById("answer-feedback");
 const continueButton = document.getElementById("continue-button");
 
 
-// SMALLER QUESTION PHOTOS
 
-questionImage.style.width = "130px";
+// QUESTION IMAGE SETTINGS
+
+questionImage.style.width = "160px";
 questionImage.style.maxWidth = "100%";
-questionImage.style.height = "95px";
+questionImage.style.height = "120px";
 questionImage.style.objectFit = "contain";
 questionImage.style.display = "block";
 questionImage.style.margin = "10px auto";
 questionImage.style.borderRadius = "10px";
+questionImage.style.backgroundColor = "#f4e5c4";
+questionImage.style.padding = "8px";
+
 
 questionImage.onerror = function () {
     questionImage.style.display = "none";
@@ -114,7 +118,7 @@ const player = {
 // IMAGE LINKS
 
 const images = {
-    ankh: "https://commons.wikimedia.org/wiki/Special:FilePath/Ankh.svg",
+    ankh: "https://upload.wikimedia.org/wikipedia/commons/6/6b/Ankh.svg",
     papyrus: "https://commons.wikimedia.org/wiki/Special:FilePath/Papyrus_plant.jpg",
     scarab: "https://commons.wikimedia.org/wiki/Special:FilePath/Scarab_beetle.jpg",
     nile: "https://commons.wikimedia.org/wiki/Special:FilePath/Nile_River.jpg",
@@ -882,6 +886,7 @@ function drawPlayer() {
 }
 
 
+
 // DRAW ARTIFACTS
 
 function drawArtifacts() {
@@ -891,22 +896,51 @@ function drawArtifacts() {
         if (item.collected) return;
 
         const x = item.x - cameraX;
+        const y = 340;
 
-        ctx.fillStyle = "#ffd447";
+        // GOLDEN GLOW
+        ctx.save();
+
+        ctx.shadowColor = "#ffd700";
+        ctx.shadowBlur = 18;
+
+        ctx.fillStyle = "#fff0b3";
         ctx.beginPath();
-        ctx.arc(x, 340, 17, 0, Math.PI * 2);
+        ctx.arc(x, y, 23, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.strokeStyle = "#99651d";
+        ctx.shadowBlur = 0;
+
+        // GOLDEN BORDER
+        ctx.strokeStyle = "#b8860b";
         ctx.lineWidth = 3;
         ctx.stroke();
 
-        ctx.fillStyle = "#70451b";
-        ctx.font = "bold 19px Georgia";
-        ctx.textAlign = "center";
-        ctx.fillText(item.symbol, x, 347);
+        // ANKH SYMBOL
+        if (item.name === "Ankh") {
+
+            ctx.fillStyle = "#d4a017";
+            ctx.font = "bold 43px Georgia";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+
+            ctx.fillText("☥", x, y + 1);
+
+        } else {
+
+            ctx.fillStyle = "#70451b";
+            ctx.font = "bold 25px Georgia";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+
+            ctx.fillText(item.symbol, x, y);
+
+        }
+
+        ctx.restore();
     });
 }
+
 
 
 // DRAW OBSTACLES

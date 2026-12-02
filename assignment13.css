@@ -487,7 +487,7 @@ button:active {
     width: 95px;
     height: 165px;
     z-index: 2;
-    animation: pharaoh-breathe 2s ease-in-out infinite;
+    animation: pharaoh-breathe 2.5s ease-in-out infinite;
 }
 
 .pharaoh-head {
@@ -498,7 +498,12 @@ button:active {
     height: 51px;
     z-index: 3;
     overflow: visible;
-    background: linear-gradient(100deg, #945b39 0%, #c98b5c 48%, #a96b43 100%);
+    background: linear-gradient(
+        100deg,
+        #945b39,
+        #c98b5c 48%,
+        #a96b43
+    );
     border: 1px solid #704126;
     border-radius: 48% 48% 43% 43%;
 }
@@ -519,7 +524,15 @@ button:active {
     );
     border: 2px solid #d7aa3d;
     border-radius: 48% 48% 28% 28%;
-    clip-path: polygon(15% 0, 85% 0, 100% 78%, 76% 100%, 50% 82%, 24% 100%, 0 78%);
+    clip-path: polygon(
+        15% 0,
+        85% 0,
+        100% 78%,
+        76% 100%,
+        50% 82%,
+        24% 100%,
+        0 78%
+    );
 }
 
 .pharaoh-eyebrows {
@@ -542,8 +555,16 @@ button:active {
     height: 7px;
     z-index: 2;
     background:
-        radial-gradient(ellipse at 25% 55%, #fff 0 2px, transparent 2.6px),
-        radial-gradient(ellipse at 75% 55%, #fff 0 2px, transparent 2.6px);
+        radial-gradient(
+            ellipse at 25% 55%,
+            #fff 0 2px,
+            transparent 2.6px
+        ),
+        radial-gradient(
+            ellipse at 75% 55%,
+            #fff 0 2px,
+            transparent 2.6px
+        );
     border-bottom: 2px solid #21170f;
 }
 
@@ -609,7 +630,13 @@ button:active {
         #252019 7px
     );
     border: 1px solid #17120e;
-    clip-path: polygon(10% 0, 90% 0, 100% 85%, 50% 100%, 0 85%);
+    clip-path: polygon(
+        10% 0,
+        90% 0,
+        100% 85%,
+        50% 100%,
+        0 85%
+    );
 }
 
 .pharaoh-neck {
@@ -622,6 +649,8 @@ button:active {
     background: #a96740;
 }
 
+/* Pharaoh's own royal headpiece */
+
 .pharaoh-crown {
     position: absolute;
     top: 4px;
@@ -629,7 +658,11 @@ button:active {
     width: 65px;
     height: 35px;
     z-index: 4;
-    background: linear-gradient(135deg, #f9d45b, #b77b20);
+    background: linear-gradient(
+        135deg,
+        #f9d45b,
+        #b77b20
+    );
     border: 3px solid #fff0a0;
     border-radius: 50% 50% 5px 5px;
 }
@@ -651,7 +684,12 @@ button:active {
     left: 10px;
     width: 75px;
     height: 79px;
-    background: linear-gradient(90deg, #98641e, #e9c45d 45%, #b47a25);
+    background: linear-gradient(
+        90deg,
+        #98641e,
+        #e9c45d 45%,
+        #b47a25
+    );
     border: 2px solid #70451e;
     border-radius: 20px 20px 5px 5px;
 }
@@ -665,34 +703,66 @@ button:active {
     font-size: 28px;
 }
 
+/* Pharaoh reaches out to present the crown */
+
 .pharaoh-arm {
     position: absolute;
     top: 88px;
     right: -10px;
     width: 45px;
     height: 13px;
-    z-index: 4;
+    z-index: 5;
     background: #b97843;
     border: 2px solid #57351e;
     border-radius: 12px;
     transform-origin: left center;
     transform: rotate(15deg);
-    animation: raise-arm 2s ease-in-out infinite alternate;
+    animation: present-crown-arm 2.8s ease-in-out 1s forwards;
 }
 
-@keyframes raise-arm {
-    from { transform: rotate(15deg); }
-    to { transform: rotate(-55deg); }
+.pharaoh-arm::after {
+    content: "";
+    position: absolute;
+    right: -5px;
+    top: -1px;
+    width: 10px;
+    height: 10px;
+    background: #c98b60;
+    border: 1px solid #75452d;
+    border-radius: 50%;
+}
+
+@keyframes present-crown-arm {
+    0% {
+        transform: rotate(15deg);
+    }
+
+    35% {
+        transform: rotate(-5deg);
+    }
+
+    70% {
+        transform: rotate(-35deg);
+    }
+
+    100% {
+        transform: rotate(-30deg);
+    }
 }
 
 @keyframes pharaoh-breathe {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-4px); }
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -3px;
+    }
 }
 
 
 /* ==========================================
-   EXPLORER - FACE AND ADVENTURER CLOTHING
+   EXPLORER - MATCHES GAMEPLAY CHARACTER
 ========================================== */
 
 .ceremony-explorer {
@@ -705,6 +775,8 @@ button:active {
     animation: explorer-arrive 1.5s ease-out;
 }
 
+/* Head */
+
 .explorer-head {
     position: absolute;
     top: 5px;
@@ -712,17 +784,25 @@ button:active {
     width: 38px;
     height: 42px;
     z-index: 3;
-    background: linear-gradient(90deg, #a96e45, #d59a67 55%, #b8794e);
+    background: linear-gradient(
+        90deg,
+        #bd8055,
+        #c98b60 55%,
+        #b87950
+    );
     border: 1px solid #75452d;
     border-radius: 48% 48% 45% 45%;
 }
+
+/* Dark hair */
 
 .explorer-hair {
     position: absolute;
     top: -3px;
     left: -2px;
     width: 40px;
-    height: 13px;
+    height: 14px;
+    z-index: 2;
     background: #302018;
     border-radius: 60% 60% 25% 25%;
 }
@@ -738,15 +818,20 @@ button:active {
     border-radius: 5px;
 }
 
+/* Eyebrows */
+
 .explorer-eyebrows {
     position: absolute;
     top: 15px;
     left: 6px;
     width: 10px;
     height: 2px;
+    z-index: 4;
     background: #302018;
     box-shadow: 16px 0 #302018;
 }
+
+/* Eyes */
 
 .explorer-eyes {
     position: absolute;
@@ -754,9 +839,18 @@ button:active {
     left: 6px;
     width: 25px;
     height: 6px;
+    z-index: 4;
     background:
-        radial-gradient(ellipse at 25% 50%, #fff 0 2px, transparent 2.5px),
-        radial-gradient(ellipse at 75% 50%, #fff 0 2px, transparent 2.5px);
+        radial-gradient(
+            ellipse at 25% 50%,
+            #fff8e9 0 2px,
+            transparent 2.5px
+        ),
+        radial-gradient(
+            ellipse at 75% 50%,
+            #fff8e9 0 2px,
+            transparent 2.5px
+        );
     border-bottom: 1px solid #302018;
 }
 
@@ -772,16 +866,21 @@ button:active {
     box-shadow: 15px 0 #241a14;
 }
 
+/* Nose */
+
 .explorer-nose {
     position: absolute;
     top: 22px;
     left: 17px;
     width: 5px;
     height: 8px;
+    z-index: 4;
     border-right: 1px solid #8d5538;
     border-bottom: 1px solid #8d5538;
     border-radius: 0 0 4px 0;
 }
+
+/* Mouth */
 
 .explorer-mouth {
     position: absolute;
@@ -789,9 +888,12 @@ button:active {
     left: 13px;
     width: 12px;
     height: 3px;
+    z-index: 4;
     border-bottom: 1px solid #75402f;
     border-radius: 50%;
 }
+
+/* Neck */
 
 .explorer-neck {
     position: absolute;
@@ -800,8 +902,10 @@ button:active {
     width: 13px;
     height: 12px;
     z-index: 1;
-    background: #b8794e;
+    background: #bd8055;
 }
+
+/* Cream linen tunic */
 
 .explorer-body {
     position: absolute;
@@ -809,10 +913,28 @@ button:active {
     left: 8px;
     width: 53px;
     height: 52px;
-    background: linear-gradient(90deg, #b6a078, #f0dfb7 50%, #c4ae83);
+    z-index: 2;
+    background: linear-gradient(
+        90deg,
+        #b6a078,
+        #ead9b2 50%,
+        #c4ae83
+    );
     border: 2px solid #806039;
     border-radius: 12px 12px 5px 5px;
 }
+
+.explorer-body::after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 23px;
+    width: 2px;
+    height: 33px;
+    background: rgba(128, 96, 57, 0.3);
+}
+
+/* Brown belt */
 
 .explorer-belt {
     position: absolute;
@@ -820,10 +942,22 @@ button:active {
     left: 9px;
     width: 51px;
     height: 7px;
-    z-index: 2;
+    z-index: 3;
     background: #75502e;
     border: 1px solid #3d291a;
 }
+
+.explorer-belt::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 22px;
+    width: 6px;
+    height: 5px;
+    background: #d4a33e;
+}
+
+/* Legs and sandals */
 
 .explorer-legs {
     position: absolute;
@@ -831,51 +965,154 @@ button:active {
     left: 15px;
     width: 14px;
     height: 27px;
-    background: #63452b;
-    box-shadow: 20px 0 #63452b;
+    z-index: 1;
+    background: #63452f;
+    box-shadow: 20px 0 #63452f;
+}
+
+.explorer-legs::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: -3px;
+    width: 18px;
+    height: 5px;
+    background: #3d291d;
+    border-radius: 3px;
+    box-shadow: 20px 0 #3d291d;
 }
 
 @keyframes explorer-arrive {
-    from { opacity: 0; transform: translateX(55px); }
-    to { opacity: 1; transform: translateX(0); }
+    from {
+        opacity: 0;
+        transform: translateX(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
 
 /* ==========================================
-   CROWN MOVES TO THE EXPLORER'S HEAD
+   CROWN HANDOVER ANIMATION
 ========================================== */
+
+/*
+   The crown is a separate element inside the stage.
+   It begins near the Pharaoh's outstretched hand.
+   It then travels to the explorer's head.
+*/
 
 .ceremony-crown {
     position: absolute;
-    left: 7px;
-    top: -29px;
+    left: 38%;
+    top: 127px;
+    width: 40px;
+    height: 29px;
     z-index: 10;
-    color: #ffe05c;
-    font-family: Georgia, serif;
-    font-size: 38px;
-    line-height: 1;
-    white-space: nowrap;
-    text-shadow: 0 0 5px #fff0a0, 0 0 12px #f6b82e;
-    opacity: 0;
-    transform: scale(0.3) rotate(-20deg);
+
+    opacity: 1;
+
+    background: linear-gradient(
+        135deg,
+        #fff09a 0%,
+        #f5c842 35%,
+        #c8891d 100%
+    );
+
+    border: 2px solid #ffe99a;
+    border-radius: 5px 5px 4px 4px;
+
+    clip-path: polygon(
+        0 100%,
+        8% 28%,
+        30% 58%,
+        50% 0,
+        70% 58%,
+        92% 28%,
+        100% 100%
+    );
+
+    filter: drop-shadow(0 0 5px #ffd85b);
+
+    transform: rotate(-8deg);
+
     transform-origin: center bottom;
-    animation: crown-presentation 1.2s ease-out 4s forwards;
+
+    animation: crown-handover 2.8s cubic-bezier(
+        0.35,
+        0.05,
+        0.25,
+        1
+    ) 1s forwards;
 }
 
-@keyframes crown-presentation {
-    0% { opacity: 0; transform: scale(0.3) rotate(-20deg); }
-    65% { opacity: 1; transform: scale(1.2) rotate(8deg); }
-    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+/* Jewel on the crown */
+
+.crown-jewel {
+    position: absolute;
+    top: 12px;
+    left: 16px;
+    width: 7px;
+    height: 7px;
+    z-index: 2;
+    background: #c92e35;
+    border: 1px solid #ffe6a6;
+    border-radius: 50%;
+}
+
+/* The crown moves smoothly from the king's hand to the explorer */
+
+@keyframes crown-handover {
+    0% {
+        left: 38%;
+        top: 127px;
+        opacity: 1;
+        transform: rotate(-8deg) scale(0.9);
+    }
+
+    25% {
+        left: 46%;
+        top: 94px;
+        opacity: 1;
+        transform: rotate(8deg) scale(1);
+    }
+
+    55% {
+        left: 58%;
+        top: 72px;
+        opacity: 1;
+        transform: rotate(-4deg) scale(1.05);
+    }
+
+    80% {
+        left: 69%;
+        top: 79px;
+        opacity: 1;
+        transform: rotate(4deg) scale(1);
+    }
+
+    100% {
+        left: 73%;
+        top: 82px;
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+    }
 }
 
 
-/* SPARKLES */
+/* ==========================================
+   SPARKLES
+========================================== */
 
 .ceremony-sparkles {
     position: absolute;
     top: 12%;
     left: 0;
     width: 100%;
+    z-index: 8;
 
     color: #ffe66b;
     font-size: 24px;
@@ -883,7 +1120,7 @@ button:active {
 
     opacity: 0;
 
-    animation: sparkle-celebration 1s ease-in-out 4s 4;
+    animation: sparkle-celebration 1s ease-in-out 3.8s 4;
 }
 
 @keyframes sparkle-celebration {
@@ -904,13 +1141,16 @@ button:active {
 }
 
 
-/* VICTORY MESSAGE */
+/* ==========================================
+   VICTORY MESSAGE
+========================================== */
 
 .coronation-text {
     position: absolute;
     bottom: 3px;
     left: 0;
     width: 100%;
+    z-index: 9;
 
     color: #ffe36c;
     font-size: 1rem;
@@ -921,7 +1161,7 @@ button:active {
 
     opacity: 0;
 
-    animation: victory-message 1s ease-in-out 4.5s forwards;
+    animation: victory-message 1s ease-in-out 4.2s forwards;
 }
 
 @keyframes victory-message {
@@ -937,11 +1177,13 @@ button:active {
 }
 
 
-/* FINAL SCORE */
+/* ==========================================
+   FINAL SCORE
+========================================== */
 
 .victory-details {
     opacity: 0;
-    animation: reveal-results 1s ease-in-out 5.2s forwards;
+    animation: reveal-results 1s ease-in-out 4.8s forwards;
 }
 
 @keyframes reveal-results {
@@ -957,7 +1199,9 @@ button:active {
 }
 
 
-/* RESPONSIVE DESIGN */
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
 
 @media (max-width: 600px) {
 
@@ -1013,9 +1257,15 @@ button:active {
     }
 
     .ceremony-crown {
-        left: 7px;
-        top: -27px;
-        font-size: 34px;
+        width: 35px;
+        height: 26px;
+    }
+
+    .crown-jewel {
+        top: 10px;
+        left: 14px;
+        width: 6px;
+        height: 6px;
     }
 
     .coronation-text {
@@ -1030,7 +1280,9 @@ button:active {
 }
 
 
-/* RESPECT REDUCED-MOTION PREFERENCES */
+/* ==========================================
+   RESPECT REDUCED-MOTION PREFERENCES
+========================================== */
 
 @media (prefers-reduced-motion: reduce) {
 

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -44,8 +43,8 @@
             </div>
 
             <p>
-                Collect ancient artifacts, avoid obstacles,
-                and answer historical questions as you explore.
+                Collect ancient artifacts, explore Egyptian history,
+                and answer knowledge challenges to complete your adventure.
             </p>
 
             <button id="start-button" type="button">
@@ -58,13 +57,24 @@
         <!-- GAME SCREEN -->
         <section id="game-screen" class="screen" hidden>
 
+            <!-- GAME PROGRESS -->
             <div class="game-info">
 
-                <div>Score: <span id="score">0</span></div>
+                <div>
+                    Score:
+                    <span id="score">0</span>
+                </div>
 
-                <div>Lives: <span id="lives">3</span></div>
+                <div>
+                    Treasures Collected:
+                    <span id="artifacts">0</span> / 15
+                </div>
 
-                <div>Artifacts: <span id="artifacts">0</span></div>
+                <!-- Hidden temporarily for JavaScript compatibility -->
+                <div hidden>
+                    Lives:
+                    <span id="lives">3</span>
+                </div>
 
             </div>
 
@@ -72,14 +82,18 @@
             <!-- LEVEL INFORMATION -->
             <div class="level-info">
 
-                <h2 id="level-name">Level 1: Desert of Secrets</h2>
+                <h2 id="level-name">
+                    Level 1: Desert of Secrets
+                </h2>
 
                 <p id="level-description">
                     Explore the Egyptian desert and discover ancient treasures.
                 </p>
 
                 <p>
-                    Level <span id="level-number">1</span> of 3
+                    Level
+                    <span id="level-number">1</span>
+                    of 3
                 </p>
 
                 <div class="level-list">
@@ -98,7 +112,6 @@
                 height="450"
             ></canvas>
 
-
             <p id="game-message">
                 Use the arrow keys to move and the spacebar to jump.
             </p>
@@ -108,6 +121,10 @@
             <div class="inventory">
 
                 <h3>Artifact Collection</h3>
+
+                <p>
+                    Collect all 15 treasures to unlock the Pharaoh's chamber!
+                </p>
 
                 <div class="artifact-grid">
 
@@ -166,8 +183,6 @@
 
                 </div>
 
-
-                <!-- TOTAL TREASURES -->
                 <h3>
                     Total Treasures:
                     <span id="treasures-collected">0</span> / 15
@@ -176,18 +191,22 @@
             </div>
 
 
-            <!-- EXPLORER JOURNAL BUTTON -->
+            <!-- EXPLORER JOURNAL -->
             <button id="journal-button" type="button">
                 View Explorer Journal
             </button>
 
 
-            <!-- QUESTION PANEL -->
+            <!-- EDUCATIONAL QUESTION PANEL -->
             <div id="question-panel" class="question-panel" hidden>
 
-                <h2 id="question-artifact">Ancient Artifact</h2>
+                <h2 id="question-artifact">
+                    Ancient Artifact
+                </h2>
 
-                <h3 id="question-title">Knowledge Challenge</h3>
+                <h3 id="question-title">
+                    Knowledge Challenge
+                </h3>
 
                 <img
                     id="question-image"
@@ -217,9 +236,8 @@
     </main>
 
 
-    <!-- JAVASCRIPT -->
+    <!-- GAME JAVASCRIPT -->
     <script src="assignment13.js"></script>
 
 </body>
-
 </html>

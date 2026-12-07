@@ -1575,16 +1575,19 @@ function showEndPanel(title, message, isVictory = false) {
 
         // EXPLORER
 
-        const explorer = document.createElement("div");
-        explorer.className = "ceremony-explorer";
+   const explorer = document.createElement("div");
+   explorer.className = "ceremony-explorer";
 
-        explorer.innerHTML = `
-            <div class="explorer-head">
-                <div class="explorer-eyes"></div>
-            </div>
-            <div class="explorer-body"></div>
-            <div class="explorer-legs"></div>
-        `;
+   explorer.innerHTML = `
+    <div class="explorer-head">
+        <div class="explorer-hair"></div>
+        <div class="explorer-eyes"></div>
+       </div>
+
+       <div class="explorer-body"></div>
+       <div class="explorer-belt"></div>
+       <div class="explorer-legs"></div>
+         `;
 
         // MOVING CROWN
 

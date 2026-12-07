@@ -1817,7 +1817,7 @@ function winGame() {
 
     showEndPanel(
         "Secrets of Ancient Egypt Uncovered!",
-        "Congratulations! You completed all three levels, collected 15 treasures, and discovered fascinating facts about Ancient Egypt. You earned 200 bonus points!",
+        "Congratulations! You completed all three levels, collected 15 treasures, and discovered fascinating facts about Ancient Egypt. You earned 300 bonus points!",
         true
     );
 }

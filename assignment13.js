@@ -1,9 +1,9 @@
-/*
- ==========================================
+/* ==========================================
    SECRETS OF ANCIENT EGYPT
    COP4813 - ASSIGNMENT 13
    Three-Level Educational Adventure
 ========================================== */
+
 
 // HTML ELEMENTS
 
@@ -17,7 +17,6 @@ const canvas = document.getElementById("game-canvas");
 const ctx = canvas.getContext("2d");
 
 const scoreDisplay = document.getElementById("score");
-const livesDisplay = document.getElementById("lives");
 const artifactsDisplay = document.getElementById("artifacts");
 const gameMessage = document.getElementById("game-message");
 
@@ -67,7 +66,6 @@ const groundY = 385;
 const gravity = 0.65;
 
 let score = 0;
-let lives = 3;
 let collectedCount = 0;
 let currentLevel = 0;
 
@@ -316,135 +314,50 @@ function getArtifacts() {
 // OBSTACLES
 
 const obstacles = [
-    { x: 575, width: 45, height: 38, solved: false },
-    { x: 1025, width: 50, height: 42, solved: false },
-    { x: 1475, width: 55, height: 40, solved: false },
-    { x: 1925, width: 45, height: 38, solved: false }
-];
-
-// EDUCATIONAL CHALLENGES THAT UNLOCK THE STONE GATES
-// Each level has four short history questions.
-
-const obstacleChallenges = [
-    // LEVEL 1: DESERT OF SECRETS
-    [
-        {
-            name: "Nile River Gate",
-            symbol: "🌊",
-            question: "Why was the Nile River important to ancient Egyptians?",
-            options: ["It provided water and fertile soil", "It kept the desert cold", "It connected Egypt to the ocean", "It created mountains"],
+    {
+        x: 575, width: 45, height: 38, passed: false,
+        challenge: {
+            isGate: true, name: "Knowledge Gate", symbol: "𓂀",
+            question: "Why was the Nile River so important to Ancient Egypt?",
+            options: ["It provided water and fertile soil", "It was covered in ice", "It connected Egypt to the Pacific Ocean", "It was used only for decoration"],
             answer: 0,
-            fact: "The Nile provided water, transportation, and fertile soil that helped farming communities grow.",
+            fact: "The Nile provided water, transportation, and fertile soil that supported farming and settlements.",
             image: images.nile
-        },
-        {
-            name: "Pyramid Gate",
-            symbol: "🔺",
-            question: "What was the main purpose of many Egyptian pyramids?",
-            options: ["They were marketplaces", "They were royal tombs", "They were farms", "They were schools"],
-            answer: 1,
-            fact: "Many pyramids were built as royal tombs and were connected to Egyptian beliefs about the afterlife.",
-            image: images.pyramids
-        },
-        {
-            name: "Writing Gate",
-            symbol: "📜",
-            question: "What was papyrus used for in ancient Egypt?",
-            options: ["Making weapons", "Building stone walls", "Making a writing material", "Making glass"],
-            answer: 2,
-            fact: "Papyrus was made from a plant that grew near the Nile and was used as a writing material.",
-            image: images.papyrus
-        },
-        {
-            name: "Life Symbol Gate",
-            symbol: "☥",
-            question: "Which symbol was associated with life in ancient Egypt?",
-            options: ["The Ankh", "The pyramid", "The crown", "The boat"],
-            answer: 0,
-            fact: "The Ankh is an ancient Egyptian symbol associated with life and immortality.",
-            image: images.ankh
         }
-    ],
-
-    // LEVEL 2: TEMPLE OF KNOWLEDGE
-    [
-        {
-            name: "Hieroglyphics Gate",
-            symbol: "𓂀",
-            question: "What were hieroglyphics?",
-            options: ["A type of building", "A system of writing using signs and symbols", "A farming tool", "A musical instrument"],
-            answer: 1,
-            fact: "Hieroglyphics were a writing system that used picture signs and other symbols.",
-            image: images.hieroglyphics
-        },
-        {
-            name: "Sun God Gate",
-            symbol: "☀",
-            question: "Which ancient Egyptian god was associated with the sun?",
-            options: ["Anubis", "Osiris", "Ra", "Thoth"],
-            answer: 2,
-            fact: "Ra was an important sun god in ancient Egyptian religion.",
-            image: images.hieroglyphics
-        },
-        {
-            name: "Rosetta Stone Gate",
-            symbol: "🪨",
-            question: "Why was the Rosetta Stone important?",
-            options: ["It helped scholars understand hieroglyphics", "It was used to build pyramids", "It was a royal throne", "It was a farming calendar"],
+    },
+    {
+        x: 1025, width: 50, height: 42, passed: false,
+        challenge: {
+            isGate: true, name: "Knowledge Gate", symbol: "𓂀",
+            question: "What was the purpose of Egyptian hieroglyphics?",
+            options: ["A writing system", "A type of weapon", "A farming tool", "A musical instrument"],
             answer: 0,
-            fact: "The Rosetta Stone contained the same message in different scripts and helped scholars decipher hieroglyphics.",
-            image: images.rosetta
-        },
-        {
-            name: "Scribe Gate",
-            symbol: "✍",
-            question: "What did scribes do in ancient Egypt?",
-            options: ["Only guarded temples", "Recorded information and documents", "Built every pyramid", "Led the army"],
-            answer: 1,
-            fact: "Scribes were trained writers who recorded information, accounts, and important documents.",
+            fact: "Hieroglyphics were a writing system that used pictures and symbols to record language and information.",
             image: images.hieroglyphics
         }
-    ],
-
-    // LEVEL 3: PHARAOH'S TOMB
-    [
-        {
-            name: "Afterlife Gate",
-            symbol: "⚱",
+    },
+    {
+        x: 1475, width: 55, height: 40, passed: false,
+        challenge: {
+            isGate: true, name: "Knowledge Gate", symbol: "𓂀",
             question: "Why did ancient Egyptians practice mummification?",
-            options: ["To prepare the body for the afterlife", "To prepare people for battle", "To celebrate the harvest", "To prevent people from traveling"],
+            options: ["They believed in an afterlife", "They wanted to build boats", "They were preparing food", "They wanted to make clothing"],
             answer: 0,
-            fact: "Mummification preserved the body because many ancient Egyptians believed in life after death.",
+            fact: "Mummification preserved the body because ancient Egyptians believed it was important for the afterlife.",
             image: images.tutankhamun
-        },
-        {
-            name: "Pharaoh Gate",
-            symbol: "👑",
-            question: "Who was the pharaoh in ancient Egypt?",
-            options: ["A farmer", "A merchant", "The ruler", "A soldier"],
-            answer: 2,
-            fact: "A pharaoh was the ruler of ancient Egypt and held religious and political authority.",
-            image: images.tutankhamun
-        },
-        {
-            name: "Tutankhamun Gate",
-            symbol: "𓁹",
-            question: "Why is Tutankhamun especially well known today?",
-            options: ["He invented papyrus", "His tomb was discovered with many treasures", "He built the Nile River", "He founded Rome"],
-            answer: 1,
-            fact: "Tutankhamun was a young pharaoh whose tomb was discovered in 1922 with many valuable objects.",
-            image: images.tutankhamun
-        },
-        {
-            name: "Royal Burial Gate",
-            symbol: "🏺",
-            question: "What was the Valley of the Kings used for?",
-            options: ["Growing crops", "Trading boats", "Royal burials", "Training horses"],
-            answer: 2,
-            fact: "The Valley of the Kings was a burial place for many pharaohs during Egypt's New Kingdom.",
-            image: images.valley
         }
-    ]
+    },
+    {
+        x: 1925, width: 45, height: 38, passed: false,
+        challenge: {
+            isGate: true, name: "Knowledge Gate", symbol: "𓂀",
+            question: "What was the title of an ancient Egyptian ruler?",
+            options: ["Pharaoh", "Senator", "Knight", "Governor"],
+            answer: 0,
+            fact: "A pharaoh was the ruler of ancient Egypt and held political and religious authority.",
+            image: images.tutankhamun
+        }
+    }
 ];
 
 // START GAME
@@ -454,7 +367,6 @@ startButton.addEventListener("click", startGame);
 function startGame() {
 
     score = 0;
-    lives = 3;
     collectedCount = 0;
     currentLevel = 0;
 
@@ -465,6 +377,11 @@ function startGame() {
     };
 
     journalEntries = [];
+
+    obstacles.forEach(obstacle => {
+        obstacle.passed = false;
+        obstacle.challenge.collected = false;
+    });
 
     player.x = 70;
     player.y = groundY - player.height;
@@ -485,10 +402,6 @@ function startGame() {
         });
     });
 
-    obstacles.forEach(obstacle => {
-        obstacle.solved = false;
-    });
-
     questionPanel.hidden = true;
     continueButton.hidden = true;
 
@@ -506,7 +419,7 @@ function startGame() {
     updateDisplay();
 
     gameMessage.textContent =
-        "Your adventure begins! Find five treasures and answer the knowledge gates to explore each level.";
+        "Your adventure begins! Find the five treasures in the desert.";
 
     cancelAnimationFrame(animationId);
     gameLoop();
@@ -643,7 +556,6 @@ function drawDesert() {
 
     // Sand details
     ctx.fillStyle = "#edc987";
-
     for (let i = 0; i < 12; i++) {
         const x = (i * 95 - cameraX * 0.7) % canvas.width;
         ctx.fillRect((x + canvas.width) % canvas.width, 420, 35, 3);
@@ -722,21 +634,44 @@ function drawTemple() {
         ctx.fillRect(x + 25, 95, 8, 265);
     }
 
-    // Torches
+    // WALL-MOUNTED TORCHES: each torch is physically attached to a pillar
     for (let i = 0; i < 4; i++) {
-        const x = 120 + i * 260 - (cameraX * 0.35 % 260);
+        const pillarX = i * 230 - (cameraX * 0.35 % 230);
+        const torchX = pillarX + 62;
 
+        // Stone bracket visibly connects the torch to the pillar
+        ctx.fillStyle = "#65482c";
+        ctx.fillRect(pillarX + 52, 218, 13, 8);
+        ctx.fillStyle = "#c19a61";
+        ctx.fillRect(pillarX + 54, 216, 9, 4);
+
+        // Wooden torch handle
         ctx.fillStyle = "#593d25";
-        ctx.fillRect(x, 205, 12, 45);
+        ctx.fillRect(torchX, 198, 10, 48);
+        ctx.fillStyle = "#9a6738";
+        ctx.fillRect(torchX + 2, 201, 3, 41);
 
-        ctx.fillStyle = "#ffb52e";
+        // Warm glow behind the flame
+        const glow = ctx.createRadialGradient(
+            torchX + 5, 190, 2,
+            torchX + 5, 190, 38
+        );
+        glow.addColorStop(0, "rgba(255, 190, 65, 0.42)");
+        glow.addColorStop(1, "rgba(255, 160, 35, 0)");
+        ctx.fillStyle = glow;
         ctx.beginPath();
-        ctx.arc(x + 6, 195, 13, 0, Math.PI * 2);
+        ctx.arc(torchX + 5, 190, 38, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Flame
+        ctx.fillStyle = "#ff9f24";
+        ctx.beginPath();
+        ctx.ellipse(torchX + 5, 190, 10, 17, 0, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.fillStyle = "#fff0a6";
         ctx.beginPath();
-        ctx.arc(x + 6, 195, 6, 0, Math.PI * 2);
+        ctx.ellipse(torchX + 5, 193, 4, 9, 0, 0, Math.PI * 2);
         ctx.fill();
     }
 
@@ -917,7 +852,7 @@ function drawObstacles() {
 
     obstacles.forEach(obstacle => {
 
-        if (obstacle.solved) return;
+        if (obstacle.passed) return;
 
         const x = obstacle.x - cameraX;
 
@@ -936,17 +871,11 @@ function drawObstacles() {
             obstacle.width - 10,
             7
         );
-
-        // The question mark shows that this barrier is a knowledge challenge.
-        ctx.fillStyle = "#fff0c2";
-        ctx.font = "bold 22px Georgia";
-        ctx.textAlign = "center";
-        ctx.fillText("?", x + obstacle.width / 2, groundY - 12);
     });
 }
 
 
-// OPEN ARTIFACT QUESTION
+// OPEN QUESTION
 
 function collectArtifact(item) {
 
@@ -960,24 +889,10 @@ function collectArtifact(item) {
     player.velocityY = 0;
 
     questionArtifact.textContent = item.symbol;
-
-    questionTitle.textContent = item.isObstacleChallenge
-        ? "Knowledge Gate: " + item.name
-        : "Ancient " + item.name + " Discovery";
-
-    // SHOW A SHORT HISTORICAL LESSON BEFORE THE QUESTION.
-
-    questionText.innerHTML = `
-        <h3>${item.isObstacleChallenge ? "LEARN TO UNLOCK THE GATE" : "DISCOVERY CLUE"}</h3>
-
-        <p>${item.fact}</p>
-
-        <h3>${item.isObstacleChallenge ? "GATE CHALLENGE" : "HISTORICAL QUESTION"}</h3>
-
-        <p>${item.question}</p>
-    `;
-
-    // SHOW HISTORICAL IMAGE
+    questionTitle.textContent = item.isGate
+        ? "Ancient Knowledge Gate"
+        : "Ancient " + item.name + " Challenge";
+    questionText.textContent = item.question;
 
     questionImage.style.display = "block";
     questionImage.alt = "Historical image related to " + item.name;
@@ -989,14 +904,11 @@ function collectArtifact(item) {
     answerOptions.innerHTML = "";
     continueButton.hidden = true;
 
-    // CREATE ANSWER BUTTONS
-
     item.options.forEach((option, index) => {
 
         const button = document.createElement("button");
 
         button.type = "button";
-
         button.textContent =
             String.fromCharCode(65 + index) + ". " + option;
 
@@ -1009,9 +921,9 @@ function collectArtifact(item) {
 
     questionPanel.hidden = false;
 
-    gameMessage.textContent = item.isObstacleChallenge
-        ? "Study the clue and answer correctly to open the stone gate!"
-        : "Study the discovery clue and answer correctly to add the treasure to your collection!";
+    gameMessage.textContent = item.isGate
+        ? "Answer the history question to open the stone gate!"
+        : "Answer the question to collect your treasure!";
 }
 
 
@@ -1031,12 +943,11 @@ function checkAnswer(selectedAnswer, selectedButton) {
         });
 
         selectedButton.classList.add("correct-answer");
+
         item.collected = true;
 
-        if (item.isObstacleChallenge) {
+        if (item.isGate) {
 
-            // A correct answer opens the barrier without taking away a life.
-            item.obstacle.solved = true;
             score += 50;
 
             answerFeedback.textContent =
@@ -1044,27 +955,22 @@ function checkAnswer(selectedAnswer, selectedButton) {
 
             answerFeedback.className = "correct";
 
-            gameMessage.textContent =
-                "Knowledge gate unlocked! Keep exploring the level.";
+            gameMessage.textContent = "Knowledge gate unlocked! Keep exploring.";
 
             journalEntries.push({
-                name: item.name,
+                name: "Knowledge Gate",
                 level: levels[currentLevel].name,
                 fact: item.fact
             });
 
         } else {
 
-            // Add the discovered artifact to the matching inventory category.
-            if (Object.prototype.hasOwnProperty.call(inventory, item.name)) {
-                inventory[item.name]++;
-            }
-
+            inventory[item.name]++;
             collectedCount++;
             score += 100;
 
             answerFeedback.textContent =
-                "Excellent discovery! " + item.fact + " You earned 100 points and added " + item.name + " to your collection!";
+                "Correct! " + item.fact + " You earned 100 points!";
 
             answerFeedback.className = "correct";
 
@@ -1085,18 +991,15 @@ function checkAnswer(selectedAnswer, selectedButton) {
 
         updateDisplay();
 
-        continueButton.textContent = item.isObstacleChallenge
-            ? "Continue Through the Gate"
-            : "Continue Adventure";
+        continueButton.textContent = "Continue Adventure";
         continueButton.hidden = false;
 
     } else {
 
         selectedButton.classList.add("incorrect-answer");
 
-        answerFeedback.textContent = item.isObstacleChallenge
-            ? "Not quite! The gate is still closed. Review the clue above and try another answer."
-            : "Not quite! Take another look at the discovery clue above, then try again.";
+        answerFeedback.textContent =
+            "Not quite! Try again. Hint: " + item.fact;
 
         answerFeedback.className = "incorrect";
     }
@@ -1107,9 +1010,18 @@ function checkAnswer(selectedAnswer, selectedButton) {
 
 continueButton.addEventListener("click", function() {
 
+    const completedGate = activeArtifact && activeArtifact.isGate
+        ? activeArtifact
+        : null;
+
     questionPanel.hidden = true;
 
     questionActive = false;
+
+    if (completedGate && completedGate.obstacle) {
+        completedGate.obstacle.passed = true;
+    }
+
     activeArtifact = null;
 
     answerOptions.innerHTML = "";
@@ -1127,17 +1039,17 @@ continueButton.addEventListener("click", function() {
 
             currentLevel++;
 
-            // Each new level has its own four knowledge gates.
-            obstacles.forEach(obstacle => {
-                obstacle.solved = false;
-            });
-
             player.x = 70;
             player.y = groundY - player.height;
             player.velocityY = 0;
             player.jumping = false;
 
             cameraX = 0;
+
+            obstacles.forEach(obstacle => {
+                obstacle.passed = false;
+                obstacle.challenge.collected = false;
+            });
 
             updateLevelDisplay();
 
@@ -1185,9 +1097,9 @@ function checkCollisions() {
 
     if (questionActive) return;
 
-    obstacles.forEach((obstacle, index) => {
+    for (const obstacle of obstacles) {
 
-        if (obstacle.solved || questionActive) return;
+        if (obstacle.passed) continue;
 
         const touching =
             player.x + player.width > obstacle.x &&
@@ -1197,23 +1109,19 @@ function checkCollisions() {
 
             keys = {};
 
-            // Stop just before the barrier while the player answers its question.
+            // Stop the explorer in front of the gate until the question is answered.
             player.x = Math.max(0, obstacle.x - player.width - 2);
             player.y = groundY - player.height;
             player.velocityY = 0;
             player.jumping = false;
 
-            const challenge = {
-                ...obstacleChallenges[currentLevel][index],
-                isObstacleChallenge: true,
-                obstacle: obstacle,
-                collected: false
-            };
-
-            collectArtifact(challenge);
+            obstacle.challenge.obstacle = obstacle;
+            collectArtifact(obstacle.challenge);
+            break;
         }
-    });
+    }
 }
+
 
 // JOURNAL
 
@@ -1290,7 +1198,6 @@ function openJournal() {
 function updateDisplay() {
 
     scoreDisplay.textContent = score;
-    livesDisplay.textContent = lives;
     artifactsDisplay.textContent = collectedCount;
 
     ankhDisplay.textContent = inventory.Ankh;
@@ -1337,14 +1244,9 @@ function showEndPanel(title, message, isVictory = false) {
         king.innerHTML = `
             <div class="pharaoh-crown"></div>
             <div class="pharaoh-head">
-                <div class="pharaoh-headdress"></div>
-                <div class="pharaoh-eyebrows"></div>
                 <div class="pharaoh-eyes"></div>
-                <div class="pharaoh-nose"></div>
-                <div class="pharaoh-mouth"></div>
                 <div class="pharaoh-beard"></div>
             </div>
-            <div class="pharaoh-neck"></div>
             <div class="pharaoh-body"></div>
             <div class="pharaoh-arm"></div>
         `;
@@ -1356,15 +1258,9 @@ function showEndPanel(title, message, isVictory = false) {
 
         explorer.innerHTML = `
             <div class="explorer-head">
-                <div class="explorer-hair"></div>
-                <div class="explorer-eyebrows"></div>
                 <div class="explorer-eyes"></div>
-                <div class="explorer-nose"></div>
-                <div class="explorer-mouth"></div>
             </div>
-            <div class="explorer-neck"></div>
             <div class="explorer-body"></div>
-            <div class="explorer-belt"></div>
             <div class="explorer-legs"></div>
         `;
 
@@ -1384,9 +1280,12 @@ function showEndPanel(title, message, isVictory = false) {
         celebration.className = "coronation-text";
         celebration.textContent = "THE PHARAOH HONORS YOU!";
 
+        // Place the crown inside the explorer so its final position is
+        // anchored to the explorer's head instead of the stage or shoulder.
+        explorer.appendChild(crown);
+
         stage.appendChild(king);
         stage.appendChild(explorer);
-        explorer.appendChild(crown);
         stage.appendChild(sparkles);
         stage.appendChild(celebration);
 

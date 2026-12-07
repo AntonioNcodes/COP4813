@@ -336,6 +336,7 @@ button:active {
     color: white !important;
 }
 
+
 /* JOURNAL PANEL */
 
 .journal-panel {
@@ -472,7 +473,6 @@ button:active {
     font-weight: bold;
     letter-spacing: 3px;
 }
-
 
 /* ==========================================
    PHARAOH - FACIAL FEATURES AND ROYAL CLOTHING
@@ -688,6 +688,7 @@ button:active {
     50% { transform: translateY(-4px); }
 }
 
+
 /* ==========================================
    EXPLORER - FACE AND ADVENTURER CLOTHING
 ========================================== */
@@ -881,8 +882,6 @@ button:active {
         transform: translate(0, 0) scale(1) rotate(0deg);
     }
 }
-
-
 /* SPARKLES */
 
 .ceremony-sparkles {
@@ -916,6 +915,7 @@ button:active {
         transform: scale(0.8);
     }
 }
+
 
 /* VICTORY MESSAGE */
 
@@ -1060,7 +1060,6 @@ button:active {
 }
 
 
-
 /* ==========================================
    ARTIFACT COLLECTION
 ========================================== */
@@ -1176,5 +1175,270 @@ button:active {
 
     .artifact-card p {
         font-size: 0.75rem;
+    }
+}
+
+/* ==========================================
+   ANCIENT EGYPTIAN GUIDE
+   INTRODUCTIONS AND LEVEL DIALOGUE
+========================================== */
+
+.guide-panel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1100;
+
+    width: 90%;
+    max-width: 580px;
+    max-height: 85vh;
+    overflow-y: auto;
+
+    margin: 0;
+    padding: 28px 30px;
+
+    color: #fff4d6;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(81, 52, 27, 0.99),
+            rgba(37, 24, 15, 0.99)
+        );
+
+    border: 4px solid #e2b34c;
+    border-radius: 18px;
+
+    box-shadow:
+        0 0 0 5px rgba(214, 164, 59, 0.12),
+        0 12px 35px rgba(0, 0, 0, 0.8);
+
+    animation: guide-appear 0.5s ease-out;
+}
+
+
+/* GUIDE WINDOW APPEARANCE */
+
+@keyframes guide-appear {
+
+    from {
+        opacity: 0;
+        transform: translate(-50%, -45%) scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+
+/* GUIDE CHARACTER MEDALLION */
+
+.guide-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 90px;
+    height: 90px;
+
+    margin: 0 auto 12px;
+
+    color: #ffe6a6;
+    font-size: 52px;
+
+    background:
+        radial-gradient(
+            circle,
+            #9b6b2e,
+            #51351c
+        );
+
+    border: 4px solid #e2b34c;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 15px rgba(245, 199, 94, 0.45),
+        inset 0 0 12px rgba(255, 226, 154, 0.2);
+
+    animation: guide-glow 2.5s ease-in-out infinite;
+}
+
+
+/* GUIDE MEDALLION GLOW */
+
+@keyframes guide-glow {
+
+    0%, 100% {
+        box-shadow:
+            0 0 10px rgba(245, 199, 94, 0.3),
+            inset 0 0 10px rgba(255, 226, 154, 0.15);
+    }
+
+    50% {
+        box-shadow:
+            0 0 22px rgba(245, 199, 94, 0.7),
+            inset 0 0 15px rgba(255, 226, 154, 0.3);
+    }
+}
+
+
+/* GUIDE LABEL */
+
+.guide-label {
+    margin: 8px 0;
+
+    color: #e9bd58;
+
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+
+/* GUIDE HEADING */
+
+.guide-panel h2 {
+    margin: 10px 0 18px;
+
+    color: #ffe08a;
+
+    font-size: 1.8rem;
+    line-height: 1.3;
+
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
+}
+
+
+/* GUIDE DIALOGUE */
+
+.guide-dialogue {
+    margin: 15px auto 22px;
+    padding: 18px;
+
+    color: #fff0c9;
+
+    background: rgba(20, 14, 9, 0.55);
+
+    border-left: 4px solid #d6a43b;
+    border-right: 4px solid #d6a43b;
+    border-radius: 9px;
+
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+
+/* GUIDE BUTTON */
+
+.guide-button {
+    display: inline-block;
+
+    min-width: 190px;
+
+    margin: 10px auto 0;
+    padding: 13px 25px;
+
+    color: #21160d;
+
+    background: linear-gradient(
+        135deg,
+        #ffe08a,
+        #d69a2d
+    );
+
+    border: 2px solid #fff0a0;
+    border-radius: 9px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1rem;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+
+    transition: 0.2s ease;
+}
+
+.guide-button:hover {
+    background: #fff0a0;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+.guide-button:active {
+    transform: translateY(1px);
+}
+
+/* ==========================================
+   GUIDE RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 600px) {
+
+    .guide-panel {
+        width: 94%;
+        max-height: 88vh;
+
+        padding: 20px 16px;
+
+        border-width: 3px;
+        border-radius: 14px;
+    }
+
+    .guide-avatar {
+        width: 75px;
+        height: 75px;
+
+        font-size: 43px;
+    }
+
+    .guide-label {
+        font-size: 0.7rem;
+        letter-spacing: 2px;
+    }
+
+    .guide-panel h2 {
+        font-size: 1.45rem;
+    }
+
+    .guide-dialogue {
+        padding: 13px;
+
+        font-size: 0.95rem;
+        line-height: 1.65;
+    }
+
+    .guide-button {
+        width: 90%;
+        max-width: 280px;
+
+        padding: 12px 15px;
+        font-size: 0.95rem;
+    }
+}
+
+/* ==========================================
+   GUIDE ACCESSIBILITY
+   RESPECT REDUCED-MOTION PREFERENCES
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .guide-panel {
+        animation: none;
+    }
+
+    .guide-avatar {
+        animation: none;
+    }
+
+    .guide-button {
+        transition: none;
     }
 }

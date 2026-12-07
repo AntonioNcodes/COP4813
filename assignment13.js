@@ -769,10 +769,12 @@ function drawDesert() {
     ctx.closePath();
     ctx.fill();
 
-    drawPyramid(170 - cameraX * 0.4, 300, 180, 170);
-    drawPyramid(650 - cameraX * 0.4, 300, 140, 155);
-    drawPyramid(1100 - cameraX * 0.4, 300, 200, 180);
-    drawPyramid(1750 - cameraX * 0.4, 300, 160, 165);
+// PYRAMIDS RESTING DIRECTLY ON THE DESERT FLOOR
+
+drawPyramid(170 - cameraX * 0.4, groundY, 180, 180);
+drawPyramid(650 - cameraX * 0.4, groundY, 140, 160);
+drawPyramid(1100 - cameraX * 0.4, groundY, 200, 190);
+drawPyramid(1750 - cameraX * 0.4, groundY, 160, 170);
 
     ctx.fillStyle = "#d9ad68";
     ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);

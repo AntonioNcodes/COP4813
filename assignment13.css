@@ -692,9 +692,11 @@ button:active {
     content: "☥";
     position: absolute;
     top: 17px;
-    left: 23px;
+    left: 50%;
+    transform: translateX(-50%);
     color: #70451e;
     font-size: 28px;
+    line-height: 1;
 }
 
 

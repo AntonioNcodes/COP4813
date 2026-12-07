@@ -1811,7 +1811,7 @@ function winGame() {
 
     cancelAnimationFrame(animationId);
 
-    score += 200;
+    score += 300;
 
     updateDisplay();
 

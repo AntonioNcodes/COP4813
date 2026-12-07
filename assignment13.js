@@ -73,6 +73,8 @@ let gameRunning = false;
 let questionActive = false;
 let journalOpen = false;
 let endPanelOpen = false;
+let guideOpen = false;
+let guidePanel = null;
 
 let animationId = null;
 let cameraX = 0;
@@ -252,8 +254,7 @@ const levels = [
             }
         ]
     },
-
-    {
+       {
         name: "Pharaoh's Tomb",
         description: "Explore the royal tomb and uncover the final secrets of Ancient Egypt.",
         background: "#8e765b",
@@ -414,7 +415,13 @@ function startGame() {
     questionActive = false;
     journalOpen = false;
     endPanelOpen = false;
+    guideOpen = false;
     activeArtifact = null;
+
+    if (guidePanel) {
+        guidePanel.remove();
+        guidePanel = null;
+    }
 
     levels.forEach(level => {
         level.artifacts.forEach(item => {
@@ -442,7 +449,13 @@ function startGame() {
         "Your adventure begins! Find the five treasures in the desert.";
 
     cancelAnimationFrame(animationId);
-    gameLoop();
+
+    showGuideMessage(
+        "Welcome, Explorer!",
+        "Welcome to Ancient Egypt! I will guide you on this journey. Three mysterious locations await you: the Desert of Secrets, the Temple of Knowledge, and the Pharaoh's Tomb. Look for the glowing question marks above the stone blocks. Touch a marked block to discover an ancient history lesson and answer its knowledge question. Find all five treasures in each level to continue. Are you ready?",
+        "Begin Adventure",
+        gameLoop
+    );
 }
 
 
@@ -458,6 +471,65 @@ function updateLevelDisplay() {
 }
 
 
+// ANCIENT EGYPTIAN GUIDE
+
+function showGuideMessage(title, message, buttonText, callback) {
+
+    guideOpen = true;
+    keys = {};
+
+    if (guidePanel) {
+        guidePanel.remove();
+    }
+
+    const panel = document.createElement("section");
+    panel.className = "guide-panel";
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-modal", "true");
+
+    const avatar = document.createElement("div");
+    avatar.className = "guide-avatar";
+    avatar.textContent = "𓀀";
+
+    const guideLabel = document.createElement("p");
+    guideLabel.className = "guide-label";
+    guideLabel.textContent = "YOUR EGYPTIAN GUIDE";
+
+    const heading = document.createElement("h2");
+    heading.textContent = title;
+
+    const dialogue = document.createElement("p");
+    dialogue.className = "guide-dialogue";
+    dialogue.textContent = message;
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "guide-button";
+    button.textContent = buttonText;
+       button.addEventListener("click", function() {
+
+        panel.remove();
+        guidePanel = null;
+        guideOpen = false;
+
+        if (typeof callback === "function") {
+            callback();
+        }
+    });
+
+    panel.appendChild(avatar);
+    panel.appendChild(guideLabel);
+    panel.appendChild(heading);
+    panel.appendChild(dialogue);
+    panel.appendChild(button);
+
+    gameScreen.appendChild(panel);
+    guidePanel = panel;
+
+    button.focus();
+}
+
+
 // KEYBOARD CONTROLS
 
 window.addEventListener("keydown", function(event) {
@@ -466,7 +538,13 @@ window.addEventListener("keydown", function(event) {
         event.preventDefault();
     }
 
-    if (!gameRunning || questionActive || journalOpen || endPanelOpen) {
+    if (
+        !gameRunning ||
+        questionActive ||
+        journalOpen ||
+        endPanelOpen ||
+        guideOpen
+    ) {
         return;
     }
 
@@ -707,8 +785,6 @@ function drawTemple() {
         ctx.strokeRect(x, groundY + 10, 110, 55);
     }
 }
-
-
 // LEVEL 3: PHARAOH'S TOMB
 
 function drawTomb() {
@@ -797,6 +873,7 @@ function drawTomb() {
     }
 }
 
+
 // DRAW PLAYER
 
 function drawPlayer() {
@@ -875,22 +952,57 @@ function drawObstacles() {
         if (obstacle.passed) return;
 
         const x = obstacle.x - cameraX;
+        const blockY = groundY - obstacle.height;
 
+        // Brown stone Knowledge Gate
         ctx.fillStyle = "#79543a";
         ctx.fillRect(
             x,
-            groundY - obstacle.height,
+            blockY,
             obstacle.width,
             obstacle.height
         );
 
+        // Lighter stone detail
         ctx.fillStyle = "#b58a5c";
         ctx.fillRect(
             x + 5,
-            groundY - obstacle.height + 5,
+            blockY + 5,
             obstacle.width - 10,
             7
         );
+
+        // Bouncing question mark above the gate
+        const bounce = Math.sin(Date.now() / 220 + obstacle.x) * 5;
+        const markerX = x + obstacle.width / 2;
+        const markerY = blockY - 24 + bounce;
+
+        ctx.save();
+
+        // Golden glow
+        ctx.shadowColor = "#ffe36b";
+        ctx.shadowBlur = 18;
+
+        // Golden marker background
+        ctx.fillStyle = "#f5c75e";
+        ctx.beginPath();
+        ctx.arc(markerX, markerY, 14, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Dark marker outline
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = "#70451b";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Question mark
+        ctx.fillStyle = "#493019";
+        ctx.font = "bold 21px Georgia";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("?", markerX, markerY + 1);
+
+        ctx.restore();
     });
 }
 
@@ -969,7 +1081,6 @@ function collectArtifact(item) {
         ? "Answer the history question to open the stone gate!"
         : "Answer the question to collect your treasure!";
 }
-
 
 // CHECK ANSWER
 
@@ -1054,6 +1165,8 @@ function checkAnswer(selectedAnswer, selectedButton) {
 
 continueButton.addEventListener("click", function() {
 
+    let showNextLevelGuide = false;
+
     const completedGate = activeArtifact && activeArtifact.isGate
         ? activeArtifact
         : null;
@@ -1097,8 +1210,10 @@ continueButton.addEventListener("click", function() {
 
             updateLevelDisplay();
 
+            showNextLevelGuide = true;
+
             gameMessage.textContent =
-                "Level complete! Welcome to " + levels[currentLevel].name + "!";
+                "Level complete! Meet your guide before exploring the next area.";
 
         } else {
 
@@ -1112,7 +1227,25 @@ continueButton.addEventListener("click", function() {
             "Keep exploring and collect the remaining treasures!";
     }
 
-    gameLoop();
+    if (showNextLevelGuide) {
+
+        const levelIntroductions = [
+            "",
+            "You have reached the Temple of Knowledge! This ancient place holds secrets about Egyptian writing, religion, and daily life. Look for the glowing question marks above the stone gates. Each one opens a history challenge. Keep collecting the five treasures to continue your journey.",
+            "You have reached the Pharaoh's Tomb, the final location of your adventure! Here you will learn about pharaohs, mummification, and ancient Egyptian beliefs about the afterlife. Look for the glowing question marks, answer the history challenges, and collect the final five treasures."
+        ];
+
+        showGuideMessage(
+            "Welcome to " + levels[currentLevel].name + "!",
+            levelIntroductions[currentLevel],
+            currentLevel === 1 ? "Enter the Temple" : "Enter the Tomb",
+            gameLoop
+        );
+
+    } else {
+
+        gameLoop();
+    }
 });
 
 
@@ -1166,13 +1299,14 @@ function checkCollisions() {
     }
 }
 
+
 // JOURNAL
 
 journalButton.addEventListener("click", openJournal);
 
 function openJournal() {
 
-    if (!gameRunning || questionActive || journalOpen) return;
+    if (!gameRunning || questionActive || journalOpen || guideOpen) return;
 
     keys = {};
     journalOpen = true;
@@ -1234,7 +1368,6 @@ function openJournal() {
 
     closeButton.focus();
 }
-
 
 // UPDATE DISPLAY
 
@@ -1437,7 +1570,8 @@ function gameLoop() {
         !gameRunning ||
         questionActive ||
         journalOpen ||
-        endPanelOpen
+        endPanelOpen ||
+        guideOpen
     ) {
         return;
     }
@@ -1457,7 +1591,8 @@ function gameLoop() {
         gameRunning &&
         !questionActive &&
         !journalOpen &&
-        !endPanelOpen
+        !endPanelOpen &&
+        !guideOpen
     ) {
         animationId = requestAnimationFrame(gameLoop);
     }

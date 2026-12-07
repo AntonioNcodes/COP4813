@@ -1,3 +1,4 @@
+
 /* ==========================================
    SECRETS OF ANCIENT EGYPT
    COP4813 - ASSIGNMENT 13
@@ -1286,6 +1287,7 @@ function checkAnswer(selectedAnswer, selectedButton) {
 
 
 // CONTINUE BUTTON
+// FIXED: The event listener now correctly ends with });
 
 continueButton.addEventListener("click", function() {
 
@@ -1371,10 +1373,10 @@ continueButton.addEventListener("click", function() {
 
         gameLoop();
     }
-}
+
+});
 
 
-                                
 // COLLISIONS
 
 function checkCollisions() {

@@ -1,3 +1,4 @@
+
 /* ==========================================
    SECRETS OF ANCIENT EGYPT
    COP4813 - ASSIGNMENT 13
@@ -1575,6 +1576,7 @@ function showEndPanel(title, message, isVictory = false) {
     panel.setAttribute("role", "dialog");
     panel.setAttribute("aria-modal", "true");
 
+
     // CORONATION ANIMATION
 
     if (isVictory) {
@@ -1588,22 +1590,43 @@ function showEndPanel(title, message, isVictory = false) {
 
         stage.appendChild(roomTitle);
 
-        // PHARAOH
+
+        // PHARAOH CHARACTER
 
         const king = document.createElement("div");
         king.className = "ceremony-pharaoh";
 
         king.innerHTML = `
             <div class="pharaoh-crown"></div>
+
             <div class="pharaoh-head">
                 <div class="pharaoh-eyes"></div>
                 <div class="pharaoh-beard"></div>
             </div>
+
             <div class="pharaoh-body"></div>
-            <div class="pharaoh-arm"></div>
+
+            <div class="pharaoh-arm pharaoh-arm-left">
+                <div class="pharaoh-hand"></div>
+            </div>
+
+            <div class="pharaoh-arm pharaoh-arm-right">
+                <div class="pharaoh-hand"></div>
+            </div>
+
+            <div class="pharaoh-legs">
+                <div class="pharaoh-leg"></div>
+                <div class="pharaoh-leg"></div>
+            </div>
+
+            <div class="pharaoh-feet">
+                <div class="pharaoh-foot"></div>
+                <div class="pharaoh-foot"></div>
+            </div>
         `;
 
-        // EXPLORER
+
+        // EXPLORER CHARACTER
 
         const explorer = document.createElement("div");
         explorer.className = "ceremony-explorer";
@@ -1615,15 +1638,35 @@ function showEndPanel(title, message, isVictory = false) {
             </div>
 
             <div class="explorer-body"></div>
+
             <div class="explorer-belt"></div>
-            <div class="explorer-legs"></div>
+
+            <div class="explorer-arm explorer-arm-left">
+                <div class="explorer-hand"></div>
+            </div>
+
+            <div class="explorer-arm explorer-arm-right">
+                <div class="explorer-hand"></div>
+            </div>
+
+            <div class="explorer-legs">
+                <div class="explorer-leg"></div>
+                <div class="explorer-leg"></div>
+            </div>
+
+            <div class="explorer-foot explorer-foot-left"></div>
+            <div class="explorer-foot explorer-foot-right"></div>
         `;
+
 
         // MOVING CROWN
 
         const crown = document.createElement("div");
         crown.className = "ceremony-crown";
         crown.textContent = "♛";
+
+        explorer.appendChild(crown);
+
 
         // CELEBRATION
 
@@ -1635,7 +1678,8 @@ function showEndPanel(title, message, isVictory = false) {
         celebration.className = "coronation-text";
         celebration.textContent = "THE PHARAOH HONORS YOU!";
 
-        explorer.appendChild(crown);
+
+        // ADD CHARACTERS TO THE SCENE
 
         stage.appendChild(king);
         stage.appendChild(explorer);
@@ -1644,6 +1688,7 @@ function showEndPanel(title, message, isVictory = false) {
 
         panel.appendChild(stage);
     }
+
 
     // ENDING INFORMATION
 
@@ -1670,6 +1715,7 @@ function showEndPanel(title, message, isVictory = false) {
     details.appendChild(description);
     details.appendChild(scoreText);
     details.appendChild(treasureText);
+
 
     // RETURN BUTTON
 

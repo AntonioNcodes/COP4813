@@ -1,3 +1,4 @@
+
 /* ==========================================
    SECRETS OF ANCIENT EGYPT
    COP4813 - ASSIGNMENT 13
@@ -477,6 +478,7 @@ button:active {
         );
 }
 
+
 /* THRONE ROOM FLOOR */
 
 .coronation-stage::before {
@@ -498,6 +500,7 @@ button:active {
 
     border-top: 4px solid #e5b94e;
 }
+
 
 /* ROOM TITLE */
 
@@ -530,6 +533,7 @@ button:active {
     animation: pharaoh-breathe 3s ease-in-out infinite;
 }
 
+
 /* PHARAOH'S CROWN */
 
 .pharaoh-crown {
@@ -561,6 +565,7 @@ button:active {
     border-radius: 50%;
 }
 
+
 /* PHARAOH'S HEAD */
 
 .pharaoh-head {
@@ -581,6 +586,7 @@ button:active {
     border: 1px solid #704126;
     border-radius: 48% 48% 43% 43%;
 }
+
 
 /* PHARAOH'S EYES */
 
@@ -630,6 +636,7 @@ button:active {
     box-shadow: 19px 0 #21170f;
 }
 
+
 /* PHARAOH'S BEARD */
 
 .pharaoh-beard {
@@ -658,6 +665,7 @@ button:active {
         0 85%
     );
 }
+
 
 /* PHARAOH'S BODY */
 
@@ -708,12 +716,14 @@ button:active {
     transform-origin: top center;
 }
 
+
 /* LEFT ARM */
 
 .pharaoh-arm-left {
     left: 4px;
     transform: rotate(18deg);
 }
+
 
 /* RIGHT ARM */
 
@@ -722,6 +732,7 @@ button:active {
     transform: rotate(-18deg);
     animation: raise-arm 2s ease-in-out infinite alternate;
 }
+
 
 /* BOTH HANDS */
 
@@ -736,6 +747,7 @@ button:active {
     border: 1px solid #704126;
     border-radius: 50%;
 }
+
 
 /* PHARAOH RAISES HIS RIGHT ARM */
 
@@ -770,6 +782,7 @@ button:active {
     border: 1px solid #704126;
     border-radius: 4px;
 }
+
 
 /* PHARAOH'S FEET */
 
@@ -933,6 +946,7 @@ button:active {
     transform-origin: top center;
 }
 
+
 /* LEFT ARM */
 
 .explorer-arm-left {
@@ -940,12 +954,14 @@ button:active {
     transform: rotate(12deg);
 }
 
+
 /* RIGHT ARM */
 
 .explorer-arm-right {
     right: 1px;
     transform: rotate(-12deg);
 }
+
 
 /* EXPLORER'S HANDS */
 
@@ -977,11 +993,13 @@ button:active {
 
 .explorer-leg {
     width: 14px;
-    height: 27px;
+    height: 47px;
 
     background: #523a29;
+    border: 1px solid #38291e;
     border-radius: 4px;
 }
+
 
 /* EXPLORER'S FEET */
 
@@ -990,9 +1008,10 @@ button:active {
     bottom: 0;
     width: 22px;
     height: 10px;
-    z-index: 3;
+    z-index: 4;
 
     background: #35251d;
+    border: 1px solid #17120e;
     border-radius: 8px 8px 3px 3px;
 }
 
@@ -1028,8 +1047,11 @@ button:active {
 
 .ceremony-crown {
     position: absolute;
-    left: 7px;
+
+    /* Center crown over explorer's head */
+    left: 21px;
     top: -29px;
+
     z-index: 10;
 
     color: #ffe05c;
@@ -1060,6 +1082,7 @@ button:active {
 }
 
 @keyframes crown-travel-to-head {
+
     0% {
         opacity: 0;
         transform:
@@ -1075,7 +1098,7 @@ button:active {
     70% {
         opacity: 1;
         transform:
-            translate(-28px, -8px)
+            translate(-20px, -8px)
             scale(1.12)
             rotate(8deg);
     }
@@ -1507,6 +1530,7 @@ button:active {
         max-width: 100%;
     }
 
+
     /* CORONATION MOBILE SIZE */
 
     .coronation-stage {
@@ -1515,18 +1539,16 @@ button:active {
 
     .ceremony-pharaoh {
         left: 10%;
-        transform: scale(0.85);
         transform-origin: bottom center;
     }
 
     .ceremony-explorer {
         right: 7%;
-        transform: scale(0.85);
         transform-origin: bottom center;
     }
 
     .ceremony-crown {
-        left: 7px;
+        left: 21px;
         top: -29px;
         font-size: 34px;
     }
@@ -1540,6 +1562,7 @@ button:active {
         font-size: 0.7rem;
         letter-spacing: 2px;
     }
+
 
     /* GUIDE MOBILE SIZE */
 

@@ -1,4 +1,3 @@
-
 /* ==========================================
    SECRETS OF ANCIENT EGYPT
    COP4813 - ASSIGNMENT 13
@@ -405,7 +404,6 @@ const levels = [
 
 
 // FOUR UNIQUE KNOWLEDGE GATES
-// Each gate appears in only one assigned level.
 
 const obstacles = [
     {
@@ -769,12 +767,12 @@ function drawDesert() {
     ctx.closePath();
     ctx.fill();
 
-// PYRAMIDS RESTING DIRECTLY ON THE DESERT FLOOR
+    // PYRAMIDS RESTING DIRECTLY ON THE DESERT FLOOR
 
-drawPyramid(170 - cameraX * 0.4, groundY, 180, 180);
-drawPyramid(650 - cameraX * 0.4, groundY, 140, 160);
-drawPyramid(1100 - cameraX * 0.4, groundY, 200, 190);
-drawPyramid(1750 - cameraX * 0.4, groundY, 160, 170);
+    drawPyramid(170 - cameraX * 0.4, groundY, 180, 180);
+    drawPyramid(650 - cameraX * 0.4, groundY, 140, 160);
+    drawPyramid(1100 - cameraX * 0.4, groundY, 200, 190);
+    drawPyramid(1750 - cameraX * 0.4, groundY, 160, 170);
 
     ctx.fillStyle = "#d9ad68";
     ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
@@ -932,6 +930,8 @@ function drawTomb() {
     ctx.fillStyle = "#100f18";
     ctx.fillRect(0, 0, canvas.width, 75);
 
+    // DECORATED TOMB WALLS
+
     for (let i = 0; i < 7; i++) {
 
         const x = i * 180 - (cameraX * 0.25 % 180);
@@ -959,6 +959,8 @@ function drawTomb() {
         ctx.stroke();
     }
 
+    // STONE PILLARS
+
     for (let i = 0; i < 5; i++) {
 
         const x = i * 240 - (cameraX * 0.35 % 240);
@@ -974,35 +976,66 @@ function drawTomb() {
         ctx.fillRect(x + 30, 90, 8, 270);
     }
 
-    for (let i = 0; i < 4; i++) {
 
-        const x = 130 + i * 260 - (cameraX * 0.35 % 260);
+    // WALL-MOUNTED TORCHES ON TOMB PILLARS
+
+    for (let i = 0; i < 5; i++) {
+
+        const pillarX = i * 240 - (cameraX * 0.35 % 240);
+        const torchX = pillarX + 62;
+
+        // Stone bracket connecting torch to pillar
+
+        ctx.fillStyle = "#6b5235";
+        ctx.fillRect(pillarX + 52, 218, 15, 9);
+
+        ctx.fillStyle = "#b18a43";
+        ctx.fillRect(pillarX + 54, 216, 11, 4);
+
+        // Wooden torch handle
 
         ctx.fillStyle = "#35251d";
-        ctx.fillRect(x, 210, 14, 45);
+        ctx.fillRect(torchX, 198, 10, 48);
+
+        ctx.fillStyle = "#806342";
+        ctx.fillRect(torchX + 2, 201, 3, 41);
+
+        // Warm torchlight glow
+
+        const glow = ctx.createRadialGradient(
+            torchX + 5, 190, 2,
+            torchX + 5, 190, 42
+        );
+
+        glow.addColorStop(0, "rgba(255, 150, 45, 0.45)");
+        glow.addColorStop(1, "rgba(255, 120, 25, 0)");
+
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(torchX + 5, 190, 42, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Outer flame
 
         ctx.fillStyle = "#e87920";
         ctx.beginPath();
-        ctx.arc(x + 7, 200, 17, 0, Math.PI * 2);
+        ctx.ellipse(torchX + 5, 190, 10, 17, 0, 0, Math.PI * 2);
         ctx.fill();
+
+        // Inner flame
 
         ctx.fillStyle = "#ffd45c";
         ctx.beginPath();
-        ctx.arc(x + 7, 200, 8, 0, Math.PI * 2);
+        ctx.ellipse(torchX + 5, 193, 4, 9, 0, 0, Math.PI * 2);
         ctx.fill();
     }
+
+    // TOMB FLOOR
 
     ctx.fillStyle = "#382d29";
     ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
 
-    ctx.strokeStyle = "#8b704d";
-    ctx.lineWidth = 2;
-
-    for (let i = 0; i < 10; i++) {
-        const x = i * 110 - (cameraX % 110);
-        ctx.strokeRect(x, groundY + 10, 110, 55);
-    }
-}
+} // END OF drawTomb()
 
 
 // DRAW PLAYER
@@ -1075,7 +1108,6 @@ function drawObstacles() {
 
     obstacles.forEach(obstacle => {
 
-        // Only draw a gate in its assigned level.
         if (obstacle.level !== currentLevel || obstacle.passed) {
             return;
         }
@@ -1289,7 +1321,6 @@ function checkAnswer(selectedAnswer, selectedButton) {
 
 
 // CONTINUE BUTTON
-// FIXED: The event listener now correctly ends with });
 
 continueButton.addEventListener("click", function() {
 
@@ -1330,8 +1361,6 @@ continueButton.addEventListener("click", function() {
 
             cameraX = 0;
 
-            // Reset the gates for their assigned level.
-            // Gates from other levels remain hidden.
             obstacles.forEach(obstacle => {
                 obstacle.passed = false;
                 obstacle.challenge.collected = false;
@@ -1406,7 +1435,6 @@ function checkCollisions() {
 
     for (const obstacle of obstacles) {
 
-        // Only check the gate assigned to the current level.
         if (
             obstacle.level !== currentLevel ||
             obstacle.passed
@@ -1577,19 +1605,19 @@ function showEndPanel(title, message, isVictory = false) {
 
         // EXPLORER
 
-   const explorer = document.createElement("div");
-   explorer.className = "ceremony-explorer";
+        const explorer = document.createElement("div");
+        explorer.className = "ceremony-explorer";
 
-   explorer.innerHTML = `
-    <div class="explorer-head">
-        <div class="explorer-hair"></div>
-        <div class="explorer-eyes"></div>
-       </div>
+        explorer.innerHTML = `
+            <div class="explorer-head">
+                <div class="explorer-hair"></div>
+                <div class="explorer-eyes"></div>
+            </div>
 
-       <div class="explorer-body"></div>
-       <div class="explorer-belt"></div>
-       <div class="explorer-legs"></div>
-         `;
+            <div class="explorer-body"></div>
+            <div class="explorer-belt"></div>
+            <div class="explorer-legs"></div>
+        `;
 
         // MOVING CROWN
 
@@ -1607,7 +1635,6 @@ function showEndPanel(title, message, isVictory = false) {
         celebration.className = "coronation-text";
         celebration.textContent = "THE PHARAOH HONORS YOU!";
 
-        // Crown stays anchored to the explorer's head.
         explorer.appendChild(crown);
 
         stage.appendChild(king);

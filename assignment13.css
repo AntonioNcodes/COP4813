@@ -1060,28 +1060,121 @@ button:active {
 }
 
 
-/* ARTIFACT COLLECTION IMAGE SIZES */
+
+/* ==========================================
+   ARTIFACT COLLECTION
+========================================== */
+
+.inventory {
+    max-width: 500px;
+    margin: 25px auto;
+    padding: 18px;
+    background: #302014;
+    border: 2px solid #bd8730;
+    border-radius: 12px;
+}
+
+.inventory h3 {
+    margin-top: 0;
+    color: #f5c75e;
+    font-size: 1.4rem;
+}
+
+.inventory > p {
+    padding: 7px;
+    margin: 8px 0 18px;
+    color: #ffe6a6;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 6px;
+}
+
+/* Three artifact cards in one row */
 
 .artifact-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin: 15px auto;
 }
+
+/* Individual artifact card */
 
 .artifact-card {
+    min-width: 0;
+    padding: 10px 5px;
     text-align: center;
-    padding: 12px;
+    background: #493019;
+    border: 1px solid #bd8730;
+    border-radius: 9px;
 }
+
+/* Small artifact photographs */
 
 .artifact-card img {
-    width: 100%;
-    max-width: 110px;
-    height: 90px;
-    object-fit: contain;
     display: block;
-    margin: 0 auto 10px;
+    width: 75px;
+    height: 65px;
+    max-width: 100%;
+    object-fit: contain;
+    margin: 0 auto 8px;
+    border-radius: 5px;
 }
 
+/* Artifact names */
+
 .artifact-card h4 {
-    margin: 8px 0;
+    margin: 6px 0;
+    color: #f5c75e;
+    font-size: 1rem;
+}
+
+/* Individual collected counts */
+
+.artifact-card p {
+    margin: 5px 0 0;
+    padding: 5px 2px;
+    color: #ffe6a6;
+    font-size: 0.85rem;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 5px;
+}
+
+/* Total treasures */
+
+.inventory > h3:last-child {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid #bd8730;
+    font-size: 1.15rem;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+
+    .inventory {
+        padding: 12px;
+    }
+
+    .artifact-grid {
+        gap: 7px;
+    }
+
+    .artifact-card {
+        padding: 8px 3px;
+    }
+
+    .artifact-card img {
+        width: 60px;
+        height: 55px;
+    }
+
+    .artifact-card h4 {
+        font-size: 0.9rem;
+    }
+
+    .artifact-card p {
+        font-size: 0.75rem;
+    }
 }

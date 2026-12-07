@@ -4,7 +4,6 @@
    Three-Level Educational Adventure
 ========================================== */
 
-
 // HTML ELEMENTS
 
 const titleScreen = document.getElementById("title-screen");
@@ -123,9 +122,11 @@ const images = {
 };
 
 
-// LEVELS AND HISTORICAL QUESTIONS
+// LEVELS AND 15 DIFFERENT ARTIFACT QUESTIONS
 
 const levels = [
+
+    // LEVEL 1: DESERT OF SECRETS
 
     {
         name: "Desert of Secrets",
@@ -137,59 +138,87 @@ const levels = [
                 x: 350,
                 name: "Ankh",
                 symbol: "☥",
-                question: "What did the Ankh symbolize in Ancient Egypt?",
-                options: ["Life", "War", "Farming", "Wealth"],
+                question: "Why did Egyptian gods sometimes hold an Ankh?",
+                options: [
+                    "To represent the gift of life",
+                    "To represent war",
+                    "To represent farming",
+                    "To represent wealth"
+                ],
                 answer: 0,
-                description: "The Ankh is an ancient Egyptian symbol shaped like a cross with an oval loop at the top. It represented life and the idea of eternal life. Egyptian gods and goddesses were often shown holding an Ankh, connecting it with the gift and protection of life.",
-                fact: "The Ankh was an ancient Egyptian symbol associated with life and immortality.",
+                description: "The Ankh is an ancient Egyptian symbol shaped like a cross with an oval loop at the top. It represented life and eternal life. Egyptian gods and goddesses were often shown holding an Ankh, connecting it with the gift and protection of life.",
+                fact: "The Ankh represented life and was often shown in the hands of Egyptian gods.",
                 image: images.ankh
             },
             {
                 x: 800,
                 name: "Papyrus",
                 symbol: "📜",
-                question: "What plant was used to make papyrus?",
-                options: ["Palm tree", "Papyrus plant", "Olive tree", "Cedar tree"],
-                answer: 1,
-                description: "Papyrus is a tall plant that grew along the Nile River. Ancient Egyptians processed its stalks into sheets that could be used for writing, drawing, and keeping records. Papyrus became an important material for sharing knowledge and preserving information.",
-                fact: "Ancient Egyptians made a writing material called papyrus from a plant that grew along the Nile River.",
+                question: "What did ancient Egyptians make from the papyrus plant?",
+                options: [
+                    "A material used for writing",
+                    "Glass windows",
+                    "Metal tools",
+                    "Stone bricks"
+                ],
+                answer: 0,
+                description: "Papyrus was a tall plant that grew along the Nile River. Ancient Egyptians cut its stalks into strips, pressed them together, and dried them to create sheets. These sheets became an important writing material used for documents, drawings, and records.",
+                fact: "The papyrus plant was processed into sheets used for writing and keeping records.",
                 image: images.papyrus
             },
             {
                 x: 1250,
                 name: "Scarab",
                 symbol: "🪲",
-                question: "What was the scarab beetle associated with?",
-                options: ["Ocean travel", "War", "Rebirth and renewal", "Farming"],
+                question: "What did the scarab beetle symbolize in ancient Egyptian beliefs?",
+                options: [
+                    "Ocean travel",
+                    "War",
+                    "Rebirth and renewal",
+                    "Winter"
+                ],
                 answer: 2,
-                description: "The scarab is a dung beetle that became an important symbol in ancient Egyptian religion. Egyptians connected the beetle's rolling of dung balls with the movement of the sun. The scarab came to represent rebirth, renewal, and the cycle of life.",
-                fact: "The scarab beetle was an important symbol associated with rebirth and renewal.",
+                description: "The scarab was a dung beetle that became an important symbol in Egyptian religion. Egyptians connected the beetle rolling dung into a ball with the movement of the sun. The scarab came to represent rebirth, renewal, and the cycle of life.",
+                fact: "The scarab beetle symbolized rebirth and renewal.",
                 image: images.scarab
             },
             {
                 x: 1700,
                 name: "Papyrus",
                 symbol: "📜",
-                question: "Which river was essential to ancient Egyptian civilization?",
-                options: ["Amazon", "Nile", "Mississippi", "Danube"],
-                answer: 1,
-                description: "The Nile River was the center of ancient Egyptian civilization. Its annual flooding left rich soil along its banks, helping farmers grow crops. The river also provided water and served as a major route for travel and trade.",
-                fact: "The Nile River provided water, transportation, and fertile soil for farming.",
+                question: "How did the annual flooding of the Nile help Egyptian farmers?",
+                options: [
+                    "It deposited fertile soil on farmland",
+                    "It froze the farmland",
+                    "It removed all the crops",
+                    "It created mountains"
+                ],
+                answer: 0,
+                description: "The Nile River was central to ancient Egyptian civilization. Its annual flooding spread nutrient-rich soil across nearby farmland. This fertile soil helped farmers grow crops and support communities throughout the region.",
+                fact: "The Nile's annual flooding deposited fertile soil that helped Egyptian farmers grow crops.",
                 image: images.nile
             },
             {
                 x: 2150,
                 name: "Ankh",
                 symbol: "☥",
-                question: "What were the large pyramids mainly built as?",
-                options: ["Markets", "Schools", "Tombs", "Farms"],
-                answer: 2,
-                description: "The pyramids of ancient Egypt were monumental structures built mainly as royal tombs. They were designed to protect the pharaoh's burial place and were connected to Egyptian beliefs about death and the afterlife.",
-                fact: "Many Egyptian pyramids were built as royal tombs for pharaohs.",
+                question: "Which pharaoh commissioned the Great Pyramid of Giza?",
+                options: [
+                    "Tutankhamun",
+                    "Khufu",
+                    "Ramses II",
+                    "Akhenaten"
+                ],
+                answer: 1,
+                description: "The Great Pyramid of Giza was built during the Old Kingdom as a royal tomb for Pharaoh Khufu. It became the largest of the three famous pyramids at Giza and remains one of ancient Egypt's most recognizable monuments.",
+                fact: "Pharaoh Khufu commissioned the Great Pyramid of Giza as his royal tomb.",
                 image: images.pyramids
             }
         ]
     },
+
+
+    // LEVEL 2: TEMPLE OF KNOWLEDGE
 
     {
         name: "Temple of Knowledge",
@@ -201,60 +230,89 @@ const levels = [
                 x: 350,
                 name: "Papyrus",
                 symbol: "📜",
-                question: "What were hieroglyphics?",
-                options: ["A type of food", "A writing system", "A musical instrument", "A building"],
+                question: "What could an Egyptian hieroglyphic sign represent?",
+                options: [
+                    "Only a number",
+                    "A sound, word, or idea",
+                    "Only a person's name",
+                    "Only a type of building"
+                ],
                 answer: 1,
-                description: "Hieroglyphics were a writing system used in ancient Egypt. The system combined picture-like signs that could represent sounds, words, or ideas. Egyptians used hieroglyphics on temple walls, monuments, tombs, and important objects.",
-                fact: "Hieroglyphics were a writing system that used pictures and symbols.",
+                description: "Hieroglyphics were a writing system used in ancient Egypt. The signs could represent sounds, complete words, or ideas. Egyptians carved them into temple walls and monuments and used them in religious and royal settings.",
+                fact: "Hieroglyphic signs could represent sounds, words, or ideas.",
                 image: images.hieroglyphics
             },
             {
                 x: 800,
                 name: "Ankh",
                 symbol: "☥",
-                question: "Who was the ancient Egyptian sun god?",
-                options: ["Ra", "Osiris", "Anubis", "Horus"],
-                answer: 0,
-                description: "Ra was an important ancient Egyptian sun god. The sun's daily journey across the sky was connected with ideas about creation, order, and renewal. Ra was one of the most important deities in Egyptian religion.",
-                fact: "Ra was an important ancient Egyptian sun god.",
+                question: "What natural event was connected to the daily journey of the sun god Ra?",
+                options: [
+                    "The changing of the seasons",
+                    "The movement of the sun across the sky",
+                    "The flooding of the Nile",
+                    "The phases of the moon"
+                ],
+                answer: 1,
+                description: "Ra was an important ancient Egyptian sun god. Egyptians connected the sun's daily journey across the sky with creation, order, and renewal. Ra was one of the most important deities in Egyptian religion.",
+                fact: "Ra was the sun god whose daily journey was connected with the movement of the sun across the sky.",
                 image: images.hieroglyphics
             },
             {
                 x: 1250,
                 name: "Scarab",
                 symbol: "🪲",
-                question: "What was the main purpose of the Rosetta Stone?",
-                options: ["Build pyramids", "Translate hieroglyphics", "Store food", "Measure land"],
-                answer: 1,
-                description: "The Rosetta Stone is a stone inscription containing the same decree written in three scripts: hieroglyphic, Demotic, and ancient Greek. Because scholars could read ancient Greek, the stone helped them understand and decipher Egyptian hieroglyphics.",
-                fact: "The Rosetta Stone helped researchers understand Egyptian hieroglyphics.",
+                question: "Which three writing systems appear on the Rosetta Stone?",
+                options: [
+                    "Latin, Arabic, and English",
+                    "Greek, Latin, and Hebrew",
+                    "Hieroglyphic, Demotic, and ancient Greek",
+                    "Coptic, English, and Latin"
+                ],
+                answer: 2,
+                description: "The Rosetta Stone contains the same decree written in three scripts: hieroglyphic, Demotic, and ancient Greek. Because scholars could understand ancient Greek, the stone helped them decipher Egyptian hieroglyphics.",
+                fact: "The Rosetta Stone contains hieroglyphic, Demotic, and ancient Greek writing.",
                 image: images.rosetta
             },
             {
                 x: 1700,
                 name: "Papyrus",
                 symbol: "📜",
-                question: "What was the main role of a scribe?",
-                options: ["Write and record information", "Build boats", "Grow crops", "Train soldiers"],
+                question: "What information did Egyptian scribes commonly record?",
+                options: [
+                    "Taxes, trade, laws, and official records",
+                    "Only songs",
+                    "Only recipes",
+                    "Modern maps"
+                ],
                 answer: 0,
-                description: "A scribe was a trained person who could read and write. Scribes recorded information such as taxes, trade, laws, letters, and religious texts. Their skills made them important workers in Egyptian government and society.",
-                fact: "Scribes were trained writers who recorded information and important documents.",
+                description: "Scribes were trained people who could read and write. They recorded information such as taxes, trade, laws, letters, and religious texts. Their skills made them important workers in Egyptian government and society.",
+                fact: "Scribes recorded taxes, trade, laws, letters, and other important information.",
                 image: images.hieroglyphics
             },
             {
                 x: 2150,
                 name: "Ankh",
                 symbol: "☥",
-                question: "Which animal was closely associated with the god Anubis?",
-                options: ["Lion", "Jackal", "Eagle", "Horse"],
-                answer: 1,
-                description: "Anubis was an ancient Egyptian god associated with mummification and the protection of the dead. He was commonly shown with a jackal's head. Egyptians connected Anubis with preparing and protecting people for the afterlife.",
-                fact: "Anubis was commonly depicted with the head of a jackal and was associated with mummification.",
+                question: "What was one important purpose of ancient Egyptian temples?",
+                options: [
+                    "They were places for religious worship and ceremonies",
+                    "They were used as modern hospitals",
+                    "They were built as sports stadiums",
+                    "They were used only as marketplaces"
+                ],
+                answer: 0,
+                description: "Ancient Egyptian temples were religious centers dedicated to gods and goddesses. Priests performed rituals and ceremonies there, and temples often contained decorated halls, statues, and sacred spaces.",
+                fact: "Egyptian temples were religious centers used for worship and ceremonies.",
                 image: images.hieroglyphics
             }
         ]
     },
-       {
+
+
+    // LEVEL 3: PHARAOH'S TOMB
+
+    {
         name: "Pharaoh's Tomb",
         description: "Explore the royal tomb and uncover the final secrets of Ancient Egypt.",
         background: "#8e765b",
@@ -264,58 +322,182 @@ const levels = [
                 x: 350,
                 name: "Scarab",
                 symbol: "🪲",
-                question: "What was the purpose of mummification?",
-                options: ["Prepare the body for the afterlife", "Prepare for battle", "Celebrate a festival", "Build a home"],
-                answer: 0,
-                description: "Mummification was a process used to preserve a person's body after death. Many ancient Egyptians believed preserving the body was important for the person's journey into the afterlife. The process involved drying and wrapping the body.",
-                fact: "Mummification preserved bodies because ancient Egyptians believed in an afterlife.",
+                question: "What substance was commonly used to dry the body during mummification?",
+                options: [
+                    "Sandstone",
+                    "Natron salt",
+                    "Olive oil",
+                    "Honey"
+                ],
+                answer: 1,
+                description: "Mummification was a process used to preserve a person's body after death. One important step involved covering the body with natron, a naturally occurring salt mixture that helped remove moisture. The body was then wrapped in linen.",
+                fact: "Natron salt was used to dry the body during the mummification process.",
                 image: images.tutankhamun
             },
             {
                 x: 800,
                 name: "Ankh",
                 symbol: "☥",
-                question: "What was the title of an ancient Egyptian ruler?",
-                options: ["Senator", "Emperor", "Pharaoh", "Knight"],
-                answer: 2,
-                description: "A pharaoh was the ruler of ancient Egypt. Pharaohs held political power and were also connected to religious beliefs and ceremonies. They led the kingdom and commissioned major buildings, monuments, and tombs.",
-                fact: "The pharaoh was the ruler of ancient Egypt.",
+                question: "What did the pharaoh's crook and flail symbolize?",
+                options: [
+                    "The authority of the pharaoh",
+                    "The Nile's flooding season",
+                    "The beginning of farming",
+                    "The work of scribes"
+                ],
+                answer: 0,
+                description: "The crook and flail were important royal symbols carried by many Egyptian pharaohs. The crook was shaped like a shepherd's staff, while the flail resembled a tool used to strike. Together, they represented the ruler's authority and responsibilities.",
+                fact: "The crook and flail were royal symbols representing the authority of the pharaoh.",
                 image: images.tutankhamun
             },
             {
                 x: 1250,
                 name: "Papyrus",
                 symbol: "📜",
-                question: "Who was Tutankhamun?",
-                options: ["A famous pharaoh", "A Roman general", "A Greek philosopher", "A builder"],
+                question: "Who discovered Tutankhamun's tomb in 1922?",
+                options: [
+                    "Howard Carter",
+                    "Julius Caesar",
+                    "Alexander the Great",
+                    "Herodotus"
+                ],
                 answer: 0,
-                description: "Tutankhamun was a pharaoh who ruled Egypt as a boy. His tomb was discovered in 1922 and became famous because many objects from the burial were found inside. The discovery helped people learn about royal burial practices and ancient Egyptian life.",
-                fact: "Tutankhamun was a young Egyptian pharaoh whose tomb was discovered in 1922.",
+                description: "Tutankhamun was a pharaoh who ruled Egypt as a boy. His tomb was discovered in 1922 by British archaeologist Howard Carter. The discovery became famous because many objects from the royal burial were found inside.",
+                fact: "Howard Carter discovered Tutankhamun's tomb in 1922.",
                 image: images.tutankhamun
             },
             {
                 x: 1700,
                 name: "Scarab",
                 symbol: "🪲",
-                question: "What was placed inside some ancient Egyptian tombs?",
-                options: ["Modern computers", "Food and valuable objects", "Cars", "Electric lights"],
+                question: "What were shabti figures believed to do for the deceased?",
+                options: [
+                    "Protect the Nile from flooding",
+                    "Perform work for the deceased in the afterlife",
+                    "Build the pyramids",
+                    "Teach children to read"
+                ],
                 answer: 1,
-                description: "Some ancient Egyptian tombs contained objects such as food, jewelry, furniture, clothing, and tools. These items were placed with the dead because people believed they could be useful in the afterlife.",
-                fact: "Some tombs contained food, jewelry, furniture, and other objects for the afterlife.",
+                description: "Shabti figures were small statues placed in some ancient Egyptian tombs. Egyptians believed these figures could perform tasks for the deceased in the afterlife. Some tombs contained many shabtis to serve the person buried there.",
+                fact: "Shabti figures were believed to perform work for the deceased in the afterlife.",
                 image: images.tutankhamun
             },
             {
                 x: 2150,
                 name: "Ankh",
                 symbol: "☥",
-                question: "What was the Valley of the Kings used for?",
-                options: ["Growing crops", "Royal burials", "Trading boats", "Building schools"],
-                answer: 1,
-                description: "The Valley of the Kings is a burial area near ancient Thebes, where many New Kingdom pharaohs and powerful nobles were buried. Its tombs were cut into the rocky hills and decorated with images and texts connected to the afterlife.",
-                fact: "The Valley of the Kings was a burial site for many New Kingdom pharaohs.",
+                question: "In which modern-day country is the Valley of the Kings located?",
+                options: [
+                    "Greece",
+                    "Sudan",
+                    "Egypt",
+                    "Turkey"
+                ],
+                answer: 2,
+                description: "The Valley of the Kings is located near Luxor in modern-day Egypt. It was used as a burial area for many New Kingdom pharaohs and powerful nobles. Its tombs were cut into rocky hills and decorated with scenes and texts connected to the afterlife.",
+                fact: "The Valley of the Kings is located in Egypt near the ancient city of Thebes.",
                 image: images.valley
             }
         ]
+    }
+];
+
+
+// FOUR UNIQUE KNOWLEDGE GATES
+// Each gate appears in only one assigned level.
+
+const obstacles = [
+    {
+        x: 575,
+        width: 45,
+        height: 38,
+        level: 0,
+        passed: false,
+        challenge: {
+            isGate: true,
+            name: "Knowledge Gate",
+            symbol: "𓂀",
+            question: "Approximately how many days were in the ancient Egyptian civil calendar?",
+            options: [
+                "100 days",
+                "200 days",
+                "365 days",
+                "500 days"
+            ],
+            answer: 2,
+            description: "Ancient Egyptians developed a civil calendar with 12 months of 30 days each, followed by five additional days. This created a 365-day calendar that helped organize farming, festivals, and daily activities.",
+            fact: "The ancient Egyptian civil calendar had 365 days.",
+            image: images.nile
+        }
+    },
+    {
+        x: 1025,
+        width: 50,
+        height: 42,
+        level: 0,
+        passed: false,
+        challenge: {
+            isGate: true,
+            name: "Knowledge Gate",
+            symbol: "𓂀",
+            question: "Which valuable resource was an important part of ancient Egyptian trade?",
+            options: [
+                "Gold",
+                "Coal",
+                "Petroleum",
+                "Rubber"
+            ],
+            answer: 0,
+            description: "Ancient Egypt traded with neighboring regions and distant lands. Gold was an especially valuable resource, and Egypt obtained it from areas to the south, including Nubia. Gold was used in jewelry, royal objects, and decoration.",
+            fact: "Gold was an important resource in ancient Egyptian trade and craftsmanship.",
+            image: images.pyramids
+        }
+    },
+    {
+        x: 1475,
+        width: 55,
+        height: 40,
+        level: 1,
+        passed: false,
+        challenge: {
+            isGate: true,
+            name: "Knowledge Gate",
+            symbol: "𓂀",
+            question: "What were ancient Egyptian obelisks commonly built to honor?",
+            options: [
+                "The gods and important rulers",
+                "Farm animals",
+                "Foreign merchants",
+                "Fishing boats"
+            ],
+            answer: 0,
+            description: "Obelisks were tall, four-sided stone monuments with pointed tops. Ancient Egyptians often placed them near temples. They were connected with the sun god and could honor gods, pharaohs, and important royal achievements.",
+            fact: "Obelisks were monuments associated with the gods, the sun, and important rulers.",
+            image: images.hieroglyphics
+        }
+    },
+    {
+        x: 1925,
+        width: 45,
+        height: 38,
+        level: 2,
+        passed: false,
+        challenge: {
+            isGate: true,
+            name: "Knowledge Gate",
+            symbol: "𓂀",
+            question: "How did ancient Egyptians use mathematics and measurement?",
+            options: [
+                "To survey farmland and plan construction",
+                "To create electric machines",
+                "To predict modern weather",
+                "To build automobiles"
+            ],
+            answer: 0,
+            description: "Mathematics helped ancient Egyptians solve practical problems. They used measurement to survey farmland after Nile floods, calculate areas, manage supplies, and plan large construction projects.",
+            fact: "Egyptians used mathematics and measurement for surveying land and planning construction.",
+            image: images.pyramids
+        }
     }
 ];
 
@@ -325,60 +507,6 @@ const levels = [
 function getArtifacts() {
     return levels[currentLevel].artifacts;
 }
-
-
-// OBSTACLES
-
-const obstacles = [
-    {
-        x: 575, width: 45, height: 38, passed: false,
-        challenge: {
-            isGate: true, name: "Knowledge Gate", symbol: "𓂀",
-            question: "Why was the Nile River so important to Ancient Egypt?",
-            options: ["It provided water and fertile soil", "It was covered in ice", "It connected Egypt to the Pacific Ocean", "It was used only for decoration"],
-            answer: 0,
-            description: "The Nile River shaped life in ancient Egypt. Its water supported farming and settlements, while the fertile soil left by the floods helped crops grow. People also used the river to travel and transport goods.",
-            fact: "The Nile provided water, transportation, and fertile soil that supported farming and settlements.",
-            image: images.nile
-        }
-    },
-    {
-        x: 1025, width: 50, height: 42, passed: false,
-        challenge: {
-            isGate: true, name: "Knowledge Gate", symbol: "𓂀",
-            question: "What was the purpose of Egyptian hieroglyphics?",
-            options: ["A writing system", "A type of weapon", "A farming tool", "A musical instrument"],
-            answer: 0,
-            description: "Hieroglyphics were a formal writing system used by ancient Egyptians. The signs could represent sounds, words, or ideas and appeared on monuments, temple walls, tombs, and other important records.",
-            fact: "Hieroglyphics were a writing system that used pictures and symbols to record language and information.",
-            image: images.hieroglyphics
-        }
-    },
-    {
-        x: 1475, width: 55, height: 40, passed: false,
-        challenge: {
-            isGate: true, name: "Knowledge Gate", symbol: "𓂀",
-            question: "Why did ancient Egyptians practice mummification?",
-            options: ["They believed in an afterlife", "They wanted to build boats", "They were preparing food", "They wanted to make clothing"],
-            answer: 0,
-            description: "Ancient Egyptians practiced mummification to preserve bodies after death. The practice was connected to religious beliefs about the afterlife and the importance of keeping the body prepared for the next world.",
-            fact: "Mummification preserved the body because ancient Egyptians believed it was important for the afterlife.",
-            image: images.tutankhamun
-        }
-    },
-    {
-        x: 1925, width: 45, height: 38, passed: false,
-        challenge: {
-            isGate: true, name: "Knowledge Gate", symbol: "𓂀",
-            question: "What was the title of an ancient Egyptian ruler?",
-            options: ["Pharaoh", "Senator", "Knight", "Governor"],
-            answer: 0,
-            description: "The pharaoh was the ruler of ancient Egypt. A pharaoh held political and religious responsibilities and was seen as a central figure in maintaining order throughout the kingdom.",
-            fact: "A pharaoh was the ruler of ancient Egypt and held political and religious authority.",
-            image: images.tutankhamun
-        }
-    }
-];
 
 
 // START GAME
@@ -506,7 +634,8 @@ function showGuideMessage(title, message, buttonText, callback) {
     button.type = "button";
     button.className = "guide-button";
     button.textContent = buttonText;
-       button.addEventListener("click", function() {
+
+    button.addEventListener("click", function() {
 
         panel.remove();
         guidePanel = null;
@@ -597,6 +726,7 @@ function movePlayer() {
 // BACKGROUND
 
 function drawBackground() {
+
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     if (currentLevel === 0) {
@@ -612,6 +742,7 @@ function drawBackground() {
 // LEVEL 1: DESERT OF SECRETS
 
 function drawDesert() {
+
     const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
     sky.addColorStop(0, "#65a9d1");
     sky.addColorStop(1, "#f5d69b");
@@ -619,13 +750,11 @@ function drawDesert() {
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Sun
     ctx.fillStyle = "#ffe6a1";
     ctx.beginPath();
     ctx.arc(760, 75, 42, 0, Math.PI * 2);
     ctx.fill();
 
-    // Distant mountains
     ctx.fillStyle = "#c49a6c";
     ctx.beginPath();
     ctx.moveTo(0, 300);
@@ -639,21 +768,19 @@ function drawDesert() {
     ctx.closePath();
     ctx.fill();
 
-    // Pyramids
     drawPyramid(170 - cameraX * 0.4, 300, 180, 170);
     drawPyramid(650 - cameraX * 0.4, 300, 140, 155);
     drawPyramid(1100 - cameraX * 0.4, 300, 200, 180);
     drawPyramid(1750 - cameraX * 0.4, 300, 160, 165);
 
-    // Desert ground
     ctx.fillStyle = "#d9ad68";
     ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
 
     ctx.fillStyle = "#a7773f";
     ctx.fillRect(0, groundY + 8, canvas.width, 8);
 
-    // Sand details
     ctx.fillStyle = "#edc987";
+
     for (let i = 0; i < 12; i++) {
         const x = (i * 95 - cameraX * 0.7) % canvas.width;
         ctx.fillRect((x + canvas.width) % canvas.width, 420, 35, 3);
@@ -664,6 +791,7 @@ function drawDesert() {
 // DRAW PYRAMIDS
 
 function drawPyramid(x, y, width, height) {
+
     ctx.fillStyle = "#d7a34f";
 
     ctx.beginPath();
@@ -687,6 +815,7 @@ function drawPyramid(x, y, width, height) {
 // LEVEL 2: TEMPLE OF KNOWLEDGE
 
 function drawTemple() {
+
     const wall = ctx.createLinearGradient(0, 0, 0, canvas.height);
     wall.addColorStop(0, "#8d775b");
     wall.addColorStop(1, "#c1a477");
@@ -694,12 +823,11 @@ function drawTemple() {
     ctx.fillStyle = wall;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Ceiling
     ctx.fillStyle = "#57452f";
     ctx.fillRect(0, 0, canvas.width, 65);
 
-    // Wall panels
     for (let i = 0; i < 7; i++) {
+
         const x = i * 180 - (cameraX * 0.25 % 180);
 
         ctx.fillStyle = "#a88b61";
@@ -709,7 +837,6 @@ function drawTemple() {
         ctx.lineWidth = 4;
         ctx.strokeRect(x, 85, 135, 230);
 
-        // Decorative hieroglyph-style symbols
         ctx.fillStyle = "#59452f";
         ctx.font = "30px serif";
         ctx.fillText("☥", x + 15, 145);
@@ -717,8 +844,8 @@ function drawTemple() {
         ctx.fillText("△", x + 35, 265);
     }
 
-    // Temple columns
     for (let i = 0; i < 5; i++) {
+
         const x = i * 230 - (cameraX * 0.35 % 230);
 
         ctx.fillStyle = "#e0c18b";
@@ -732,36 +859,38 @@ function drawTemple() {
         ctx.fillRect(x + 25, 95, 8, 265);
     }
 
-    // WALL-MOUNTED TORCHES: each torch is physically attached to a pillar
+    // WALL-MOUNTED TORCHES
+
     for (let i = 0; i < 4; i++) {
+
         const pillarX = i * 230 - (cameraX * 0.35 % 230);
         const torchX = pillarX + 62;
 
-        // Stone bracket visibly connects the torch to the pillar
         ctx.fillStyle = "#65482c";
         ctx.fillRect(pillarX + 52, 218, 13, 8);
+
         ctx.fillStyle = "#c19a61";
         ctx.fillRect(pillarX + 54, 216, 9, 4);
 
-        // Wooden torch handle
         ctx.fillStyle = "#593d25";
         ctx.fillRect(torchX, 198, 10, 48);
+
         ctx.fillStyle = "#9a6738";
         ctx.fillRect(torchX + 2, 201, 3, 41);
 
-        // Warm glow behind the flame
         const glow = ctx.createRadialGradient(
             torchX + 5, 190, 2,
             torchX + 5, 190, 38
         );
+
         glow.addColorStop(0, "rgba(255, 190, 65, 0.42)");
         glow.addColorStop(1, "rgba(255, 160, 35, 0)");
+
         ctx.fillStyle = glow;
         ctx.beginPath();
         ctx.arc(torchX + 5, 190, 38, 0, Math.PI * 2);
         ctx.fill();
 
-        // Flame
         ctx.fillStyle = "#ff9f24";
         ctx.beginPath();
         ctx.ellipse(torchX + 5, 190, 10, 17, 0, 0, Math.PI * 2);
@@ -773,7 +902,6 @@ function drawTemple() {
         ctx.fill();
     }
 
-    // Stone floor
     ctx.fillStyle = "#756044";
     ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
 
@@ -785,9 +913,12 @@ function drawTemple() {
         ctx.strokeRect(x, groundY + 10, 110, 55);
     }
 }
+
+
 // LEVEL 3: PHARAOH'S TOMB
 
 function drawTomb() {
+
     const darkness = ctx.createLinearGradient(0, 0, 0, canvas.height);
     darkness.addColorStop(0, "#171521");
     darkness.addColorStop(1, "#55402f");
@@ -795,12 +926,11 @@ function drawTomb() {
     ctx.fillStyle = darkness;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Dark ceiling
     ctx.fillStyle = "#100f18";
     ctx.fillRect(0, 0, canvas.width, 75);
 
-    // Tomb wall panels
     for (let i = 0; i < 7; i++) {
+
         const x = i * 180 - (cameraX * 0.25 % 180);
 
         ctx.fillStyle = "#42332c";
@@ -810,7 +940,6 @@ function drawTomb() {
         ctx.lineWidth = 3;
         ctx.strokeRect(x, 90, 140, 225);
 
-        // Golden decorations
         ctx.fillStyle = "#e0b94f";
         ctx.font = "30px serif";
         ctx.fillText("☥", x + 15, 150);
@@ -827,8 +956,8 @@ function drawTomb() {
         ctx.stroke();
     }
 
-    // Tomb pillars
     for (let i = 0; i < 5; i++) {
+
         const x = i * 240 - (cameraX * 0.35 % 240);
 
         ctx.fillStyle = "#5b4937";
@@ -842,8 +971,8 @@ function drawTomb() {
         ctx.fillRect(x + 30, 90, 8, 270);
     }
 
-    // Glowing torches
     for (let i = 0; i < 4; i++) {
+
         const x = 130 + i * 260 - (cameraX * 0.35 % 260);
 
         ctx.fillStyle = "#35251d";
@@ -860,7 +989,6 @@ function drawTomb() {
         ctx.fill();
     }
 
-    // Tomb floor
     ctx.fillStyle = "#382d29";
     ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
 
@@ -881,29 +1009,24 @@ function drawPlayer() {
     const x = player.x - cameraX;
     const y = player.y;
 
-    // Head
     ctx.fillStyle = "#b87943";
     ctx.fillRect(x + 9, y, 18, 18);
 
-    // Hair
     ctx.fillStyle = "#29211c";
     ctx.fillRect(x + 8, y, 19, 5);
 
-    // White eyes
     ctx.fillStyle = "#ffffff";
     ctx.beginPath();
     ctx.arc(x + 15, y + 10, 2.5, 0, Math.PI * 2);
     ctx.arc(x + 23, y + 10, 2.5, 0, Math.PI * 2);
     ctx.fill();
 
-    // Pupils
     ctx.fillStyle = "#241a14";
     ctx.beginPath();
     ctx.arc(x + 16, y + 10, 1.3, 0, Math.PI * 2);
     ctx.arc(x + 24, y + 10, 1.3, 0, Math.PI * 2);
     ctx.fill();
 
-    // Body
     ctx.fillStyle = "#f5e6bd";
     ctx.fillRect(x + 7, y + 18, 22, 20);
 
@@ -943,18 +1066,20 @@ function drawArtifacts() {
 }
 
 
-// DRAW OBSTACLES
+// DRAW KNOWLEDGE GATES
 
 function drawObstacles() {
 
     obstacles.forEach(obstacle => {
 
-        if (obstacle.passed) return;
+        // Only draw a gate in its assigned level.
+        if (obstacle.level !== currentLevel || obstacle.passed) {
+            return;
+        }
 
         const x = obstacle.x - cameraX;
         const blockY = groundY - obstacle.height;
 
-        // Brown stone Knowledge Gate
         ctx.fillStyle = "#79543a";
         ctx.fillRect(
             x,
@@ -963,7 +1088,6 @@ function drawObstacles() {
             obstacle.height
         );
 
-        // Lighter stone detail
         ctx.fillStyle = "#b58a5c";
         ctx.fillRect(
             x + 5,
@@ -972,30 +1096,25 @@ function drawObstacles() {
             7
         );
 
-        // Bouncing question mark above the gate
         const bounce = Math.sin(Date.now() / 220 + obstacle.x) * 5;
         const markerX = x + obstacle.width / 2;
         const markerY = blockY - 24 + bounce;
 
         ctx.save();
 
-        // Golden glow
         ctx.shadowColor = "#ffe36b";
         ctx.shadowBlur = 18;
 
-        // Golden marker background
         ctx.fillStyle = "#f5c75e";
         ctx.beginPath();
         ctx.arc(markerX, markerY, 14, 0, Math.PI * 2);
         ctx.fill();
 
-        // Dark marker outline
         ctx.shadowBlur = 0;
         ctx.strokeStyle = "#70451b";
         ctx.lineWidth = 2;
         ctx.stroke();
 
-        // Question mark
         ctx.fillStyle = "#493019";
         ctx.font = "bold 21px Georgia";
         ctx.textAlign = "center";
@@ -1021,12 +1140,13 @@ function collectArtifact(item) {
     player.velocityY = 0;
 
     questionArtifact.textContent = item.symbol;
+
     questionTitle.textContent = item.isGate
         ? "Ancient Knowledge Gate"
         : "Ancient " + item.name + " Discovery";
 
-    // Teach the player about the discovery BEFORE asking the question.
-    // The explanation and question are built separately so the order is clear.
+    // HISTORY EXPLANATION FIRST
+
     questionText.textContent = "";
 
     const historyHeading = document.createElement("strong");
@@ -1082,6 +1202,7 @@ function collectArtifact(item) {
         : "Answer the question to collect your treasure!";
 }
 
+
 // CHECK ANSWER
 
 function checkAnswer(selectedAnswer, selectedButton) {
@@ -1106,11 +1227,14 @@ function checkAnswer(selectedAnswer, selectedButton) {
             score += 50;
 
             answerFeedback.textContent =
-                "Correct! The stone gate opens. " + item.fact + " You earned 50 points!";
+                "Correct! The stone gate opens. " +
+                item.fact +
+                " You earned 50 points!";
 
             answerFeedback.className = "correct";
 
-            gameMessage.textContent = "Knowledge gate unlocked! Keep exploring.";
+            gameMessage.textContent =
+                "Knowledge gate unlocked! Keep exploring.";
 
             journalEntries.push({
                 name: "Knowledge Gate",
@@ -1172,7 +1296,6 @@ continueButton.addEventListener("click", function() {
         : null;
 
     questionPanel.hidden = true;
-
     questionActive = false;
 
     if (completedGate && completedGate.obstacle) {
@@ -1203,6 +1326,8 @@ continueButton.addEventListener("click", function() {
 
             cameraX = 0;
 
+            // Reset the gates for their assigned level.
+            // Gates from other levels remain hidden.
             obstacles.forEach(obstacle => {
                 obstacle.passed = false;
                 obstacle.challenge.collected = false;
@@ -1231,8 +1356,8 @@ continueButton.addEventListener("click", function() {
 
         const levelIntroductions = [
             "",
-            "You have reached the Temple of Knowledge! This ancient place holds secrets about Egyptian writing, religion, and daily life. Look for the glowing question marks above the stone gates. Each one opens a history challenge. Keep collecting the five treasures to continue your journey.",
-            "You have reached the Pharaoh's Tomb, the final location of your adventure! Here you will learn about pharaohs, mummification, and ancient Egyptian beliefs about the afterlife. Look for the glowing question marks, answer the history challenges, and collect the final five treasures."
+            "You have reached the Temple of Knowledge! This ancient place holds secrets about Egyptian writing, religion, and daily life. Look for the glowing question mark above the stone gate. Answer its history challenge and collect the five treasures to continue your journey.",
+            "You have reached the Pharaoh's Tomb, the final location of your adventure! Here you will learn about pharaohs, mummification, and ancient Egyptian beliefs about the afterlife. Look for the glowing question mark above the final stone gate, answer its history challenge, and collect the final five treasures."
         ];
 
         showGuideMessage(
@@ -1246,9 +1371,10 @@ continueButton.addEventListener("click", function() {
 
         gameLoop();
     }
-});
+}
 
 
+                                
 // COLLISIONS
 
 function checkCollisions() {
@@ -1276,7 +1402,13 @@ function checkCollisions() {
 
     for (const obstacle of obstacles) {
 
-        if (obstacle.passed) continue;
+        // Only check the gate assigned to the current level.
+        if (
+            obstacle.level !== currentLevel ||
+            obstacle.passed
+        ) {
+            continue;
+        }
 
         const touching =
             player.x + player.width > obstacle.x &&
@@ -1286,13 +1418,17 @@ function checkCollisions() {
 
             keys = {};
 
-            // Stop the explorer in front of the gate until the question is answered.
-            player.x = Math.max(0, obstacle.x - player.width - 2);
+            player.x = Math.max(
+                0,
+                obstacle.x - player.width - 2
+            );
+
             player.y = groundY - player.height;
             player.velocityY = 0;
             player.jumping = false;
 
             obstacle.challenge.obstacle = obstacle;
+
             collectArtifact(obstacle.challenge);
             break;
         }
@@ -1306,7 +1442,14 @@ journalButton.addEventListener("click", openJournal);
 
 function openJournal() {
 
-    if (!gameRunning || questionActive || journalOpen || guideOpen) return;
+    if (
+        !gameRunning ||
+        questionActive ||
+        journalOpen ||
+        guideOpen
+    ) {
+        return;
+    }
 
     keys = {};
     journalOpen = true;
@@ -1369,6 +1512,7 @@ function openJournal() {
     closeButton.focus();
 }
 
+
 // UPDATE DISPLAY
 
 function updateDisplay() {
@@ -1384,7 +1528,7 @@ function updateDisplay() {
 }
 
 
-// END SCREEN WITH ORIGINAL ROYAL CORONATION ANIMATION
+// END SCREEN WITH ROYAL CORONATION ANIMATION
 
 function showEndPanel(title, message, isVictory = false) {
 
@@ -1399,7 +1543,7 @@ function showEndPanel(title, message, isVictory = false) {
     panel.setAttribute("role", "dialog");
     panel.setAttribute("aria-modal", "true");
 
-    // ORIGINAL ANIMATED CORONATION
+    // CORONATION ANIMATION
 
     if (isVictory) {
 
@@ -1456,8 +1600,7 @@ function showEndPanel(title, message, isVictory = false) {
         celebration.className = "coronation-text";
         celebration.textContent = "THE PHARAOH HONORS YOU!";
 
-        // Place the crown inside the explorer so its final position is
-        // anchored to the explorer's head instead of the stage or shoulder.
+        // Crown stays anchored to the explorer's head.
         explorer.appendChild(crown);
 
         stage.appendChild(king);

@@ -138,6 +138,7 @@ const levels = [
                 question: "What did the Ankh symbolize in Ancient Egypt?",
                 options: ["Life", "War", "Farming", "Wealth"],
                 answer: 0,
+                description: "The Ankh is an ancient Egyptian symbol shaped like a cross with an oval loop at the top. It represented life and the idea of eternal life. Egyptian gods and goddesses were often shown holding an Ankh, connecting it with the gift and protection of life.",
                 fact: "The Ankh was an ancient Egyptian symbol associated with life and immortality.",
                 image: images.ankh
             },
@@ -148,6 +149,7 @@ const levels = [
                 question: "What plant was used to make papyrus?",
                 options: ["Palm tree", "Papyrus plant", "Olive tree", "Cedar tree"],
                 answer: 1,
+                description: "Papyrus is a tall plant that grew along the Nile River. Ancient Egyptians processed its stalks into sheets that could be used for writing, drawing, and keeping records. Papyrus became an important material for sharing knowledge and preserving information.",
                 fact: "Ancient Egyptians made a writing material called papyrus from a plant that grew along the Nile River.",
                 image: images.papyrus
             },
@@ -158,6 +160,7 @@ const levels = [
                 question: "What was the scarab beetle associated with?",
                 options: ["Ocean travel", "War", "Rebirth and renewal", "Farming"],
                 answer: 2,
+                description: "The scarab is a dung beetle that became an important symbol in ancient Egyptian religion. Egyptians connected the beetle's rolling of dung balls with the movement of the sun. The scarab came to represent rebirth, renewal, and the cycle of life.",
                 fact: "The scarab beetle was an important symbol associated with rebirth and renewal.",
                 image: images.scarab
             },
@@ -168,6 +171,7 @@ const levels = [
                 question: "Which river was essential to ancient Egyptian civilization?",
                 options: ["Amazon", "Nile", "Mississippi", "Danube"],
                 answer: 1,
+                description: "The Nile River was the center of ancient Egyptian civilization. Its annual flooding left rich soil along its banks, helping farmers grow crops. The river also provided water and served as a major route for travel and trade.",
                 fact: "The Nile River provided water, transportation, and fertile soil for farming.",
                 image: images.nile
             },
@@ -178,6 +182,7 @@ const levels = [
                 question: "What were the large pyramids mainly built as?",
                 options: ["Markets", "Schools", "Tombs", "Farms"],
                 answer: 2,
+                description: "The pyramids of ancient Egypt were monumental structures built mainly as royal tombs. They were designed to protect the pharaoh's burial place and were connected to Egyptian beliefs about death and the afterlife.",
                 fact: "Many Egyptian pyramids were built as royal tombs for pharaohs.",
                 image: images.pyramids
             }
@@ -197,6 +202,7 @@ const levels = [
                 question: "What were hieroglyphics?",
                 options: ["A type of food", "A writing system", "A musical instrument", "A building"],
                 answer: 1,
+                description: "Hieroglyphics were a writing system used in ancient Egypt. The system combined picture-like signs that could represent sounds, words, or ideas. Egyptians used hieroglyphics on temple walls, monuments, tombs, and important objects.",
                 fact: "Hieroglyphics were a writing system that used pictures and symbols.",
                 image: images.hieroglyphics
             },
@@ -207,6 +213,7 @@ const levels = [
                 question: "Who was the ancient Egyptian sun god?",
                 options: ["Ra", "Osiris", "Anubis", "Horus"],
                 answer: 0,
+                description: "Ra was an important ancient Egyptian sun god. The sun's daily journey across the sky was connected with ideas about creation, order, and renewal. Ra was one of the most important deities in Egyptian religion.",
                 fact: "Ra was an important ancient Egyptian sun god.",
                 image: images.hieroglyphics
             },
@@ -217,6 +224,7 @@ const levels = [
                 question: "What was the main purpose of the Rosetta Stone?",
                 options: ["Build pyramids", "Translate hieroglyphics", "Store food", "Measure land"],
                 answer: 1,
+                description: "The Rosetta Stone is a stone inscription containing the same decree written in three scripts: hieroglyphic, Demotic, and ancient Greek. Because scholars could read ancient Greek, the stone helped them understand and decipher Egyptian hieroglyphics.",
                 fact: "The Rosetta Stone helped researchers understand Egyptian hieroglyphics.",
                 image: images.rosetta
             },
@@ -227,6 +235,7 @@ const levels = [
                 question: "What was the main role of a scribe?",
                 options: ["Write and record information", "Build boats", "Grow crops", "Train soldiers"],
                 answer: 0,
+                description: "A scribe was a trained person who could read and write. Scribes recorded information such as taxes, trade, laws, letters, and religious texts. Their skills made them important workers in Egyptian government and society.",
                 fact: "Scribes were trained writers who recorded information and important documents.",
                 image: images.hieroglyphics
             },
@@ -237,6 +246,7 @@ const levels = [
                 question: "Which animal was closely associated with the god Anubis?",
                 options: ["Lion", "Jackal", "Eagle", "Horse"],
                 answer: 1,
+                description: "Anubis was an ancient Egyptian god associated with mummification and the protection of the dead. He was commonly shown with a jackal's head. Egyptians connected Anubis with preparing and protecting people for the afterlife.",
                 fact: "Anubis was commonly depicted with the head of a jackal and was associated with mummification.",
                 image: images.hieroglyphics
             }
@@ -256,6 +266,7 @@ const levels = [
                 question: "What was the purpose of mummification?",
                 options: ["Prepare the body for the afterlife", "Prepare for battle", "Celebrate a festival", "Build a home"],
                 answer: 0,
+                description: "Mummification was a process used to preserve a person's body after death. Many ancient Egyptians believed preserving the body was important for the person's journey into the afterlife. The process involved drying and wrapping the body.",
                 fact: "Mummification preserved bodies because ancient Egyptians believed in an afterlife.",
                 image: images.tutankhamun
             },
@@ -266,6 +277,7 @@ const levels = [
                 question: "What was the title of an ancient Egyptian ruler?",
                 options: ["Senator", "Emperor", "Pharaoh", "Knight"],
                 answer: 2,
+                description: "A pharaoh was the ruler of ancient Egypt. Pharaohs held political power and were also connected to religious beliefs and ceremonies. They led the kingdom and commissioned major buildings, monuments, and tombs.",
                 fact: "The pharaoh was the ruler of ancient Egypt.",
                 image: images.tutankhamun
             },
@@ -276,6 +288,7 @@ const levels = [
                 question: "Who was Tutankhamun?",
                 options: ["A famous pharaoh", "A Roman general", "A Greek philosopher", "A builder"],
                 answer: 0,
+                description: "Tutankhamun was a pharaoh who ruled Egypt as a boy. His tomb was discovered in 1922 and became famous because many objects from the burial were found inside. The discovery helped people learn about royal burial practices and ancient Egyptian life.",
                 fact: "Tutankhamun was a young Egyptian pharaoh whose tomb was discovered in 1922.",
                 image: images.tutankhamun
             },
@@ -286,6 +299,7 @@ const levels = [
                 question: "What was placed inside some ancient Egyptian tombs?",
                 options: ["Modern computers", "Food and valuable objects", "Cars", "Electric lights"],
                 answer: 1,
+                description: "Some ancient Egyptian tombs contained objects such as food, jewelry, furniture, clothing, and tools. These items were placed with the dead because people believed they could be useful in the afterlife.",
                 fact: "Some tombs contained food, jewelry, furniture, and other objects for the afterlife.",
                 image: images.tutankhamun
             },
@@ -296,6 +310,7 @@ const levels = [
                 question: "What was the Valley of the Kings used for?",
                 options: ["Growing crops", "Royal burials", "Trading boats", "Building schools"],
                 answer: 1,
+                description: "The Valley of the Kings is a burial area near ancient Thebes, where many New Kingdom pharaohs and powerful nobles were buried. Its tombs were cut into the rocky hills and decorated with images and texts connected to the afterlife.",
                 fact: "The Valley of the Kings was a burial site for many New Kingdom pharaohs.",
                 image: images.valley
             }
@@ -321,6 +336,7 @@ const obstacles = [
             question: "Why was the Nile River so important to Ancient Egypt?",
             options: ["It provided water and fertile soil", "It was covered in ice", "It connected Egypt to the Pacific Ocean", "It was used only for decoration"],
             answer: 0,
+            description: "The Nile River shaped life in ancient Egypt. Its water supported farming and settlements, while the fertile soil left by the floods helped crops grow. People also used the river to travel and transport goods.",
             fact: "The Nile provided water, transportation, and fertile soil that supported farming and settlements.",
             image: images.nile
         }
@@ -332,6 +348,7 @@ const obstacles = [
             question: "What was the purpose of Egyptian hieroglyphics?",
             options: ["A writing system", "A type of weapon", "A farming tool", "A musical instrument"],
             answer: 0,
+            description: "Hieroglyphics were a formal writing system used by ancient Egyptians. The signs could represent sounds, words, or ideas and appeared on monuments, temple walls, tombs, and other important records.",
             fact: "Hieroglyphics were a writing system that used pictures and symbols to record language and information.",
             image: images.hieroglyphics
         }
@@ -343,6 +360,7 @@ const obstacles = [
             question: "Why did ancient Egyptians practice mummification?",
             options: ["They believed in an afterlife", "They wanted to build boats", "They were preparing food", "They wanted to make clothing"],
             answer: 0,
+            description: "Ancient Egyptians practiced mummification to preserve bodies after death. The practice was connected to religious beliefs about the afterlife and the importance of keeping the body prepared for the next world.",
             fact: "Mummification preserved the body because ancient Egyptians believed it was important for the afterlife.",
             image: images.tutankhamun
         }
@@ -354,11 +372,13 @@ const obstacles = [
             question: "What was the title of an ancient Egyptian ruler?",
             options: ["Pharaoh", "Senator", "Knight", "Governor"],
             answer: 0,
+            description: "The pharaoh was the ruler of ancient Egypt. A pharaoh held political and religious responsibilities and was seen as a central figure in maintaining order throughout the kingdom.",
             fact: "A pharaoh was the ruler of ancient Egypt and held political and religious authority.",
             image: images.tutankhamun
         }
     }
 ];
+
 
 // START GAME
 
@@ -891,8 +911,32 @@ function collectArtifact(item) {
     questionArtifact.textContent = item.symbol;
     questionTitle.textContent = item.isGate
         ? "Ancient Knowledge Gate"
-        : "Ancient " + item.name + " Challenge";
-    questionText.textContent = item.question;
+        : "Ancient " + item.name + " Discovery";
+
+    // Teach the player about the discovery BEFORE asking the question.
+    // The explanation and question are built separately so the order is clear.
+    questionText.textContent = "";
+
+    const historyHeading = document.createElement("strong");
+    historyHeading.textContent = "ABOUT THIS DISCOVERY";
+
+    const historyDescription = document.createElement("span");
+    historyDescription.textContent = item.description || item.fact;
+
+    const questionHeading = document.createElement("strong");
+    questionHeading.textContent = "KNOWLEDGE QUESTION";
+
+    const questionPrompt = document.createElement("span");
+    questionPrompt.textContent = item.question;
+
+    questionText.appendChild(historyHeading);
+    questionText.appendChild(document.createElement("br"));
+    questionText.appendChild(historyDescription);
+    questionText.appendChild(document.createElement("br"));
+    questionText.appendChild(document.createElement("br"));
+    questionText.appendChild(questionHeading);
+    questionText.appendChild(document.createElement("br"));
+    questionText.appendChild(questionPrompt);
 
     questionImage.style.display = "block";
     questionImage.alt = "Historical image related to " + item.name;
@@ -1121,7 +1165,6 @@ function checkCollisions() {
         }
     }
 }
-
 
 // JOURNAL
 

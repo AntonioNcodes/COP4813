@@ -1040,17 +1040,24 @@ function drawTomb() {
 
 
 // DRAW PLAYER
+// UPDATED: THE EXPLORER NOW HAS TWO ARMS AND TWO LEGS
 
 function drawPlayer() {
 
     const x = player.x - cameraX;
     const y = player.y;
 
+    // HEAD
+
     ctx.fillStyle = "#b87943";
     ctx.fillRect(x + 9, y, 18, 18);
 
+    // HAIR
+
     ctx.fillStyle = "#29211c";
     ctx.fillRect(x + 8, y, 19, 5);
+
+    // EYES
 
     ctx.fillStyle = "#ffffff";
     ctx.beginPath();
@@ -1064,14 +1071,45 @@ function drawPlayer() {
     ctx.arc(x + 24, y + 10, 1.3, 0, Math.PI * 2);
     ctx.fill();
 
+    // BODY / EGYPTIAN TUNIC
+
     ctx.fillStyle = "#f5e6bd";
     ctx.fillRect(x + 7, y + 18, 22, 20);
+
+    // LEFT ARM
+
+    ctx.fillStyle = "#f5e6bd";
+    ctx.fillRect(x + 2, y + 20, 6, 12);
+
+    // RIGHT ARM
+
+    ctx.fillRect(x + 26, y + 20, 6, 12);
+
+    // LEFT HAND
+
+    ctx.fillStyle = "#b87943";
+    ctx.beginPath();
+    ctx.arc(x + 5, y + 34, 3, 0, Math.PI * 2);
+    ctx.fill();
+
+    // RIGHT HAND
+
+    ctx.beginPath();
+    ctx.arc(x + 29, y + 34, 3, 0, Math.PI * 2);
+    ctx.fill();
+
+    // GOLDEN BELT
 
     ctx.fillStyle = "#c28b32";
     ctx.fillRect(x + 7, y + 30, 22, 5);
 
+    // LEFT LEG
+
     ctx.fillStyle = "#523a29";
     ctx.fillRect(x + 8, y + 38, 7, 10);
+
+    // RIGHT LEG
+
     ctx.fillRect(x + 21, y + 38, 7, 10);
 }
 

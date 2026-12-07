@@ -1058,3 +1058,30 @@ button:active {
         opacity: 1;
     }
 }
+
+
+/* ARTIFACT COLLECTION IMAGE SIZES */
+
+.artifact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.artifact-card {
+    text-align: center;
+    padding: 12px;
+}
+
+.artifact-card img {
+    width: 100%;
+    max-width: 110px;
+    height: 90px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 10px;
+}
+
+.artifact-card h4 {
+    margin: 8px 0;
+}
